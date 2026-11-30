@@ -481,7 +481,7 @@
     var R = current, sc = E.score(R), t = sc.primary, T = CT.types[t], c = cOf(t);
     var wing = CT.wings[sc.wing.key], sub = CT.subtypes[sc.subtype], conf = CT.confidence[sc.confidence];
     var who = R.meta && R.meta.name ? esc(R.meta.name) : 'Katılımcı';
-    var secs = [['r-profil', 'Profil'], ['r-motiv', 'Motivasyon'], ['r-yon', 'Yönler'], ['r-duzey', 'Düzeyler'], ['r-alt', 'Kanat · alt tip'], ['r-merkez', 'Merkezler'], ['r-is', 'İş yaşamı'], ['r-gecer', 'Geçerlilik']];
+    var secs = [['r-profil', 'Profil'], ['r-motiv', 'Motivasyon'], ['r-yon', 'Yönler'], ['r-alt', 'Kanat · alt tip'], ['r-merkez', 'Merkezler'], ['r-is', 'İş yaşamı'], ['r-gecer', 'Geçerlilik']];
     var spine = '<aside class="spine enter"><span class="mono">Tip</span><span class="num">' + t + '</span><span class="mono">' + esc(CT.centers[c].short) + '</span><nav class="spine-nav no-print" aria-label="Rapor bölümleri">' +
       secs.map(function (s, i) { return '<a tabindex="0" role="button" data-go="' + s[0] + '">' + pad(i + 1) + ' ' + esc(s[1]) + '</a>'; }).join('') + '</nav><span class="ticks"></span></aside>';
     var head = '<div class="rhead" id="r-profil"><div><h1 class="wipe"><span class="r">Tip ' + t + '</span>' + esc(T.name) + '</h1><p class="essence">' + esc(T.essence) + '</p>' +
@@ -507,8 +507,6 @@
       '<div><h2>Kör noktalar</h2><ul class="list">' + T.blind.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div></div>';
     var dyn = '<h2 id="r-yon">Baskı ve rahatlık yönleri</h2><div class="grid2"><div class="dir"><span class="bign">' + sc.lines.stress + '</span><div><h3 style="margin-top:4px">Baskı altında</h3><p>' + esc(T.stress) + '</p></div></div>' +
       '<div class="dir"><span class="bign r">' + sc.lines.growth + '</span><div><h3 style="margin-top:4px">Rahatladığında</h3><p>' + esc(T.growth) + '</p></div></div></div>';
-    var lv = '<h2 id="r-duzey">Gelişim düzeyleri</h2><p class="muted">Aynı tip, iç dengesine göre çok farklı görünebilir. Envanter düzeyi ölçmez; bu açıklamalar kendi gözleminiz içindir.</p><div class="levels">' +
-      '<div><h3>' + 'Dengeli</h3><p>' + esc(T.levels.saglikli) + '</p></div><div><h3>' + 'Ortalama</h3><p>' + esc(T.levels.ortalama) + '</p></div><div><h3>' + 'Zorlandığında</h3><p>' + esc(T.levels.zorlanan) + '</p></div></div>';
 
     var instLabels = {}; INST.forEach(function (k) { instLabels[k] = { name: CT.instincts[k].name, tip: CT.instincts[k].text }; });
     var nuance = '<div class="grid2" id="r-alt"><div><h2>Kanat ' + sc.wing.key + '</h2><h3>' + esc(wing.name) + '</h3><p>' + esc(wing.text) + '</p>' +
@@ -541,7 +539,7 @@
       '<div><span>En uzun aynı yanıt dizisi</span><b>' + V.longestRun + '</b></div><div><span>Ortalama yanıt · yayılım</span><b>' + V.acquiescence.toFixed(2) + ' · ' + V.spread.toFixed(2) + '</b></div>' +
       '<div><span>Madde başına süre</span><b>' + (V.secondsPerItem == null ? '-' : V.secondsPerItem + ' sn') + '</b></div><div><span>Yanıtlanan madde</span><b>' + V.answered + '/' + V.total + '</b></div></div></div>';
 
-    v.innerHTML = '<div class="report">' + spine + '<div class="rbody">' + head + facts + plate + motive + dyn + lv + nuance + groups + work + facets + valid +
+    v.innerHTML = '<div class="report">' + spine + '<div class="rbody">' + head + facts + plate + motive + dyn + nuance + groups + work + facets + valid +
       '<p class="note">' + esc(CT.disclaimer) + ' Enneagram Profil, açık kaynak (kod MIT, içerik CC BY 4.0).</p></div></div>';
     bindTips(v);
     mount3d('fig-report', { mode: 'report', scores: sc.likert, primary: t, lines: sc.lines, names: NAMES, hubText: ['TİP', String(t)],

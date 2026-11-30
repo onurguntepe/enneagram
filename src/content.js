@@ -51,11 +51,6 @@
       blind: ['Aşırı eleştirellik ve sabırsızlık', 'Esneklik eksikliği, siyah-beyaz düşünme', 'Dinlenmeyi ertelemek', 'Bastırılmış öfkenin gerginlik olarak sızması'],
       stress: 'Baskı altında içine kapanır, kendini anlaşılmamış ve yalnız hisseder; karamsarlık ve kırgınlık artar.',
       growth: 'Rahatladığında daha neşeli, kendiliğinden ve hoşgörülü olur; kusursuzluk yerine keyfe yer açar.',
-      levels: {
-        saglikli: 'Bilge ve adil, kendisini ve başkalarını kabul eden; ilkelerini katılık olmadan yaşayan bir rehber.',
-        ortalama: 'Düzene ve kurala odaklı, sık sık düzelten ve eleştiren; işin yükünü kendi omzunda taşıyan.',
-        zorlanan: 'Hoşgörüsüz ve yargılayıcı; kendisine ve başkalarına karşı cezalandırıcı, kuralları amacı unutacak kadar katı uygulayan.'
-      },
       work: {
         contribution: 'Kaliteyi, süreç disiplinini ve etik çerçeveyi ekibe taşır.',
         environment: 'Net standartların, adil kuralların ve işin doğru yapılmasına zaman ayrılan ortamlar.',
@@ -77,11 +72,6 @@
       blind: ['Kendi ihtiyaçlarını ihmal etme', 'Takdir beklentisinin kırgınlığa dönmesi', 'Sınır koymakta zorlanma', 'Yardımın müdahaleye dönüşmesi'],
       stress: 'Baskı altında emeği görülmediğini düşünerek sertleşir; talepkâr ve suçlayıcı olabilir.',
       growth: 'Rahatladığında kendi duygularıyla temas kurar, ne istediğini bilir ve karşılıksız verebilir.',
-      levels: {
-        saglikli: 'Koşulsuz destek veren, kendi değerini bilen ve başkalarını özgür bırakan sıcak bir insan.',
-        ortalama: 'Yakınlık kurmak için çok çaba gösteren, memnun etmeye çalışan, karşılık bekleyen.',
-        zorlanan: 'Verdiklerinin hesabını soran, ilgiyi zorlayan, suçluluk duygusu üzerinden yönlendiren.'
-      },
       work: {
         contribution: 'Ekipte ilişkileri, iş birliğini ve psikolojik güveni güçlendirir.',
         environment: 'İnsanların birbirine değer verdiği, katkının görüldüğü sıcak ortamlar.',
@@ -103,11 +93,6 @@
       blind: ['İmajı gerçeğin önüne koyma', 'Duyguları erteleme', 'Aşırı çalışma ve tükenme', 'Rekabeti ilişkinin önüne koyma'],
       stress: 'Baskı altında motivasyonunu kaybeder, dağınık ve pasif hale gelir; kendini işe yaramaz hisseder.',
       growth: 'Rahatladığında başarıyı ekiple paylaşır, sadakat ve bağlılık gösterir; görünmekten çok katkıya odaklanır.',
-      levels: {
-        saglikli: 'Sahici, alçakgönüllü ve ilham veren; başarısını başkalarının gelişimine de adayan.',
-        ortalama: 'Rekabetçi, imajına dikkat eden, sürekli bir sonraki hedefe koşan.',
-        zorlanan: 'Görünüşü kurtarmak için gerçeği esneten, fırsatçı ve başkalarını araç olarak gören.'
-      },
       work: {
         contribution: 'Ekibe hız, sonuç odaklılık ve görünürlük kazandırır.',
         environment: 'Hedeflerin net olduğu, başarının ölçülüp tanındığı dinamik ortamlar.',
@@ -129,11 +114,6 @@
       blind: ['Kıyaslama ve imrenme', 'Ruh hali dalgalanmaları', 'Kendini anlaşılmamış hissetme', 'Rutin işleri ihmal etme'],
       stress: 'Baskı altında onay ve yakınlık arar, başkalarına aşırı bağlanabilir ya da ilgiyi zorlayabilir.',
       growth: 'Rahatladığında disiplinli, ilkeli ve üretken olur; duygusunu somut işe dönüştürür.',
-      levels: {
-        saglikli: 'Duygusunu yaratıcılığa dönüştüren, kendini kabul eden ve başkalarına derinlik kazandıran.',
-        ortalama: 'Kendine dönük, kıyaslayan, ruh haline göre çalışan ve farklı olmaya özen gösteren.',
-        zorlanan: 'Kendini değersiz hissedip içine çekilen, kırgın ve kendine zarar veren düşüncelere kapılan.'
-      },
       work: {
         contribution: 'Ekibe özgünlük, yaratıcı çözümler ve insanî derinlik getirir.',
         environment: 'Bireyselliğin değer gördüğü, anlamlı ve yaratıcı işlerin yapıldığı ortamlar.',
@@ -155,11 +135,6 @@
       blind: ['Duygusal mesafe', 'Bilgiyi paylaşmama', 'Harekete geçmeyi geciktirme', 'Kendini izole etme'],
       stress: 'Baskı altında dağılır, zihni bir konudan diğerine atlar; sabırsız ve düşüncesiz kararlar verebilir.',
       growth: 'Rahatladığında kendine güvenir, bilgisini harekete döker ve kararlı bir duruş sergiler.',
-      levels: {
-        saglikli: 'Öngörülü, yenilikçi ve bilgisini cömertçe paylaşan; dünyaya hem merak hem katılımla bakan.',
-        ortalama: 'Gözlemleyen, enerjisini koruyan, uzmanlığa çekilen ve duygusunu sonraya bırakan.',
-        zorlanan: 'Dünyadan kopan, şüpheci ve yalıtılmış; talepleri tehdit olarak gören.'
-      },
       work: {
         contribution: 'Ekibe derinlemesine analiz, uzmanlık ve nesnel bakış katar.',
         environment: 'Odaklanmaya izin veren, gereksiz toplantının az olduğu, bağımsızlık tanıyan ortamlar.',
@@ -181,11 +156,6 @@
       blind: ['Kaygı ve şüphe sarmalı', 'Karar vermede kararsızlık', 'Otoriteye karşı ikircikli tutum', 'En kötü senaryoya takılma'],
       stress: 'Baskı altında aşırı çalışarak kaygısını bastırır; imaja ve hıza yönelebilir.',
       growth: 'Rahatladığında sakinleşir, kendine ve hayata güvenir; açık ve uyumlu olur.',
-      levels: {
-        saglikli: 'Cesur, güvenilir ve kendi iç rehberliğine güvenen; ekibi dayanışmayla bir arada tutan.',
-        ortalama: 'Tedbirli, sorgulayan, onay arayan ve bazen kaygısıyla hareket eden.',
-        zorlanan: 'Şüpheci ve tepkisel; tehditleri büyüten, güvensizlikten donup kalan ya da saldırıya geçen.'
-      },
       work: {
         contribution: 'Ekibe risk yönetimi, sadakat ve sorunları önceden görme becerisi katar.',
         environment: 'Rollerin ve kuralların açık, liderliğin tutarlı olduğu güvenilir ortamlar.',
@@ -207,11 +177,6 @@
       blind: ['Odak dağınıklığı ve yarım bırakma', 'Zor duygulardan kaçma', 'Fazla taahhüt', 'Sorunları küçümseme'],
       stress: 'Baskı altında eleştirel, sabırsız ve katı olur; başkalarını kusurlu bulmaya başlar.',
       growth: 'Rahatladığında derinleşir, odaklanır ve tek bir işe bütünüyle dalabilir.',
-      levels: {
-        saglikli: 'Minnettar, derin ve neşeli; hem şimdiyi yaşayan hem işi tamamlayan.',
-        ortalama: 'Çok yönlü, hareketli, planlarla dolu; sıkıntıyı yeni uyaranla dağıtan.',
-        zorlanan: 'Dağınık ve dürtüsel; kaçmak için aşırılığa kayan, sorumluluktan uzaklaşan.'
-      },
       work: {
         contribution: 'Ekibe yeni fikirler, iyimserlik ve çözümler için enerji getirir.',
         environment: 'Çeşitliliğin, yeniliğin ve esnekliğin olduğu, mikro yönetimin az olduğu ortamlar.',
@@ -233,11 +198,6 @@
       blind: ['Baskın ve sert görünme', 'Kırılganlığı saklama', 'Aşırılık ve yoğunluk', 'Başkalarının hızını görmezden gelme'],
       stress: 'Baskı altında içine çekilir, gizlenir ve sadece güvendiği bilgiyle hareket eder; şüphesi artar.',
       growth: 'Rahatladığında yumuşar, kalbini açar; gücünü başkalarını desteklemek için kullanır.',
-      levels: {
-        saglikli: 'Cömert ve koruyucu bir lider; gücünü adalet ve başkalarının gelişimi için kullanan.',
-        ortalama: 'İddialı, kontrolü elinde tutan, doğrudan ve zaman zaman sert.',
-        zorlanan: 'Hükmeden ve meydan okuyan; karşısındakini ezmeden rahat etmeyen.'
-      },
       work: {
         contribution: 'Ekibe yön, kararlılık ve zor kararları alma cesareti getirir.',
         environment: 'Yetkinin ve sorumluluğun açık, dürüstlüğün ödüllendirildiği ortamlar.',
@@ -259,11 +219,6 @@
       blind: ['Kendi gündemini başkalarınınkine bırakma', 'Çatışmadan kaçma', 'Pasif direnç ve inat', 'Önemli işi küçük işlerle erteleme'],
       stress: 'Baskı altında kaygılanır, şüphelenir ve kararsızlaşır; ne yapacağını bilemez.',
       growth: 'Rahatladığında enerjisini toplar, harekete geçer ve kendi hedeflerine yönelir.',
-      levels: {
-        saglikli: 'Kendi sesini bulmuş, kapsayıcı ve sakinleştirici; insanları gerçekten birleştiren.',
-        ortalama: 'Uyumlu ve rahat, akışa bırakan; kendi isteğini başkalarınınkinin arkasına koyan.',
-        zorlanan: 'Kopuk ve uyuşmuş; sorunları görmezden gelen, sessizce direnen.'
-      },
       work: {
         contribution: 'Ekibe uyum, kapsayıcılık ve farklı görüşleri birleştirme becerisi katar.',
         environment: 'Saygılı, istikrarlı, baskının az ve iş birliğinin yüksek olduğu ortamlar.',
