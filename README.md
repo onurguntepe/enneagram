@@ -46,6 +46,12 @@ Geliştirme sırasında `index.html` bir yerel sunucu üzerinden açılmalıdır
 
 Klasörler: `app/wheel.js` enneagram çarkı (SVG) · `src/items.js` madde bankası · `src/content.js` yorum metinleri · `src/engine.js` puanlama ve psikometri · `app/` arayüz · `pages/` ana ekran simgesi ve manifest · `docs/` yayınlanan sayfa (derleme çıktısı) · `tests/` testler.
 
+## Hazırlayan
+
+Erdem Onur Güntepe · [LinkedIn](https://www.linkedin.com/in/erdem-onur-guntepe)
+
+Geri bildirim ve iletişim için LinkedIn üzerinden ulaşabilirsiniz.
+
 ## Lisans
 
 Kod: MIT (`LICENSE`). Maddeler ve metinler: CC BY 4.0 (`LICENSE-CONTENT`). Tüm maddeler ve metinler bu proje için özgün yazılmıştır.

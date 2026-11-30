@@ -17,7 +17,7 @@ html = html.replace("script-src 'self' 'unsafe-inline'", "script-src 'unsafe-inl
 
 if (/<script src=|<link rel="stylesheet"/.test(html)) throw new Error('Harici kaynak kaldı');
 const links = html.replace(/<!--[\s\S]*?-->/g, '').match(/https?:\/\/[^\s"'<)]+/g) || [];
-const odd = links.filter((l) => !/^http:\/\/www\.w3\.org\/|^https:\/\/github\.com\/onurguntepe\/enneagram$/.test(l));
+const odd = links.filter((l) => !/^http:\/\/www\.w3\.org\/|^https:\/\/github\.com\/onurguntepe\/enneagram$|^https:\/\/www\.linkedin\.com\/in\/erdem-onur-guntepe$/.test(l));
 if (odd.length) console.warn('Uyarı: beklenmeyen adres: ' + odd.join(', '));
 
 mkdirSync(u('./dist/'), { recursive: true });
