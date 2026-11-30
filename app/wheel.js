@@ -82,7 +82,7 @@
     var pts = {}; TYPES.forEach(function (t) { pts[t] = P(R_FIG, ang(t)); });
     function poly(list) { return 'M' + list.map(function (t) { return f(pts[t][0]) + ' ' + f(pts[t][1]); }).join('L') + 'Z'; }
     s += '<g class="w-fig"><circle class="w-hair" cx="' + CX + '" cy="' + CY + '" r="' + R_FIG + '"/>' +
-      '<path class="w-hair w-draw" d="' + poly(TRI) + '"/><path class="w-hair w-draw" d="' + poly(HEX) + '"/></g>';
+      '<path class="w-hair w-draw" pathLength="1" d="' + poly(TRI) + '"/><path class="w-hair w-draw" pathLength="1" d="' + poly(HEX) + '"/></g>';
 
     // Numaralı düğümler
     s += '<g class="w-nodes">' + TYPES.map(function (t) {

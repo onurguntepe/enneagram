@@ -204,7 +204,7 @@ input[type="text"]::placeholder { color: var(--steel); }
 .w-num.in.f { fill: #fff; }
 .w-val, .w-node, .w-name, .w-num { cursor: default; }
 .w-hovering .w-val:not(.hot), .w-hovering .w-node:not(.hot), .w-hovering .w-name:not(.hot), .w-hovering .w-num:not(.hot) { opacity: .28; }
-.w-anim .w-draw { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 1.1s var(--ease) .1s forwards; }
+.w-anim .w-draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 1.1s var(--ease) .1s forwards; }
 .w-anim .w-nodes, .w-anim .w-labels, .w-anim .w-arrows, .w-anim .w-hub { animation: wfade .5s var(--ease) .75s backwards; }
 @keyframes wfade { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 720px) {
@@ -337,6 +337,22 @@ tbody tr:hover td { background: var(--sheet); }
   .draw path.leader, .draw polyline.leader { stroke-dashoffset: 0; }
 }
 
+/* Ana sayfa masaüstünde tek ekran: kaydırma yok, omurga ekran boyu */
+@media (min-width: 1081px) and (min-height: 700px) {
+  main:has(.hero) { padding-bottom: 0; }
+  .hero { height: calc(100dvh - var(--toph)); min-height: 0; }
+  .hero-l { padding: 36px 44px 28px 0; justify-content: center; gap: 20px; min-height: 0; }
+  .hero h1 { font-size: clamp(3rem, 4.4vw, 4.4rem); }
+  .parts li { padding: 10px 0; }
+  .hero-r { padding: 24px 0 24px 40px; gap: 16px; min-height: 0; }
+  .stage3d.st-intro svg { max-height: calc(100dvh - var(--toph) - 330px); }
+}
+@media (min-width: 1081px) and (min-height: 700px) and (max-height: 760px) {
+  .hero-l { padding: 24px 44px 18px 0; gap: 14px; }
+  .hero h1 { font-size: clamp(2.8rem, 4vw, 3.8rem); }
+  .parts li { padding: 7px 0; }
+  .hero-r:has(.resume) .stage3d.st-intro svg { max-height: calc(100dvh - var(--toph) - 450px); }
+}
 /* Duyarlı */
 @media (max-height: 640px) and (min-width: 721px) {
   .quiz { height: auto; overflow: visible; }

@@ -401,7 +401,7 @@
       resume = '<div class="resume"><b>Yarım kalan envanter</b><span class="mono">' + n + ' / 179 madde yanıtlandı' + (pending.meta && pending.meta.name ? ' · ' + esc(pending.meta.name) : '') + '</span><div class="row"><button class="btn primary" id="resume">Kaldığım yerden devam' + icon('right') + '</button><button class="btn danger" id="discard">' + icon('trash') + 'Sil</button></div></div>';
     }
     v.innerHTML = '<div class="hero">' +
-      '<div class="hero-l"><h1 class="wipe">Neyi <span class="r">neden</span> yaptığınızı gösteren profil</h1>' +
+      '<div class="hero-l"><h1 class="wipe">Kendinizi tanıyın, <span class="r">ekibinizi</span> anlayın</h1>' +
       '<p class="lede">Enneagram dokuz temel motivasyon örüntüsünü tanımlar. Bu envanter davranıştan çok davranışın arkasındaki arzu ve kaygıyı ölçer; sonucu güven düzeyi ve geçerlilik kontrolüyle verir.</p>' +
       '<ul class="parts">' +
       '<li><span class="n">01</span><div><b>Motivasyon</b><span>108 ifade · arzu, korku, dikkat ve ifade boyutları</span></div><em>~18 DK</em></li>' +
@@ -507,9 +507,8 @@
       '<div><h2>Kör noktalar</h2><ul class="list">' + T.blind.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div></div>';
     var dyn = '<h2 id="r-yon">Baskı ve rahatlık yönleri</h2><div class="grid2"><div class="dir"><span class="bign">' + sc.lines.stress + '</span><div><h3 style="margin-top:4px">Baskı altında</h3><p>' + esc(T.stress) + '</p></div></div>' +
       '<div class="dir"><span class="bign r">' + sc.lines.growth + '</span><div><h3 style="margin-top:4px">Rahatladığında</h3><p>' + esc(T.growth) + '</p></div></div></div>';
-    function lvIcon(f) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + hexPath(12, 12, 10.5) + '" fill="' + f + '" style="stroke:var(--ink)" stroke-width="1.5"/></svg>'; }
     var lv = '<h2 id="r-duzey">Gelişim düzeyleri</h2><p class="muted">Aynı tip, iç dengesine göre çok farklı görünebilir. Envanter düzeyi ölçmez; bu açıklamalar kendi gözleminiz içindir.</p><div class="levels">' +
-      '<div><h3>' + lvIcon('var(--sheet)') + 'Dengeli</h3><p>' + esc(T.levels.saglikli) + '</p></div><div><h3>' + lvIcon('url(#p-dot)') + 'Ortalama</h3><p>' + esc(T.levels.ortalama) + '</p></div><div><h3>' + lvIcon('var(--ink)') + 'Zorlandığında</h3><p>' + esc(T.levels.zorlanan) + '</p></div></div>';
+      '<div><h3>' + 'Dengeli</h3><p>' + esc(T.levels.saglikli) + '</p></div><div><h3>' + 'Ortalama</h3><p>' + esc(T.levels.ortalama) + '</p></div><div><h3>' + 'Zorlandığında</h3><p>' + esc(T.levels.zorlanan) + '</p></div></div>';
 
     var instLabels = {}; INST.forEach(function (k) { instLabels[k] = { name: CT.instincts[k].name, tip: CT.instincts[k].text }; });
     var nuance = '<div class="grid2" id="r-alt"><div><h2>Kanat ' + sc.wing.key + '</h2><h3>' + esc(wing.name) + '</h3><p>' + esc(wing.text) + '</p>' +
@@ -716,7 +715,7 @@
       TYPES.forEach(function (b, j) {
         var r = M[i][j], x = off + j * cs, y = off + i * cs;
         var col = isNaN(r) ? 'var(--fog)' : r >= 0 ? 'color-mix(in oklab, var(--red) ' + Math.round(Math.min(1, r) * 100) + '%, var(--sheet))' : 'color-mix(in oklab, var(--ink) ' + Math.round(Math.min(1, -r) * 100) + '%, var(--sheet))';
-        out += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (cs - 2) + '" height="' + (cs - 2) + '" fill="' + (i === j ? 'url(#p-dot)' : col) + '" data-tip="' + esc('Tip ' + a + ' · Tip ' + b + '<br>r = ' + (isNaN(r) ? '-' : r.toFixed(2))) + '"/>';
+        out += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (cs - 2) + '" height="' + (cs - 2) + '" fill="' + (i === j ? 'var(--track)' : col) + '" data-tip="' + esc('Tip ' + a + ' · Tip ' + b + '<br>r = ' + (isNaN(r) ? '-' : r.toFixed(2))) + '"/>';
       });
     });
     var ly = off + cs * 9 + 22;
