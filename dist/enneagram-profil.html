@@ -2208,7 +2208,8 @@ tbody tr:hover td { background: var(--sheet); }
       TYPES.forEach(function (b, j) {
         var r = M[i][j], x = off + j * cs, y = off + i * cs;
         var col = isNaN(r) ? 'var(--fog)' : r >= 0 ? 'color-mix(in oklab, var(--red) ' + Math.round(Math.min(1, r) * 100) + '%, var(--sheet))' : 'color-mix(in oklab, var(--ink) ' + Math.round(Math.min(1, -r) * 100) + '%, var(--sheet))';
-        out += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (cs - 2) + '" height="' + (cs - 2) + '" fill="' + (i === j ? 'var(--track)' : col) + '" data-tip="' + esc('Tip ' + a + ' · Tip ' + b + '<br>r = ' + (isNaN(r) ? '-' : r.toFixed(2))) + '"/>';
+        out += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (cs - 2) + '" height="' + (cs - 2) + '" fill="' + (i === j ? 'var(--paper)' : col) + '" data-tip="' + esc(i === j ? 'Tip ' + a + ' · kendisi (karşılaştırılmaz)' : 'Tip ' + a + ' · Tip ' + b + '<br>r = ' + (isNaN(r) ? '-' : r.toFixed(2))) + '"/>' +
+          (i === j ? '<line x1="' + (x + 6) + '" y1="' + (y + cs - 6) + '" x2="' + (x + cs - 6) + '" y2="' + (y + 6) + '" style="stroke:var(--ink)" stroke-width="1.5" pointer-events="none"/>' : '');
       });
     });
     var ly = off + cs * 9 + 22;
