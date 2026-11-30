@@ -1,0 +1,11 @@
+# Proje içi çalışma notları ve tanıtım malzemesi (depoya girmez)
+KARARLAR.md
+PRODUCT.md
+DESIGN.md
+stil/
+linkedin-karusel/
+.claude/
+__pycache__/
+*.log
+Thumbs.db
+.DS_Store

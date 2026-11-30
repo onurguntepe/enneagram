@@ -1,0 +1,15 @@
+{
+  "name": "Enneagram Profil",
+  "short_name": "Enneagram",
+  "description": "Ücretsiz ve açık kaynak Türkçe Enneagram öz-değerlendirme envanteri. Veri toplamaz.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ecebe6",
+  "theme_color": "#ec2226",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

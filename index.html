@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ücretsiz ve açık kaynak Türkçe Enneagram öz-değerlendirme envanteri. Veri toplamaz; her şey bu cihazda kalır.">
+<title>Enneagram Profil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ec2226'/%3E%3Cpath d='M16 5 26 22H6z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<!--
+  YÖN SÖZLEŞMESİ (stil/stil-prompt.md: Kırmızı Omurga — Teknik Editoryal)
+  DÜNYA: Kâğıt zemin, mürekkep teknik çizgi, tek sinyal kırmızısı (#EC2226); DIN tabanlı dar başlıklar; mono mikro veri.
+  İLK GÖRÜNÜM: Kırmızı omurgada dev "9", solda dar büyük başlık ve 4 bölüm, sağda kırmızı akışkan kütle üzerinde patlatılmış teknik enneagram kadranı.
+  İMZA ETKİLEŞİM: Kadran çizgileri ve etiket kılavuzları çizilerek açılır; yanıtlar ölçü cetvelinde işaretlenir.
+  KATEGORİ KODU: Merkezler renkle değil dokuyla: beden = dolu, kalp = tarama, zihin = tram nokta. Kırmızı yalnız odak (ana tip, aktif durum).
+-->
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--sheet)"/><rect width="1.6" height="5" style="fill:var(--ink)"/></pattern>
+  <pattern id="p-dot" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--sheet)"/><circle cx="2.5" cy="2.5" r="1.45" style="fill:var(--ink)"/></pattern>
+  <pattern id="p-dotw" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.1" fill="#fff" fill-opacity=".55"/></pattern>
+  <pattern id="p-dotr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--sheet)"/><circle cx="3" cy="3" r="1.7" style="fill:var(--red)"/></pattern>
+</defs></svg>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/envanter" aria-label="Enneagram Profil, ana sayfa"><i aria-hidden="true"></i><b>Enneagram <span>Profil</span></b></a>
+    <nav class="nav" aria-label="Bölümler">
+      <a href="#/envanter">Envanter</a>
+      <a href="#/rapor">Rapor</a>
+      <a href="#/ekip">Ekip paneli</a>
+      <a href="#/psikometri">Psikometri</a>
+      <a href="#/hakkinda">Yöntem</a>
+    </nav>
+    <div class="topmeta">
+      <span class="mono">v1.0 · 179 madde · veri toplamaz</span>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+<main>
+  <section class="view" id="v-envanter" aria-live="polite"></section>
+  <section class="view" id="v-rapor" hidden></section>
+  <section class="view" id="v-ekip" hidden></section>
+  <section class="view" id="v-psikometri" hidden></section>
+  <section class="view" id="v-hakkinda" hidden></section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="src/items.js"></script>
+<script src="src/content.js"></script>
+<script src="src/engine.js"></script>
+<script src="app/wheel.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

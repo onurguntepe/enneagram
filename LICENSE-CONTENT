@@ -1,0 +1,19 @@
+Enneagram Profil — içerik lisansı
+
+src/items.js içindeki envanter maddeleri ile src/content.js içindeki tip, kanat, alt tip,
+merkez ve yorum metinleri Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0) lisansı ile paylaşılır.
+
+Özet (bağlayıcı metin değildir):
+- Paylaşabilir, kopyalayabilir ve yeniden dağıtabilirsiniz.
+- Uyarlayabilir, değiştirebilir ve ticari amaçla da kullanabilirsiniz.
+- Koşul: Uygun atıf yapmalı (ör. "Enneagram Profil katkıcıları, CC BY 4.0"), lisansa bağlantı vermeli
+  ve değişiklik yaptıysanız bunu belirtmelisiniz.
+
+Bağlayıcı lisans metni: https://creativecommons.org/licenses/by/4.0/legalcode.tr
+
+Özgünlük beyanı: Maddeler ve metinler bu proje için özgün olarak yazılmıştır. RHETI, iEQ9, KEPTI,
+WEPSS veya başka bir ticari/yayımlanmış envanterin maddeleri ya da çevirileri kullanılmamıştır.
+Eski taslak dosyalarla benzerlik taraması tests/originality_check.py ile yapılır.
+
+Kullanım uyarısı: İçerik gelişim amaçlıdır; psikolojik tanı aracı değildir ve işe alım, terfi
+veya eleme kararında tek başına kullanılmamalıdır.

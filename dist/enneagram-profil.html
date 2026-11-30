@@ -1,0 +1,2296 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ücretsiz ve açık kaynak Türkçe Enneagram öz-değerlendirme envanteri. Veri toplamaz; her şey bu cihazda kalır.">
+<title>Enneagram Profil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ec2226'/%3E%3Cpath d='M16 5 26 22H6z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+/* Enneagram Profil Envanteri — arayüz. Kod lisansı: MIT.
+   Görsel dil: "Kırmızı Omurga — Teknik Editoryal" (stil/stil-prompt.md).
+   Kâğıt zemin, mürekkep çizgi işi, tek sinyal kırmızısı; kategoriler renkle değil dokuyla (dolu, tarama, tram). */
+
+:root {
+  --paper: #ecebe6;
+  --sheet: #f6f5f1;
+  --track: #d2d0c9;
+  --white: #ffffff;
+  --ink: #171a20;
+  --graphite: #3b3f44;
+  --steel: #5c5f63;
+  --fog: #bdbbb4;
+  --hair: #d3d2cb;
+  --red: #ec2226;
+  --red-deep: #a7312b;
+  --on-red: #ffffff;
+  --brass: #9e7747;
+  --mass: #a7312b;
+  --good: #2b6a3d;
+  --warn: #8a5a00;
+  --bad: #a7312b;
+  --focus: #ec2226;
+  --display: Bahnschrift, "DIN Condensed", "DIN Alternate", "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "Cascadia Mono", "SF Mono", Consolas, ui-monospace, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --spine: 112px;
+  --toph: 71px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14161a; --sheet: #1b1e23; --track: #2e3239; --white: #22262c; --ink: #ecebe6; --graphite: #c4c6c8; --steel: #9a9da1;
+    --fog: #50555d; --hair: #30343b; --red-deep: #ff6b5e; --good: #63b479; --warn: #d9a441; --bad: #ff6b5e; --focus: #ff6b5e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14161a; --sheet: #1b1e23; --track: #2e3239; --white: #22262c; --ink: #ecebe6; --graphite: #c4c6c8; --steel: #9a9da1;
+  --fog: #50555d; --hair: #30343b; --red-deep: #ff6b5e; --good: #63b479; --warn: #d9a441; --bad: #ff6b5e; --focus: #ff6b5e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15.5px/1.55 var(--text); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--red); color: var(--on-red); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+p { margin: 0 0 .8rem; max-width: 70ch; }
+* { scrollbar-color: var(--fog) transparent; }
+.svgdefs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Tipografi */
+.d, h1, h2, h3 { font-family: var(--display); font-stretch: 75%; font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; line-height: .98; margin: 0; text-wrap: balance; padding-top: .06em; }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
+h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); margin: 3rem 0 1rem; position: relative; padding-top: 18px; }
+h2::before { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 5px; background: var(--red); }
+h3 { font-size: 1.25rem; margin: 1.4rem 0 .5rem; line-height: 1.1; }
+.red { color: var(--red); }
+.mono, .micro { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); line-height: 1.5; }
+.muted { color: var(--steel); }
+.lede { font-size: 1.12rem; color: var(--graphite); max-width: 52ch; }
+
+/* Cetvel çizgisi */
+.ruler { height: 12px; background:
+  repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px) bottom / 100% 5px no-repeat,
+  repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 100px) bottom / 100% 12px no-repeat; opacity: .55; }
+
+/* Üst çubuk */
+.top { background: var(--sheet); position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--ink); }
+.top-in { max-width: 1320px; margin: 0 auto; display: flex; align-items: stretch; gap: 22px; padding: 0 28px; min-height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.brand i { width: 22px; height: 22px; background: var(--red); display: block; }
+.brand b { font-family: var(--display); font-stretch: 75%; font-size: 1.45rem; letter-spacing: .01em; text-transform: uppercase; line-height: 1; }
+.brand b span { color: var(--red); }
+.nav { display: flex; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.nav a { display: flex; align-items: center; padding: 0 16px; color: var(--graphite); text-decoration: none; font-family: var(--display); font-stretch: 75%; font-weight: 600; font-size: 1.08rem; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; border-bottom: 4px solid transparent; border-top: 4px solid transparent; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.nav a:hover { color: var(--ink); border-bottom-color: var(--fog); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--red); }
+.topmeta { display: flex; align-items: center; gap: 14px; }
+.iconbtn { background: none; border: 1px solid var(--fog); color: var(--ink); width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; flex: none; }
+.iconbtn:hover { border-color: var(--ink); }
+.iconbtn svg, .btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; }
+
+main { max-width: 1320px; margin: 0 auto; padding: 0 28px 90px; }
+.view[hidden] { display: none !important; }
+/* Anket ekranı tek ekrana sığar; alt boşluk kaydırma yaratmasın */
+main:has(.quiz) { padding-bottom: 0; }
+
+/* Düğmeler, alanlar */
+.btn { display: inline-flex; align-items: center; gap: 9px; justify-content: center; font: 600 1.02rem/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .03em; padding: 12px 18px; cursor: pointer; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; transition: background .18s var(--ease), color .18s var(--ease), transform .12s var(--ease); }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.quiet { border-color: transparent; color: var(--graphite); padding-left: 8px; padding-right: 8px; }
+.btn.quiet:hover { background: transparent; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.btn.danger { border-color: transparent; color: var(--bad); }
+.btn.danger:hover { background: transparent; text-decoration: underline; }
+.btn[disabled] { opacity: .35; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+label.field { display: grid; gap: 6px; }
+label.field > span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+input[type="text"] { font: 16px/1.3 var(--text); color: var(--ink); background: var(--white); border: 0; border-bottom: 1.5px solid var(--ink); padding: 10px 2px; min-width: 0; border-radius: 0; }
+input[type="text"]:focus { outline: none; border-bottom-color: var(--red); }
+input[type="text"]::placeholder { color: var(--steel); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--graphite); max-width: 70ch; }
+.check input { margin-top: 3px; accent-color: var(--red); width: 16px; height: 16px; flex: none; }
+
+/* Levha: kesim işaretli kâğıt */
+.sheet { background: var(--sheet); position: relative; padding: 26px; }
+.sheet::before, .sheet::after { content: ""; position: absolute; width: 14px; height: 14px; border: 0 solid var(--ink); }
+.sheet::before { left: -1px; top: -1px; border-left-width: 1.5px; border-top-width: 1.5px; }
+.sheet::after { right: -1px; bottom: -1px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+
+/* Omurga */
+.spine { background: var(--red); color: var(--on-red); position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 8px; gap: 6px; }
+.spine .mono { color: rgba(255,255,255,.86); }
+.spine .num { font-family: var(--display); font-stretch: 75%; font-weight: 700; color: #fff; line-height: .95; padding-top: .04em; font-size: 7.6rem; letter-spacing: -.02em; text-align: center; }
+.spine .num.two { font-size: 5.6rem; }
+.spine .ticks { flex: 1; width: 28px; min-height: 60px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.75) 0 1px, transparent 1px 9px); margin: 10px 0; -webkit-mask: linear-gradient(90deg, #000 40%, transparent 41%); mask: linear-gradient(90deg, #000 40%, transparent 41%); }
+.hexfield { position: absolute; pointer-events: none; z-index: 0; }
+.hexfield::before { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: .16; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72.75' viewBox='0 0 42 72.75'%3E%3Cpath d='M21 0 42 12.12v24.25L21 48.5 0 36.37V12.12zM21 48.5v24.25M0 36.37 0 72.75M42 36.37V72.75' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 42px 72.75px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72.75' viewBox='0 0 42 72.75'%3E%3Cpath d='M21 0 42 12.12v24.25L21 48.5 0 36.37V12.12zM21 48.5v24.25M0 36.37 0 72.75M42 36.37V72.75' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 42px 72.75px; }
+.hexfield::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(225deg, transparent 20%, var(--paper) 75%); }
+
+/* Giriş */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) var(--spine) minmax(0, 1.05fr); min-height: calc(100vh - 71px); }
+.hero-l { padding: 56px 44px 40px 0; display: flex; flex-direction: column; gap: 26px; }
+.hero-r { position: relative; padding: 40px 0 40px 40px; display: flex; flex-direction: column; gap: 24px; justify-content: center; }
+.hero h1 .r { color: var(--red); display: block; }
+.parts { list-style: none; padding: 0; margin: 4px 0 0; border-top: 1.5px solid var(--ink); }
+.parts li { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.parts .n { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 2.1rem; line-height: 1; color: var(--red); }
+.parts b { font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; text-transform: uppercase; display: block; line-height: 1; }
+.parts span { color: var(--graphite); font-size: 14px; }
+.parts em { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--steel); white-space: nowrap; }
+.figwrap { position: relative; }
+.blob { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.figwrap .chart { position: relative; z-index: 1; }
+.startbox { display: grid; gap: 16px; position: relative; z-index: 2; }
+.startbox .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.resume { display: grid; gap: 10px; border-top: 1.5px solid var(--ink); padding: 18px 0 4px; position: relative; }
+.resume::before { content: ""; position: absolute; left: 0; top: -1.5px; width: 30px; height: 5px; background: var(--red); }
+.resume b { font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; text-transform: uppercase; }
+
+/* Envanter */
+.quiz { display: grid; grid-template-columns: var(--spine) minmax(0, 1fr); height: calc(100dvh - var(--toph)); overflow: hidden; }
+.quiz-main { padding: 26px 0 22px 48px; display: flex; flex-direction: column; gap: 20px; max-width: 980px; min-height: 0; }
+.qbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.qruler { position: relative; height: 26px; }
+.qruler svg { width: 100%; height: 26px; display: block; }
+.qtext { font-family: var(--display); font-stretch: 75%; font-weight: 650; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.12; letter-spacing: -.01em; max-width: 24ch; text-wrap: pretty; min-height: 3.1em; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.opt { font: 500 15px/1.2 var(--text); color: var(--ink); background: transparent; text-align: left; border: 0; border-left: 1px solid var(--hair); padding: 12px 14px 14px; cursor: pointer; display: grid; gap: 12px; min-height: 128px; align-content: space-between; transition: background .15s var(--ease), color .15s var(--ease); }
+.opt:first-child { border-left: 0; }
+.opt:hover { background: var(--sheet); }
+.opt .k { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--steel); }
+.opt .lab { font-family: var(--display); font-stretch: 75%; font-weight: 600; font-size: 1.25rem; text-transform: uppercase; line-height: 1; }
+.opt svg { width: 46px; height: 46px; }
+.opt[aria-pressed="true"] { background: var(--red); color: var(--on-red); }
+.opt[aria-pressed="true"] .k { color: rgba(255,255,255,.85); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1.5px solid var(--ink); }
+.pair .side { padding: 22px 22px 22px 0; font-family: var(--display); font-stretch: 75%; font-weight: 650; font-size: 1.75rem; line-height: 1.12; min-height: 120px; transition: color .2s var(--ease); }
+.pair .side + .side { padding-left: 22px; border-left: 1px solid var(--hair); }
+.pair .side .mono { display: block; margin-bottom: 10px; }
+.pair .side.lean { color: var(--red); }
+.fcscale { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.fcscale .opt { min-height: 84px; }
+.qnav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 10px; }
+.section-break { display: grid; gap: 18px; max-width: 62ch; padding-top: 30px; }
+.section-break h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+
+/* Enneagram çarkı (SVG, düz baskı) — uyum sözleşmesi: 4 ton, 2 kalınlık */
+.stage3d { position: relative; width: 100%; }
+.stage3d.st-intro { max-width: 640px; margin: 0 auto; }
+.wheel { width: 100%; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.stage3d.st-report .wheel { max-height: 82vh; }
+.stage3d.st-team .wheel { max-height: 76vh; }
+.w-track { fill: var(--track); }
+.w-val { fill: var(--ink); transition: opacity .2s; }
+.w-val.f { fill: var(--red); }
+.w-scale { fill: none; stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+.w-band { fill: var(--ink); }
+.w-ctext { font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: .16em; fill: var(--ink); }
+.w-hair { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.w-arrow { stroke: var(--red); stroke-width: 3; fill: none; }
+.w-arrowhead { fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: miter; }
+.w-alab rect { fill: var(--paper); }
+.w-alab text { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 15px; fill: var(--red); text-anchor: middle; letter-spacing: .03em; }
+.w-node circle { fill: var(--paper); stroke: var(--ink); stroke-width: 3; transition: opacity .2s; }
+.w-node text { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 26px; fill: var(--ink); text-anchor: middle; }
+.w-node.f circle { fill: var(--red); stroke: var(--red); }
+.w-node.f text { fill: #fff; }
+.w-hub circle { fill: var(--ink); }
+.w-hub-s { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .2em; fill: var(--paper); text-anchor: middle; }
+.w-hub-n { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 66px; fill: var(--paper); text-anchor: middle; }
+.w-name { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 17px; letter-spacing: .03em; fill: var(--ink); transition: opacity .2s; }
+.w-name.f { fill: var(--red); }
+.w-num { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 28px; fill: var(--ink); text-anchor: middle; transition: opacity .2s; }
+.w-num.in { fill: var(--paper); }
+.w-num.f:not(.in) { fill: var(--red); }
+.w-num.in.f { fill: #fff; }
+.w-val, .w-node, .w-name, .w-num { cursor: default; }
+.w-hovering .w-val:not(.hot), .w-hovering .w-node:not(.hot), .w-hovering .w-name:not(.hot), .w-hovering .w-num:not(.hot) { opacity: .28; }
+.w-anim .w-draw { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 1.1s var(--ease) .1s forwards; }
+.w-anim .w-nodes, .w-anim .w-labels, .w-anim .w-arrows, .w-anim .w-hub { animation: wfade .5s var(--ease) .75s backwards; }
+@keyframes wfade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 720px) {
+  .w-name { font-size: 22px; }
+  .w-num { font-size: 32px; }
+  .w-ctext { font-size: 15px; }
+}
+.stagewrap { margin-top: 26px; }
+.legend-note { margin-left: auto; }
+.print-only { display: none; }
+
+/* Rapor */
+.report { display: grid; grid-template-columns: calc(var(--spine) + 30px) minmax(0, 1fr); }
+.report .spine, .quiz .spine { position: sticky; top: var(--toph); height: calc(100dvh - var(--toph)); align-self: start; }
+.spine-nav { display: grid; gap: 2px; margin-top: 16px; width: 100%; }
+.spine-nav a { color: #fff; text-decoration: none; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; white-space: nowrap; cursor: pointer; text-transform: uppercase; padding: 6px 6px 6px 18px; position: relative; opacity: .82; }
+.spine-nav a::before { content: ""; position: absolute; left: 4px; top: 50%; width: 9px; height: 1.5px; background: #fff; }
+.spine-nav a:hover { opacity: 1; background: rgba(0,0,0,.14); }
+.rbody { padding: 34px 0 40px 48px; min-width: 0; }
+.rhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.rhead h1 { font-size: clamp(3rem, 7vw, 6.4rem); }
+.rhead h1 .r { color: var(--red); display: block; font-size: .5em; line-height: 1.1; margin-bottom: .08em; }
+.rhead .essence { font-size: 1.15rem; color: var(--graphite); margin: 16px 0 6px; max-width: 56ch; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); margin: 28px 0 0; }
+.facts > div { padding: 14px 16px 16px 0; display: grid; gap: 6px; align-content: start; }
+.facts > div + div { padding-left: 16px; border-left: 1px solid var(--hair); }
+.facts dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.facts dd { margin: 0; font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 2.2rem; line-height: 1; text-transform: uppercase; padding-top: .05em; }
+.facts dd small { display: block; font-family: var(--text); font-stretch: 100%; font-weight: 400; font-size: 13px; color: var(--graphite); text-transform: none; margin-top: 6px; line-height: 1.3; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border: 1.5px solid currentColor; }
+.badge svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.badge.good { color: var(--good); } .badge.warn { color: var(--warn); } .badge.bad { color: var(--bad); }
+.facts .badge { font-size: 13px; }
+.plate { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; margin-top: 36px; align-items: start; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--graphite); font-family: var(--text); font-size: 12px; }
+.chart .mtxt { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; fill: var(--steel); }
+.chart .dtxt { font-family: var(--display); font-stretch: 75%; font-weight: 700; text-transform: uppercase; fill: var(--ink); }
+.chart .tick { stroke: var(--ink); }
+.chart .hair { stroke: var(--fog); }
+.chart .nlab { display: none; }
+.chart .nlab.always { display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 10px 0 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { width: 16px; height: 12px; }
+.prose dl { display: grid; grid-template-columns: 12rem 1fr; margin: 0; border-top: 1.5px solid var(--ink); }
+.prose dt, .prose dd { padding: 12px 0; border-bottom: 1px solid var(--hair); margin: 0; }
+.prose dt { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; line-height: 1.1; }
+.prose dd { max-width: 70ch; }
+.list { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
+.list li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--hair); position: relative; max-width: 70ch; }
+.list li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 7px; height: 7px; background: var(--ink); }
+.list.r li::before { background: var(--red); }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--ink); }
+.levels > div { padding: 16px 18px 6px 0; }
+.levels > div + div { padding-left: 18px; border-left: 1px solid var(--hair); }
+.levels h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+.levels h3 svg { width: 22px; height: 22px; flex: none; }
+.dir { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; border-top: 1.5px solid var(--ink); padding-top: 14px; }
+.dir .bign { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 5rem; line-height: .95; }
+.dir .bign.r { color: var(--red); }
+.note { border-top: 1.5px solid var(--ink); padding-top: 14px; margin-top: 44px; color: var(--steel); font-size: 13px; }
+.flags { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.flags li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; font-size: 14px; }
+.flags svg { width: 15px; height: 15px; stroke-width: 2.2; fill: none; margin-top: 3px; }
+.flags .w svg { stroke: var(--warn); } .flags .b svg { stroke: var(--bad); } .flags .g svg { stroke: var(--good); }
+.readout { border-top: 1.5px solid var(--ink); }
+.readout div { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.readout span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+.readout b { font-family: var(--display); font-stretch: 75%; font-size: 1.5rem; line-height: 1.1; }
+.empty { display: grid; gap: 16px; justify-items: start; max-width: 760px; padding: 50px 0; }
+.empty h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: st; border-top: 1.5px solid var(--ink); width: 100%; }
+.steps li { counter-increment: st; position: relative; padding: 14px 0 14px 58px; border-bottom: 1px solid var(--hair); max-width: 70ch; }
+.steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-family: var(--mono); font-size: 13px; color: var(--red); }
+.steps li b { display: block; }
+.savehint { margin: 6px 0 0; color: var(--steel); }
+
+/* Tablolar */
+.tablewrap { overflow-x: auto; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); font-weight: 500; position: sticky; top: 0; background: var(--paper); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--sheet); }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 1.05rem; text-transform: uppercase; white-space: nowrap; }
+.tag svg { width: 14px; height: 14px; flex: none; }
+.st { display: inline-flex; gap: 5px; align-items: center; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.st svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.st.good { color: var(--good); } .st.warn { color: var(--warn); } .st.bad { color: var(--bad); }
+
+/* Ekip */
+.pagehead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding-top: 40px; }
+.drop { border: 1.5px dashed var(--ink); padding: 20px 22px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; transition: background .2s var(--ease); }
+.drop.over { background: var(--sheet); border-style: solid; border-color: var(--red); }
+.drop b { font-family: var(--display); font-stretch: 75%; font-size: 1.35rem; text-transform: uppercase; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); margin: 26px 0; }
+.kpis > div { padding: 14px 0 16px; display: grid; gap: 6px; }
+.kpis > div + div { border-left: 1px solid var(--hair); padding-left: 18px; }
+.kpis b { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: 4.4rem; line-height: .95; }
+.kpis b.r { color: var(--red); }
+.insights { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--ink); }
+.insights li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--hair); position: relative; max-width: 72ch; }
+.insights li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 8px; height: 8px; background: var(--red); transform: rotate(45deg); }
+
+/* İpucu, bildirim */
+.tip { position: fixed; pointer-events: none; z-index: 60; background: var(--ink); color: var(--paper); font-size: 12.5px; line-height: 1.4; padding: 8px 10px; max-width: 270px; opacity: 0; transition: opacity .12s; border-top: 3px solid var(--red); }
+.tip.on { opacity: 1; }
+.tip b { font-family: var(--display); font-stretch: 75%; text-transform: uppercase; font-size: 14px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--paper); padding: 12px 18px; font-size: 14px; opacity: 0; transition: opacity .25s var(--ease), transform .25s var(--ease); z-index: 70; border-top: 3px solid var(--red); }
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.about { max-width: 80ch; padding-top: 30px; }
+.formula { font-family: var(--mono); font-size: 12.5px; line-height: 1.8; background: var(--sheet); padding: 16px 18px; overflow-x: auto; border-top: 1.5px solid var(--ink); position: relative; }
+.formula::before { content: ""; position: absolute; left: 0; top: -1.5px; width: 30px; height: 5px; background: var(--red); }
+
+/* Hareket: çizim ve silme */
+.draw path.leader, .draw polyline.leader { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw .9s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.wipe { animation: wipe .6s var(--ease) backwards; }
+@keyframes wipe { from { clip-path: inset(-.4em 100% -.4em -.2em); } to { clip-path: inset(-.4em -.2em -.4em -.2em); } }
+.spine.enter { animation: spinein .55s var(--ease) backwards; }
+@keyframes spinein { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .draw path.leader, .draw polyline.leader { stroke-dashoffset: 0; }
+}
+
+/* Duyarlı */
+@media (max-height: 640px) and (min-width: 721px) {
+  .quiz { height: auto; overflow: visible; }
+}
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 90px; }
+  .hero-r { grid-column: 1 / -1; padding: 10px 0 30px; }
+  .plate, .grid2 { grid-template-columns: 1fr; gap: 28px; }
+  .grid3 { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts > div:nth-child(4) { border-left: 0; padding-left: 0; }
+  .facts > div:nth-child(n+4) { border-top: 1px solid var(--hair); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .kpis > div:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 720px) {
+  :root { --spine: 0px; }
+  body { font-size: 15px; }
+  .top-in { padding: 0 16px; gap: 10px; flex-wrap: wrap; min-height: 50px; }
+  .topmeta .mono { display: none; }
+  .nav { order: 3; width: 100%; margin-left: 0; border-top: 1px solid var(--hair); }
+  .nav a { padding: 10px 12px; font-size: 1rem; }
+  main { padding: 0 16px 70px; }
+  .hero, .quiz, .report { grid-template-columns: 1fr; min-height: 0; }
+  .spine { flex-direction: row; justify-content: flex-start; padding: 14px 16px; margin: 0 -16px; gap: 14px; }
+  .spine .num { font-size: 4.4rem; } .spine .num.two { font-size: 3.6rem; }
+  .spine .ticks { display: none; }
+  .hero .spine { order: -1; }
+  .hero-l { padding: 26px 0 10px; }
+  .report .spine { position: static; height: auto; }
+  .spine-nav { display: none; }
+  .quiz-main, .rbody { padding: 22px 0 30px; }
+  .quiz { height: auto; overflow: visible; }
+  .report .spine, .quiz .spine { position: static; height: auto; }
+  .legend-note { margin-left: 0; }
+  .qtext { min-height: 0; font-size: 2rem; }
+  .scale { grid-template-columns: 1fr; }
+  .opt { min-height: 0; grid-template-columns: 34px 1fr 40px; align-items: center; border-left: 0; border-top: 1px solid var(--hair); padding: 10px 6px; gap: 10px; }
+  .opt:first-child { border-top: 0; }
+  .opt svg { width: 36px; height: 36px; }
+  .pair { grid-template-columns: 1fr; }
+  .pair .side { min-height: 0; font-size: 1.4rem; padding: 16px 0; }
+  .pair .side + .side { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .fcscale { grid-template-columns: 1fr 1fr; }
+  .fcscale .opt { border-left: 1px solid var(--hair); }
+  .rhead { grid-template-columns: 1fr; }
+  .rhead .toolbar { justify-content: flex-start; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(n) { border-left: 0; padding-left: 0; border-top: 1px solid var(--hair); }
+  .facts > div:nth-child(even) { border-left: 1px solid var(--hair); padding-left: 14px; }
+  .facts dd { font-size: 1.8rem; }
+  .levels { grid-template-columns: 1fr; }
+  .levels > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--hair); }
+  .prose dl { grid-template-columns: 1fr; }
+  .prose dt { border-bottom: 0; padding-bottom: 2px; }
+  .startbox .two { grid-template-columns: 1fr; }
+  .chart .lead-label { display: none; }
+  .chart .nlab { display: block; }
+  .pagehead { grid-template-columns: 1fr; }
+  .kpis b { font-size: 3.2rem; }
+}
+
+/* Yazdırma: A4 */
+@media print {
+  @page { size: A4; margin: 12mm 12mm 14mm; }
+  :root { --paper: #fff; --sheet: #fff; --white: #fff; --spine: 22mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 10pt; background: #fff; }
+  .top, .toolbar, .no-print, .tip, .toast, .spine-nav { display: none !important; }
+  .print-only { display: block !important; }
+  .fig2d .chart.figure { max-width: 150mm; margin: 0 auto; }
+  main { padding: 0; max-width: none; }
+  .view:not(#v-rapor) { display: none !important; }
+  .report .spine { position: static; height: auto; min-height: 260mm; }
+  .rbody { padding: 0 0 0 8mm; }
+  .plate { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid2 { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  h2 { break-after: avoid; margin-top: 7mm; }
+  .levels, .facts, .plate, table, .dir, .grid3 { break-inside: avoid; }
+  a { text-decoration: none; }
+}
+
+</style>
+</head>
+<body>
+<!--
+  YÖN SÖZLEŞMESİ (stil/stil-prompt.md: Kırmızı Omurga — Teknik Editoryal)
+  DÜNYA: Kâğıt zemin, mürekkep teknik çizgi, tek sinyal kırmızısı (#EC2226); DIN tabanlı dar başlıklar; mono mikro veri.
+  İLK GÖRÜNÜM: Kırmızı omurgada dev "9", solda dar büyük başlık ve 4 bölüm, sağda kırmızı akışkan kütle üzerinde patlatılmış teknik enneagram kadranı.
+  İMZA ETKİLEŞİM: Kadran çizgileri ve etiket kılavuzları çizilerek açılır; yanıtlar ölçü cetvelinde işaretlenir.
+  KATEGORİ KODU: Merkezler renkle değil dokuyla: beden = dolu, kalp = tarama, zihin = tram nokta. Kırmızı yalnız odak (ana tip, aktif durum).
+-->
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--sheet)"/><rect width="1.6" height="5" style="fill:var(--ink)"/></pattern>
+  <pattern id="p-dot" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--sheet)"/><circle cx="2.5" cy="2.5" r="1.45" style="fill:var(--ink)"/></pattern>
+  <pattern id="p-dotw" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.1" fill="#fff" fill-opacity=".55"/></pattern>
+  <pattern id="p-dotr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--sheet)"/><circle cx="3" cy="3" r="1.7" style="fill:var(--red)"/></pattern>
+</defs></svg>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/envanter" aria-label="Enneagram Profil, ana sayfa"><i aria-hidden="true"></i><b>Enneagram <span>Profil</span></b></a>
+    <nav class="nav" aria-label="Bölümler">
+      <a href="#/envanter">Envanter</a>
+      <a href="#/rapor">Rapor</a>
+      <a href="#/ekip">Ekip paneli</a>
+      <a href="#/psikometri">Psikometri</a>
+      <a href="#/hakkinda">Yöntem</a>
+    </nav>
+    <div class="topmeta">
+      <span class="mono">v1.0 · 179 madde · veri toplamaz</span>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+<main>
+  <section class="view" id="v-envanter" aria-live="polite"></section>
+  <section class="view" id="v-rapor" hidden></section>
+  <section class="view" id="v-ekip" hidden></section>
+  <section class="view" id="v-psikometri" hidden></section>
+  <section class="view" id="v-hakkinda" hidden></section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/*
+ * Enneagram Profil Envanteri — madde bankası
+ * İçerik lisansı: CC BY 4.0 (bkz. LICENSE-CONTENT). Tüm maddeler bu proje için özgün yazılmıştır (K-03, K-04).
+ *
+ * Bölüm A: 108 motivasyon maddesi (9 tip x 12), alt boyutlar: arzu, korku, dikkat, ifade. rev = ters kodlu.
+ *          + 6 tutarlılık maddesi (pair: eşlendiği madde) + 2 dikkat maddesi (expect: beklenen yanıt).
+ * Bölüm B: 36 zorunlu seçim çifti (her tip çifti bir kez, her tip 8 kez).
+ * Bölüm C: 27 içgüdü maddesi (KK, SO, BB x 9).
+ */
+(function (g) {
+  'use strict';
+
+  var FACETS = { a: 'Temel arzu', k: 'Temel korku', d: 'Dikkat odağı', i: 'Davranışsal ifade' };
+
+  // [tip, alt boyut, ters, metin]
+  var L = [
+    [1,'a',0,'İçimde, işlerin olması gereken doğru biçimini bilen bir ölçü vardır ve ona uymadan rahat edemem.'],
+    [1,'a',0,'Bir işi yalnızca bitirmek bana yetmez; doğru yapılmış olması gerekir.'],
+    [1,'a',0,'Kendimi iyi hissetmem, ilkelerime uygun davrandığımı bilmeme bağlıdır.'],
+    [1,'k',0,'Bir hatamın başkaları tarafından fark edilmesi bende uzun süre geçmeyen bir rahatsızlık bırakır.'],
+    [1,'k',0,'Kontrolsüz bir öfke göstermek, kendimde en az onaylayacağım şeylerden biridir.'],
+    [1,'k',0,'Özensiz ya da sorumsuz biri olarak görülme düşüncesi beni rahatsız eder.'],
+    [1,'d',0,'Bir ortama girdiğimde ilk dikkatimi çeken, düzeltilmesi gereken şeyler olur.'],
+    [1,'d',0,'Kafamın içinde yaptıklarımı sürekli değerlendiren, eleştiren bir ses vardır.'],
+    [1,'d',1,'Kurallar bana ters geldiğinde onları esnetmekte hiç zorlanmam.'],
+    [1,'i',0,'Başkalarının işi gelişigüzel yapması, dile getirmesem de içimde gerginlik yaratır.'],
+    [1,'i',0,'Dinlenmeye ancak yapılması gerekenler bittiğinde kendime izin veririm.'],
+    [1,'i',1,'Küçük kusurlar ve eksikler gözüme pek çarpmaz.'],
+
+    [2,'a',0,'Birinin hayatında gerçekten fark yarattığımı hissetmek bana en derin tatmini verir.'],
+    [2,'a',0,'İnsanlara yakın olmanın en doğal yolu bana onların ihtiyacını karşılamak gibi gelir.'],
+    [2,'a',0,'Sevildiğimi en çok, birine gerekli olduğumda hissederim.'],
+    [2,'k',0,'Verdiğim emeğin karşılıksız ya da görünmez kalması beni beklediğimden fazla incitir.'],
+    [2,'k',0,'İstenmediğimi ya da dışarıda bırakıldığımı hissetmek beni derinden sarsar.'],
+    [2,'k',0,'Kendi ihtiyacım için birinden yardım istemek bana bencilce gelir.'],
+    [2,'d',0,'Bir odaya girdiğimde kimin neye ihtiyacı olduğunu hemen sezerim.'],
+    [2,'d',0,'İnsanlarla ilişkimi, onlar için ne yapabileceğim üzerinden kurarım.'],
+    [2,'d',1,'Başkalarının duygusal ihtiyaçları dikkatimi pek çekmez; daha çok işin kendisine bakarım.'],
+    [2,'i',0,'İstenmeden yardıma koştuğum, sonra bunun fazla olduğunu fark ettiğim olur.'],
+    [2,'i',0,'Kendi yorgunluğumu, başkalarına destek olurken çoğu zaman sonradan fark ederim.'],
+    [2,'i',1,'İlişkilerde kendi ihtiyaçlarımı açıkça söyler, karşılanmasını beklerim.'],
+
+    [3,'a',0,'Bir alanda öne çıkan, başarılı biri olarak tanınmak beni güçlü biçimde harekete geçirir.'],
+    [3,'a',0,'Kendimi değerli hissetmem büyük ölçüde ulaştığım sonuçlara bağlıdır.'],
+    [3,'a',0,'Hedefi olmayan bir dönem bana boşa geçmiş zaman gibi gelir.'],
+    [3,'k',0,'Başkalarının önünde başarısız görünmek, yaşayabileceğim en rahatsız edici durumlardandır.'],
+    [3,'k',0,'Sıradan bir performans sergilediğimde kendimi olduğumdan daha az değerli hissederim.'],
+    [3,'k',0,'Yavaşladığımda ya da durduğumda geride kalacakmışım gibi bir tedirginlik duyarım.'],
+    [3,'d',0,'Yeni bir ortamda neyin takdir edildiğini hızla çözer, ona göre öne çıkarım.'],
+    [3,'d',0,'Duygularımı çoğu zaman işim bitene kadar beklemeye alırım.'],
+    [3,'d',0,'Kendimi tanıtırken karşımdakinin beklentisine göre vurguladığım yönleri değiştiririm.'],
+    [3,'i',0,'Ortaya koyduğum işin başkalarında bırakacağı izlenimi sık sık hesaba katarım.'],
+    [3,'i',1,'Amaçsız, verimsiz geçen bir günden sonra kendimi hiç suçlu hissetmem.'],
+    [3,'i',1,'Başkalarının başarılarımı bilip bilmemesi benim için pek fark etmez.'],
+
+    [4,'a',0,'Kim olduğumu yansıtan, başkalarınınkine benzemeyen bir hayat sürmek benim için vazgeçilmezdir.'],
+    [4,'a',0,'Yaşadıklarımın derin bir anlam taşıdığını hissetmeye ihtiyaç duyarım.'],
+    [4,'a',0,'Duygularımı olduğu gibi ve sahici biçimde ifade edebilmek benim için çok önemlidir.'],
+    [4,'k',0,'Sıradan, kimliksiz biri olup kalabalığın içinde kaybolmaktan korkarım.'],
+    [4,'k',0,'Bende temel bir şeyin eksik olduğu hissi zaman zaman içime çöker.'],
+    [4,'k',0,'Gerçek duygularımın anlaşılmaması beni insanlardan uzaklaştırır.'],
+    [4,'d',0,'Başkalarında olup bende olmayana dikkatim kolayca kayar.'],
+    [4,'d',0,'Hüzün gibi ağır duygulardan kaçmam; onları anlamaya çalışırım.'],
+    [4,'d',0,'Bir yerde kendimi farklı hissettiğimde bunu hem acı hem değerli bulurum.'],
+    [4,'i',0,'Ruh halim gün içinde belirgin biçimde iniş çıkış gösterir.'],
+    [4,'i',1,'Duygularımı uzun uzun düşünmek yerine pratik işlere geçmeyi tercih ederim.'],
+    [4,'i',1,'Başkalarıyla aynı tarzda olmak beni hiç rahatsız etmez.'],
+
+    [5,'a',0,'Bir konuyu derinlemesine kavramak, bana dünyada sağlam durduğumu hissettirir.'],
+    [5,'a',0,'Kendi başıma yetebilmek, kimseye muhtaç olmamak benim için temel bir ihtiyaçtır.'],
+    [5,'a',0,'Düşünebileceğim, kimsenin benden bir şey beklemediği bir zaman ve alan bana hayat verir.'],
+    [5,'k',0,'Hazırlığım eksikken bir işe girişmek bana açık verdiğimi düşündürür.'],
+    [5,'k',0,'İnsanların zamanımdan ve enerjimden beklediğimden fazlasını istemesi beni tedirgin eder.'],
+    [5,'k',0,'Beceriksiz ya da yetersiz görünmek benim için kaygı vericidir.'],
+    [5,'d',0,'Olaylara katılmadan önce bir süre kenardan izleyip anlamaya çalışırım.'],
+    [5,'d',0,'Duygularımı o an yaşamaktan çok sonra, yalnızken düşünerek işlerim.'],
+    [5,'d',0,'Enerjimi, gerçekten gerekli olan sosyal temaslara saklarım.'],
+    [5,'i',0,'Kalabalık bir günden sonra kimseyle konuşmadan toparlanmaya ihtiyaç duyarım.'],
+    [5,'i',1,'Yeterince bilmediğim konularda da rahatça fikir söylerim.'],
+    [5,'i',1,'İnsanların özel alanıma ve zamanıma girmesi beni hiç yormaz.'],
+
+    [6,'a',0,'Ayağımı basacağım zeminin sağlam olduğunu bilmek benim için her şeyden önce gelir.'],
+    [6,'a',0,'Güvenebileceğim insanlar ve yapılar içinde olmak bana huzur verir.'],
+    [6,'a',0,'Bir karar vermeden önce onu güvendiğim birine danışmak bana iyi gelir.'],
+    [6,'k',0,'Beklenmedik bir gelişmeye hazırlıksız yakalanma düşüncesi beni tedirgin eder.'],
+    [6,'k',0,'Desteksiz ve yalnız kalmak, en çok çekindiğim durumlardandır.'],
+    [6,'k',0,'Güvendiğim birinin beni yarı yolda bırakma ihtimali zihnimi meşgul eder.'],
+    [6,'d',0,'Bir plan duyduğumda aklıma önce neyin ters gidebileceği gelir.'],
+    [6,'d',0,'Bir otoriteye güvenmeden önce niyetini sınarım.'],
+    [6,'d',0,'Kendi kararımdan bile çoğu zaman bir süre sonra şüphe duymaya başlarım.'],
+    [6,'i',0,'Kaygılandığımda olası senaryoları zihnimde tekrar tekrar gözden geçiririm.'],
+    [6,'i',1,'Belirsiz durumlarda içim rahattır; olacak olan olur diye düşünürüm.'],
+    [6,'i',1,'İnsanlara ve kurumlara ilk andan sorgusuz güvenirim.'],
+
+    [7,'a',0,'Hayatın sunduğu deneyimlerin olabildiğince çoğunu yaşamak isterim.'],
+    [7,'a',0,'Önümde birden fazla seçenek olduğunu bilmek bana özgürlük hissi verir.'],
+    [7,'a',0,'Heyecan verecek yeni bir şeyin peşinde olmak beni canlı tutar.'],
+    [7,'k',0,'Uzun süre tek bir şeye mahkûm kalma düşüncesi beni daraltır.'],
+    [7,'k',0,'Acı veren bir duygunun içinde kalakalmaktan çekinirim.'],
+    [7,'k',0,'Bir şeyleri kaçırıyor olma hissi kararlarımı sıklıkla etkiler.'],
+    [7,'d',0,'Canım sıkıldığında zihnim hemen yeni bir plana ya da fikre kayar.'],
+    [7,'d',0,'Zor bir olayı kısa sürede olumlu bir çerçeveye oturtup yoluma devam ederim.'],
+    [7,'d',0,'Bir işin keyifli kısmı bitince sonrasını sürdürmekte zorlanırım.'],
+    [7,'i',0,'Gündemim çoğu zaman yetişebileceğimden fazla planla doludur.'],
+    [7,'i',1,'Aynı rutini uzun süre sürdürmek bana hiç ağır gelmez.'],
+    [7,'i',1,'Sıkıntı veren duygularla, dikkatimi dağıtmadan uzun süre kalabilirim.'],
+
+    [8,'a',0,'Hayatımın yönünü başkalarının değil, benim belirlemem gerekir.'],
+    [8,'a',0,'Güçlü olmak ve kendi ayaklarım üzerinde durmak benim için temel bir değerdir.'],
+    [8,'a',0,'Sevdiklerimi ve yanımdakileri korumak, üstlendiğim doğal bir sorumluluktur.'],
+    [8,'k',0,'Başkalarının kontrolüne girmek ya da yönlendirilmek bana dayanılmaz gelir.'],
+    [8,'k',0,'Kırılganlığımın görülmesine pek izin vermem.'],
+    [8,'k',0,'Birinin beni kullanmaya çalıştığını sezdiğimde hemen tetikte olurum.'],
+    [8,'d',0,'Bir ortama girdiğimde gücün kimde olduğunu hızla fark ederim.'],
+    [8,'d',0,'Bir sorunla karşılaşınca beklemek yerine doğrudan üzerine giderim.'],
+    [8,'d',0,'Haksızlık gördüğümde, bedeli olsa da müdahale ederim.'],
+    [8,'i',0,'Öfkem çabuk yükselir ve çoğu zaman bunu açıkça gösteririm.'],
+    [8,'i',1,'Çatışma çıktığında geri çekilip ortamın sakinleşmesini beklemeyi tercih ederim.'],
+    [8,'i',1,'Başkalarının benim adıma karar vermesi beni pek rahatsız etmez.'],
+
+    [9,'a',0,'İçimde ve çevremde huzurun sürmesi benim için en önemli şeylerden biridir.'],
+    [9,'a',0,'Herkesin kendini dahil hissettiği, uyumlu bir ortamda en iyi halimdeyim.'],
+    [9,'a',0,'Rahat, kendi temposunda akan bir hayat bana iyi gelir.'],
+    [9,'k',0,'Ortamda gerginlik olduğunda, kendimle ilgisi olmasa bile huzursuzlanırım.'],
+    [9,'k',0,'Kendi isteğimi dile getirmenin bir ilişkiyi bozabileceği düşüncesi beni durdurur.'],
+    [9,'k',0,'Birinin bana kızması ihtimali, sesimi kısmama yol açar.'],
+    [9,'d',0,'Farklı görüşlerin her birinde haklı bir yan görmek bana kolay gelir.'],
+    [9,'d',0,'Önemli bir işi, daha küçük ve rahat işlerle ertelediğim olur.'],
+    [9,'d',1,'Kendi önceliklerimi her zaman net bilirim ve günümü onlara göre yönlendiririm.'],
+    [9,'i',0,'Bir grupta karar vermeyi çoğu zaman başkalarına bırakırım.'],
+    [9,'i',0,'Baskı arttığında inatla yerimden kıpırdamadığım olur.'],
+    [9,'i',1,'Bir konuda ne düşündüğümü, karşımdakinin tepkisini düşünmeden hemen söylerim.']
+  ];
+
+  var likert = L.map(function (r, idx) {
+    return { id: 'L' + String(idx + 1).padStart(3, '0'), type: r[0], facet: r[1], rev: !!r[2], text: r[3] };
+  });
+
+  // Tutarlılık maddeleri: aynı içeriğin farklı ifadesi. Puanlamaya girmez; yalnız geçerlilik.
+  var consistency = [
+    { id: 'V01', pair: 'L008', text: 'Yaptıklarımı içimden sürekli denetleyen eleştirel bir düşünce akışı vardır.' },
+    { id: 'V02', pair: 'L019', text: 'Çevremdekilerin neye ihtiyaç duyduğunu çoğu zaman onlar söylemeden anlarım.' },
+    { id: 'V03', pair: 'L046', text: 'Duygusal durumum gün içinde kolayca ve belirgin şekilde değişir.' },
+    { id: 'V04', pair: 'L058', text: 'Yoğun sosyal temastan sonra yalnız kalarak enerjimi yeniden toplamam gerekir.' },
+    { id: 'V05', pair: 'L079', text: 'Sıkıldığım anda aklım hemen yapılabilecek yeni bir şeye gider.' },
+    { id: 'V06', pair: 'L100', text: 'Bir ortamdaki gerilim, beni doğrudan ilgilendirmese de içimi huzursuz eder.' }
+  ];
+
+  var attention = [
+    { id: 'D01', expect: 3, text: 'Dikkat kontrolü: Bu ifade için lütfen "Kısmen yansıtıyor" (3) yanıtını verin.' },
+    { id: 'D02', expect: 1, text: 'Dikkat kontrolü: Bu ifade için lütfen "Beni hiç yansıtmıyor" (1) yanıtını verin.' }
+  ];
+
+  // Zorunlu seçim: [tipA, ifadeA, tipB, ifadeB]
+  var F = [
+    [1,'İşin doğru yapılmasını önemserim.',2,'Çevremdekilerin yanlarında biri olduğunu bilmesini önemserim.'],
+    [1,'Bir işte benim için asıl ölçü, ilkeye uygunluktur.',3,'Bir işte benim için asıl ölçü, ulaşılan sonuçtur.'],
+    [1,'Duygularımı denetim altında tutmayı doğru bulurum.',4,'Duygularımı olduğu gibi yaşamayı doğru bulurum.'],
+    [1,'Bir sorunu görünce düzeltmek için harekete geçerim.',5,'Bir sorunu görünce önce nasıl işlediğini anlamaya çalışırım.'],
+    [1,'Kendi doğru bildiğime güvenirim.',6,'Önemli bir adımda güvendiğim birinin onayı içimi rahatlatır.'],
+    [1,'Önce görevimi bitiririm, keyif sonra gelir.',7,'Keyif aldığım işte çok daha verimli olurum.'],
+    [1,'Öfkemi genellikle içimde tutar, kontrollü davranırım.',8,'Öfkemi genellikle doğrudan ve açıkça gösteririm.'],
+    [1,'Yanlış bulduğum bir şeyi açıkça dile getiririm.',9,'Ortamın huzurunu bozmamak için bazı şeyleri dile getirmem.'],
+    [2,'İnsanlar beni sıcaklığımla hatırlasın isterim.',3,'İnsanlar beni başarılarımla hatırlasın isterim.'],
+    [2,'Zor bir günde başkasının derdine yönelirim.',4,'Zor bir günde kendi iç dünyama yönelirim.'],
+    [2,'Kalabalık bir sohbetin içinde enerjim yükselir.',5,'Kendi başıma kaldığımda enerjim yerine gelir.'],
+    [2,'İlişkilerde vermeyi, almaktan daha rahat bulurum.',6,'İlişkilerde güvenin karşılıklı olarak kanıtlanmasını önemserim.'],
+    [2,'Bir sohbette karşımdakinin nasıl hissettiğine odaklanırım.',7,'Bir sohbette konuşulacak ilginç fikirlere odaklanırım.'],
+    [2,'Birini korurken nazik ve yumuşak davranırım.',8,'Birini korurken sert ve kararlı davranırım.'],
+    [2,'Yakın olduğum insanların hayatına etkin biçimde katılırım.',9,'Yakın olduğum insanları kendi hallerine bırakmayı tercih ederim.'],
+    [3,'Ortama uyum sağlayarak etkili olurum.',4,'Ortama uymak pahasına kendimden ödün vermem.'],
+    [3,'Hızla harekete geçip sonucu görmeyi severim.',5,'Harekete geçmeden önce konuyu iyice anlamayı severim.'],
+    [3,'Kendime güvenip risk alırım.',6,'Riskleri önceden hesaplayıp tedbir alırım.'],
+    [3,'Bir hedefi bitirene kadar odağımı korurum.',7,'Yeni bir fırsat çıktığında rotamı kolayca değiştiririm.'],
+    [3,'İnsanları etkileyerek ikna ederim.',8,'İnsanlara net bir tavırla yön veririm.'],
+    [3,'Rekabet beni canlandırır.',9,'Rekabet beni yorar.'],
+    [4,'Bir deneyimi önce duygularımla kavrarım.',5,'Bir deneyimi önce aklımla çözümlerim.'],
+    [4,'Beni en çok anlaşılmamak yaralar.',6,'Beni en çok güvendiğim birinin desteğini çekmesi yaralar.'],
+    [4,'Hüzünlü bir anın içinde kalıp onu anlamaya değer veririm.',7,'Hüzünlü bir anı geride bırakıp hayata dönmeye değer veririm.'],
+    [4,'Kırılganlığımı göstermekten çekinmem.',8,'Kırılganlığımı yalnızca çok yakınlarıma gösteririm.'],
+    [4,'Bir ilişkide duyguların açıkça konuşulmasını isterim.',9,'Bir ilişkide sakinliğin korunmasını isterim.'],
+    [5,'Bir tehlikeye karşı en iyi korunma, onu iyice anlamaktır.',6,'Bir tehlikeye karşı en iyi korunma, güvenilir bir destek ağıdır.'],
+    [5,'Tek bir konunun dibine inmek beni doyurur.',7,'Pek çok konunun tadına bakmak beni doyurur.'],
+    [5,'Bir anlaşmazlıkta geri çekilip düşünürüm.',8,'Bir anlaşmazlıkta öne çıkıp yüzleşirim.'],
+    [5,'Kendi zihnimin içinde bağımsız kalmayı isterim.',9,'Çevremle uyum içinde akıp gitmeyi isterim.'],
+    [6,'Yeni bir fikre önce olası sorunlarıyla bakarım.',7,'Yeni bir fikre önce olası fırsatlarıyla bakarım.'],
+    [6,'Bir tehdit sezdiğimde önce durumu tartarım.',8,'Bir tehdit sezdiğimde hemen karşı koyarım.'],
+    [6,'Belirsizlik zihnimi alarma geçirir.',9,'Belirsizlikte sakin kalıp akışa bırakırım.'],
+    [7,'İstediğimi elde etmek için çekici ve esnek davranırım.',8,'İstediğimi elde etmek için ısrarcı ve doğrudan davranırım.'],
+    [7,'Boş bir günü dolu dolu planlarla geçirmek isterim.',9,'Boş bir günü sakin ve plansız geçirmek isterim.'],
+    [8,'Bir anlaşmazlıkta kendi pozisyonumu sonuna kadar savunurum.',9,'Bir anlaşmazlıkta orta yolu bulmaya çalışırım.']
+  ];
+
+  var forced = F.map(function (r, idx) {
+    // Ekranda hangi ifadenin solda çıkacağı sabit ve dengelidir (çift numaralılarda yer değiştirir).
+    var swap = idx % 2 === 1;
+    var A = { type: r[0], text: r[1] }, B = { type: r[2], text: r[3] };
+    return { id: 'F' + String(idx + 1).padStart(2, '0'), a: swap ? B : A, b: swap ? A : B };
+  });
+
+  // İçgüdü: [kod, ters, metin]
+  var I = [
+    ['KK',0,'Maddi güvencemin (birikim, ev, düzenli gelir) yerinde olduğunu bilmek beni rahatlatır.'],
+    ['KK',0,'Uyku, beslenme ve dinlenme düzenim bozulduğunda bunu hemen hissederim.'],
+    ['KK',0,'Yeni bir yere gittiğimde önce kendi rahatımı ve konforumu düzenlerim.'],
+    ['KK',0,'Enerjimi ve kaynaklarımı ileride gerekecekleri düşünerek idareli kullanırım.'],
+    ['KK',0,'Kendi evim ve kişisel düzenim, bana en çok güven veren yerdir.'],
+    ['KK',0,'Sağlığımı ve fiziksel iyiliğimi korumaya özen gösteririm.'],
+    ['KK',0,'Faturalar, alışveriş, bakım gibi gündelik işler aksadığında huzurum kaçar.'],
+    ['KK',0,'Risk almadan önce, kaybedersem elimde neyin kalacağını hesaplarım.'],
+    ['KK',1,'Yarın ne olacağını düşünmeden bugünü yaşamak bana kolay gelir.'],
+    ['SO',0,'Bir grupta nerede durduğumu ve nasıl görüldüğümü bilmek isterim.'],
+    ['SO',0,'Bir topluluğa, ekibe ya da davaya ait olmak bana anlam verir.'],
+    ['SO',0,'Bir ortamda kimin kimi etkilediğini ve ilişki ağlarını çabuk okurum.'],
+    ['SO',0,'Toplumsal konular ve grubun ortak geleceği zihnimi meşgul eder.'],
+    ['SO',0,'Bir ekipte üstlendiğim rol ve sorumluluk, kimliğimin önemli bir parçasıdır.'],
+    ['SO',0,'Bir grubun yazılı olmayan kurallarını ve normlarını hızla öğrenirim.'],
+    ['SO',0,'Tanıdık bir çevreden uzak kaldığımda kendimi eksik hissederim.'],
+    ['SO',0,'İtibarım ve insanların bana duyduğu güven benim için çok değerlidir.'],
+    ['SO',1,'Bir grubun parçası olmak ya da olmamak benim için pek fark etmez.'],
+    ['BB',0,'Tek bir kişiyle kurduğum yoğun ve derin bağ, bana en çok enerji veren şeydir.'],
+    ['BB',0,'Biriyle gerçekten bağ kurduğumda zamanın nasıl geçtiğini fark etmem.'],
+    ['BB',0,'Beni etkileyen birine karşı ilgim çok yoğun ve odaklı olabilir.'],
+    ['BB',0,'İlişkilerde kimya ve çekim, benim için güvenceden daha belirleyicidir.'],
+    ['BB',0,'Bir ortamda en çok dikkatimi çeken kişiye doğal olarak yönelirim.'],
+    ['BB',0,'Yüzeysel tanışıklıklar yerine az sayıda yoğun ilişkiyi tercih ederim.'],
+    ['BB',0,'Tutku duymadığım bir işte ya da ilişkide uzun süre kalmakta zorlanırım.'],
+    ['BB',0,'Yakın olduğum kişinin ilgisinin azaldığını hemen hissederim.'],
+    ['BB',1,'Yakın ilişkilerimde bile ölçülü bir mesafe bana daha iyi gelir.']
+  ];
+
+  var instinct = I.map(function (r, idx) {
+    return { id: 'I' + String(idx + 1).padStart(2, '0'), inst: r[0], rev: !!r[1], text: r[2] };
+  });
+
+  var SCALE = [
+    { v: 1, label: 'Beni hiç yansıtmıyor' },
+    { v: 2, label: 'Pek yansıtmıyor' },
+    { v: 3, label: 'Kısmen yansıtıyor' },
+    { v: 4, label: 'Büyük ölçüde yansıtıyor' },
+    { v: 5, label: 'Tamamen yansıtıyor' }
+  ];
+
+  // Zorunlu seçim yanıtı: -2 (kesinlikle sol), -1, +1, +2 (kesinlikle sağ)
+  var FC_SCALE = [
+    { v: -2, label: 'Kesinlikle soldaki' },
+    { v: -1, label: 'Biraz soldaki' },
+    { v: 1, label: 'Biraz sağdaki' },
+    { v: 2, label: 'Kesinlikle sağdaki' }
+  ];
+
+  g.ENNEA_ITEMS = {
+    version: '1.0.0',
+    facets: FACETS,
+    likert: likert,
+    consistency: consistency,
+    attention: attention,
+    forced: forced,
+    instinct: instinct,
+    scale: SCALE,
+    fcScale: FC_SCALE
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+/*
+ * Enneagram Profil Envanteri — yorum metinleri
+ * İçerik lisansı: CC BY 4.0. Tüm metinler bu proje için özgün yazılmıştır (K-03, K-04).
+ * Metinler gelişim amaçlıdır; tanı, işe alım veya eleme kararı için kullanılmaz.
+ */
+(function (g) {
+  'use strict';
+
+  var centers = {
+    beden: { name: 'Beden merkezi', short: 'Beden', types: [8, 9, 1], theme: 'Özerklik ve kontrol',
+      text: 'Dünyaya önce sezgi ve bedensel tepkiyle yanıt verir. Ana mesele sınırlar, söz hakkı ve öfkenin nasıl yönetildiğidir.' },
+    kalp: { name: 'Kalp merkezi', short: 'Kalp', types: [2, 3, 4], theme: 'Kimlik ve değer',
+      text: 'Dünyaya önce ilişki ve imge üzerinden yanıt verir. Ana mesele görülmek, değer görmek ve kimliğin nasıl kurulduğudur.' },
+    zihin: { name: 'Zihin merkezi', short: 'Zihin', types: [5, 6, 7], theme: 'Güvenlik ve yön',
+      text: 'Dünyaya önce düşünce ve öngörüyle yanıt verir. Ana mesele belirsizlik, güvenlik ve kaygının nasıl yönetildiğidir.' }
+  };
+
+  var hornevian = {
+    iddiali: { name: 'Talep eden', types: [3, 7, 8], text: 'İhtiyacını doğrudan ister ve harekete geçerek alır. Ekipte hız ve itki sağlar.' },
+    uyumlu: { name: 'Görev bilen', types: [1, 2, 6], text: 'İhtiyacını sorumluluk ve beklentiler üzerinden karşılar. Ekipte süreklilik ve bağlılık sağlar.' },
+    cekilen: { name: 'Geri çekilen', types: [4, 5, 9], text: 'İhtiyacını kendi iç alanına çekilerek karşılar. Ekipte derinlik ve sükûnet sağlar.' }
+  };
+
+  var harmonic = {
+    olumlu: { name: 'Olumlu bakış', types: [2, 7, 9], text: 'Sorun karşısında önce iyi tarafa bakar, moral ve umut sağlar; zor konuları erteleyebilir.' },
+    yetkinlik: { name: 'Yetkinlik', types: [1, 3, 5], text: 'Sorun karşısında duyguyu kenara alıp nesnel çözüme yönelir; duygusal ihtiyaçları atlayabilir.' },
+    yogunluk: { name: 'Duygusal yoğunluk', types: [4, 6, 8], text: 'Sorun karşısında güçlü tepki verir ve karşısındakinden de tepki bekler; açık ve sahicidir.' }
+  };
+
+  var instincts = {
+    KK: { name: 'Kendini koruma', short: 'KK',
+      text: 'Enerji önce beden, kaynak, düzen ve güvenceye akar. Pratik, tedbirli ve kendine yeterlidir.',
+      work: 'Bütçe, takvim, iş sağlığı ve sürdürülebilir tempo konularında güvenilir bir dengedir.' },
+    SO: { name: 'Sosyal', short: 'SO',
+      text: 'Enerji önce grup, rol, aidiyet ve itibara akar. Ortamın dinamiklerini okur ve ortak hedefe katkı arar.',
+      work: 'Paydaş yönetimi, ekip içi uyum ve kurum kültürünü taşıma konularında güçlüdür.' },
+    BB: { name: 'Birebir', short: 'BB',
+      text: 'Enerji önce yoğun ikili bağlara, çekime ve tutkuya akar. Odaklı, canlı ve etkileyicidir.',
+      work: 'Bire bir ilişki kurma, ikna, mentorluk ve yüksek enerji isteyen işlerde öne çıkar.' }
+  };
+
+  var types = {
+    1: {
+      name: 'İlkeli', center: 'beden',
+      essence: 'Doğru olanı yapma ve işleri olması gereken hale getirme güdüsüyle hareket eder.',
+      desire: 'Dürüst, sorumlu ve hatasız bir yaşam sürmek; iyi ve doğru olmak.',
+      fear: 'Kusurlu, özensiz ya da ahlaken yanlış biri olarak görülmek.',
+      focus: 'Hatalar, eksikler ve iyileştirilmesi gereken noktalar.',
+      avoids: 'Kendi öfkesini ve "yanlış" bulduğu dürtülerini.',
+      strengths: ['Yüksek kalite ve özen standardı', 'Tutarlılık ve güvenilirlik', 'Etik duruş ve hakkaniyet', 'Süreç kurma ve sistem geliştirme'],
+      blind: ['Aşırı eleştirellik ve sabırsızlık', 'Esneklik eksikliği, siyah-beyaz düşünme', 'Dinlenmeyi ertelemek', 'Bastırılmış öfkenin gerginlik olarak sızması'],
+      stress: 'Baskı altında içine kapanır, kendini anlaşılmamış ve yalnız hisseder; karamsarlık ve kırgınlık artar.',
+      growth: 'Rahatladığında daha neşeli, kendiliğinden ve hoşgörülü olur; kusursuzluk yerine keyfe yer açar.',
+      levels: {
+        saglikli: 'Bilge ve adil, kendisini ve başkalarını kabul eden; ilkelerini katılık olmadan yaşayan bir rehber.',
+        ortalama: 'Düzene ve kurala odaklı, sık sık düzelten ve eleştiren; işin yükünü kendi omzunda taşıyan.',
+        zorlanan: 'Hoşgörüsüz ve yargılayıcı; kendisine ve başkalarına karşı cezalandırıcı, kuralları amacı unutacak kadar katı uygulayan.'
+      },
+      work: {
+        contribution: 'Kaliteyi, süreç disiplinini ve etik çerçeveyi ekibe taşır.',
+        environment: 'Net standartların, adil kuralların ve işin doğru yapılmasına zaman ayrılan ortamlar.',
+        leadership: 'Örnek olarak yönetir; beklentileri açık, değerlendirmesi tutarlıdır.',
+        communicate: 'Açık, gerekçeli ve düzenli iletişim kurun. Belirsiz söz ve yarım bilgi güvenini sarsar.',
+        feedback: 'Önce emeğini ve özenini tanıyın, sonra somut ve çözüm odaklı konuşun; kişiliğine değil işe odaklanın.',
+        conflict: 'Haksızlık sezdiğinde gerilir; doğrudan değil kısa ve sert cümlelerle tepki verebilir.'
+      },
+      develop: ['"Yeterince iyi" ölçütünü bilinçli olarak tanımlayın.', 'Öfkeyi erken fark edip sakin bir dille ifade edin.', 'Dinlenmeyi ödül değil ihtiyaç olarak planlayın.', 'Başkalarının farklı yöntemlerini de geçerli kabul etmeyi deneyin.']
+    },
+    2: {
+      name: 'Destekleyici', center: 'kalp',
+      essence: 'Sevgi ve yakınlığı, başkalarının ihtiyacına yanıt vererek kurar.',
+      desire: 'Sevilmek, istenmek ve başkalarının hayatında yer edinmek.',
+      fear: 'İstenmemek, sevgiye değer görülmemek, dışarıda kalmak.',
+      focus: 'Başkalarının duyguları ve ihtiyaçları.',
+      avoids: 'Kendi ihtiyacını kabul etmeyi ve yardım istemeyi.',
+      strengths: ['Güçlü empati ve ilişki kurma', 'Cömertlik ve destek', 'İnsanları bir araya getirme', 'Ekip moralini yükseltme'],
+      blind: ['Kendi ihtiyaçlarını ihmal etme', 'Takdir beklentisinin kırgınlığa dönmesi', 'Sınır koymakta zorlanma', 'Yardımın müdahaleye dönüşmesi'],
+      stress: 'Baskı altında emeği görülmediğini düşünerek sertleşir; talepkâr ve suçlayıcı olabilir.',
+      growth: 'Rahatladığında kendi duygularıyla temas kurar, ne istediğini bilir ve karşılıksız verebilir.',
+      levels: {
+        saglikli: 'Koşulsuz destek veren, kendi değerini bilen ve başkalarını özgür bırakan sıcak bir insan.',
+        ortalama: 'Yakınlık kurmak için çok çaba gösteren, memnun etmeye çalışan, karşılık bekleyen.',
+        zorlanan: 'Verdiklerinin hesabını soran, ilgiyi zorlayan, suçluluk duygusu üzerinden yönlendiren.'
+      },
+      work: {
+        contribution: 'Ekipte ilişkileri, iş birliğini ve psikolojik güveni güçlendirir.',
+        environment: 'İnsanların birbirine değer verdiği, katkının görüldüğü sıcak ortamlar.',
+        leadership: 'İnsan odaklı yönetir; ekip üyelerinin gelişimini ve iyiliğini önemser.',
+        communicate: 'Sıcak ve kişisel bir ton kullanın; katkısını adıyla anın.',
+        feedback: 'Önce ilişkinin güvende olduğunu hissettirin; geri bildirimi kişisel bir reddediliş gibi sunmayın.',
+        conflict: 'Doğrudan çatışmadan kaçınabilir, kırgınlığı birikince birden ve duygusal olarak dile getirir.'
+      },
+      develop: ['Yardım etmeden önce "istendi mi?" diye sorun.', 'Haftalık olarak kendi ihtiyaçlarınızı yazın ve birini dile getirin.', '"Hayır" demeyi küçük konularda pratik edin.', 'Takdiri dışarıda değil kendi değerlendirmenizde arayın.']
+    },
+    3: {
+      name: 'Hedef Odaklı', center: 'kalp',
+      essence: 'Değerini başarı, verim ve görünür sonuçlar üzerinden kurar.',
+      desire: 'Başardıklarıyla saygı ve hayranlık uyandırmak.',
+      fear: 'Başarısız ya da değersiz görünmek.',
+      focus: 'Hedefler, performans ve başkalarının izlenimi.',
+      avoids: 'Başarısızlığı ve işi yavaşlatan duyguları.',
+      strengths: ['Hedefi somut sonuca dönüştürme', 'Uyum ve hızlı öğrenme', 'Verimlilik ve önceliklendirme', 'Motive etme ve temsil etme'],
+      blind: ['İmajı gerçeğin önüne koyma', 'Duyguları erteleme', 'Aşırı çalışma ve tükenme', 'Rekabeti ilişkinin önüne koyma'],
+      stress: 'Baskı altında motivasyonunu kaybeder, dağınık ve pasif hale gelir; kendini işe yaramaz hisseder.',
+      growth: 'Rahatladığında başarıyı ekiple paylaşır, sadakat ve bağlılık gösterir; görünmekten çok katkıya odaklanır.',
+      levels: {
+        saglikli: 'Sahici, alçakgönüllü ve ilham veren; başarısını başkalarının gelişimine de adayan.',
+        ortalama: 'Rekabetçi, imajına dikkat eden, sürekli bir sonraki hedefe koşan.',
+        zorlanan: 'Görünüşü kurtarmak için gerçeği esneten, fırsatçı ve başkalarını araç olarak gören.'
+      },
+      work: {
+        contribution: 'Ekibe hız, sonuç odaklılık ve görünürlük kazandırır.',
+        environment: 'Hedeflerin net olduğu, başarının ölçülüp tanındığı dinamik ortamlar.',
+        leadership: 'Hedef ve performans üzerinden yönetir; ekibi kazanmaya motive eder.',
+        communicate: 'Kısa, hedef odaklı ve verimli konuşun; konuyu sonuca bağlayın.',
+        feedback: 'Başarısızlık değil gelişim dili kullanın; somut ölçütler ve sonraki adım verin.',
+        conflict: 'Çatışmayı verimlilik kaybı olarak görür; çabuk kapatmak ister, duyguyu atlayabilir.'
+      },
+      develop: ['Hedeflerinizin kime ve neye hizmet ettiğini sorgulayın.', 'Duygularınızı iş bittikten sonra değil, o an fark edin.', 'Başarısız bir denemeyi ekibinizle açıkça paylaşın.', 'Hedefsiz dinlenme zamanı planlayın.']
+    },
+    4: {
+      name: 'Özgün', center: 'kalp',
+      essence: 'Kim olduğunu sahici biçimde yaşama ve hayatına anlam katma güdüsüyle hareket eder.',
+      desire: 'Kendi kimliğini ve anlamını bulmak, sahici olmak.',
+      fear: 'Kimliksiz, sıradan ya da temelden eksik olmak.',
+      focus: 'Duygular, anlam, estetik ve eksik olan.',
+      avoids: 'Sıradanlığı ve yüzeyselliği.',
+      strengths: ['Yaratıcılık ve özgün bakış', 'Duygusal derinlik ve sezgi', 'Estetik duyarlılık', 'Zor duygulara eşlik edebilme'],
+      blind: ['Kıyaslama ve imrenme', 'Ruh hali dalgalanmaları', 'Kendini anlaşılmamış hissetme', 'Rutin işleri ihmal etme'],
+      stress: 'Baskı altında onay ve yakınlık arar, başkalarına aşırı bağlanabilir ya da ilgiyi zorlayabilir.',
+      growth: 'Rahatladığında disiplinli, ilkeli ve üretken olur; duygusunu somut işe dönüştürür.',
+      levels: {
+        saglikli: 'Duygusunu yaratıcılığa dönüştüren, kendini kabul eden ve başkalarına derinlik kazandıran.',
+        ortalama: 'Kendine dönük, kıyaslayan, ruh haline göre çalışan ve farklı olmaya özen gösteren.',
+        zorlanan: 'Kendini değersiz hissedip içine çekilen, kırgın ve kendine zarar veren düşüncelere kapılan.'
+      },
+      work: {
+        contribution: 'Ekibe özgünlük, yaratıcı çözümler ve insanî derinlik getirir.',
+        environment: 'Bireyselliğin değer gördüğü, anlamlı ve yaratıcı işlerin yapıldığı ortamlar.',
+        leadership: 'Vizyon ve anlam üzerinden yönetir; ekipteki bireysel farklılıkları görür.',
+        communicate: 'Samimi ve sahici olun; kalıp cümleler yerine gerçek ilgi gösterin.',
+        feedback: 'Özgün katkısını tanıyın; eleştiriyi kimliğine değil işin somut kısmına yönlendirin.',
+        conflict: 'Kırıldığında geri çekilir ya da yoğun duyguyla tepki verir; anlaşılmak ister.'
+      },
+      develop: ['Kıyaslamaya başladığınızda elinizdekini yazın.', 'Ruh halinden bağımsız bir günlük çalışma ritmi kurun.', 'Sıradan görevlerin de anlamlı bir parçası olduğunu görün.', 'Duygunuzu yaşadıktan sonra bir eyleme bağlayın.']
+    },
+    5: {
+      name: 'Gözlemci', center: 'zihin',
+      essence: 'Güvenliğini anlamak, bilmek ve kendine yetmek üzerinden kurar.',
+      desire: 'Dünyayı kavrayıp kimseye muhtaç olmadan ayakta durmak.',
+      fear: 'Yetersiz, çaresiz ya da başkalarının talepleriyle tükenmiş olmak.',
+      focus: 'Bilgi, sistemler, mantık ve kişisel enerji.',
+      avoids: 'Aşırı talep, duygusal yoğunluk ve bağımlılık.',
+      strengths: ['Analitik düşünme ve derin uzmanlık', 'Nesnellik ve sakinlik', 'Bağımsız çalışma', 'Karmaşık sorunları çözme'],
+      blind: ['Duygusal mesafe', 'Bilgiyi paylaşmama', 'Harekete geçmeyi geciktirme', 'Kendini izole etme'],
+      stress: 'Baskı altında dağılır, zihni bir konudan diğerine atlar; sabırsız ve düşüncesiz kararlar verebilir.',
+      growth: 'Rahatladığında kendine güvenir, bilgisini harekete döker ve kararlı bir duruş sergiler.',
+      levels: {
+        saglikli: 'Öngörülü, yenilikçi ve bilgisini cömertçe paylaşan; dünyaya hem merak hem katılımla bakan.',
+        ortalama: 'Gözlemleyen, enerjisini koruyan, uzmanlığa çekilen ve duygusunu sonraya bırakan.',
+        zorlanan: 'Dünyadan kopan, şüpheci ve yalıtılmış; talepleri tehdit olarak gören.'
+      },
+      work: {
+        contribution: 'Ekibe derinlemesine analiz, uzmanlık ve nesnel bakış katar.',
+        environment: 'Odaklanmaya izin veren, gereksiz toplantının az olduğu, bağımsızlık tanıyan ortamlar.',
+        leadership: 'Uzmanlık ve strateji üzerinden yönetir; ekibe alan ve özerklik tanır.',
+        communicate: 'Önceden bilgi ve gündem verin; düşünmesi için zaman tanıyın.',
+        feedback: 'Yazılı ve gerekçeli verin; kalabalık önünde değil bire bir konuşun.',
+        conflict: 'Geri çekilip düşünür; duygusal baskı arttıkça daha çok uzaklaşır.'
+      },
+      develop: ['Bilginizi henüz hazır hissetmeden paylaşmayı deneyin.', 'Kararlar için "yeterli bilgi" sınırı belirleyin.', 'Duygunuzu o an kısa bir cümleyle söyleyin.', 'Bedeninize ve hareketlerinize zaman ayırın.']
+    },
+    6: {
+      name: 'Tedbirli', center: 'zihin',
+      essence: 'Güvenliği öngörü, hazırlık ve güvenilir ilişkiler üzerinden kurar.',
+      desire: 'Güvende olmak, destek ve yön bulmak.',
+      fear: 'Desteksiz, rehbersiz ya da tehlikeye karşı hazırlıksız kalmak.',
+      focus: 'Riskler, olası sorunlar ve kime güvenilebileceği.',
+      avoids: 'Belirsizliği ve hazırlıksız yakalanmayı.',
+      strengths: ['Risk öngörüsü ve hazırlık', 'Sadakat ve bağlılık', 'Sorumluluk ve süreklilik', 'Sorgulayıcı ve gerçekçi bakış'],
+      blind: ['Kaygı ve şüphe sarmalı', 'Karar vermede kararsızlık', 'Otoriteye karşı ikircikli tutum', 'En kötü senaryoya takılma'],
+      stress: 'Baskı altında aşırı çalışarak kaygısını bastırır; imaja ve hıza yönelebilir.',
+      growth: 'Rahatladığında sakinleşir, kendine ve hayata güvenir; açık ve uyumlu olur.',
+      levels: {
+        saglikli: 'Cesur, güvenilir ve kendi iç rehberliğine güvenen; ekibi dayanışmayla bir arada tutan.',
+        ortalama: 'Tedbirli, sorgulayan, onay arayan ve bazen kaygısıyla hareket eden.',
+        zorlanan: 'Şüpheci ve tepkisel; tehditleri büyüten, güvensizlikten donup kalan ya da saldırıya geçen.'
+      },
+      work: {
+        contribution: 'Ekibe risk yönetimi, sadakat ve sorunları önceden görme becerisi katar.',
+        environment: 'Rollerin ve kuralların açık, liderliğin tutarlı olduğu güvenilir ortamlar.',
+        leadership: 'Hazırlıklı ve koruyucu yönetir; ekibe güvence ve plan sunar.',
+        communicate: 'Tutarlı ve şeffaf olun; sözünüzde durun, gizli gündem bırakmayın.',
+        feedback: 'Net beklentilerle verin; belirsizlik bırakmayın ve güven ilişkisini koruyun.',
+        conflict: 'Önce şüpheyle tartar; tehdit hissedince geri çekilebilir ya da sert karşılık verebilir.'
+      },
+      develop: ['Kaygı listesine bir de "olası iyi sonuçlar" sütunu ekleyin.', 'Küçük kararları danışmadan verip sonucu izleyin.', 'Kendi geçmiş başarılarınızı güven kanıtı olarak hatırlayın.', 'Bedeninizi sakinleştiren bir rutini düzenli uygulayın.']
+    },
+    7: {
+      name: 'Keşifçi', center: 'zihin',
+      essence: 'Özgürlüğü ve doyumu yeni deneyimler ve açık seçenekler üzerinden arar.',
+      desire: 'Mutlu, özgür ve doyum içinde olmak.',
+      fear: 'Kısıtlanmak, acı ve yoksunluk içinde kalmak.',
+      focus: 'Olasılıklar, planlar, fırsatlar ve keyif.',
+      avoids: 'Acıyı, sıkıntıyı ve sınırlanmayı.',
+      strengths: ['Yaratıcı fikir üretme', 'İyimserlik ve enerji', 'Hızlı öğrenme ve çok yönlülük', 'Ekibi canlandırma'],
+      blind: ['Odak dağınıklığı ve yarım bırakma', 'Zor duygulardan kaçma', 'Fazla taahhüt', 'Sorunları küçümseme'],
+      stress: 'Baskı altında eleştirel, sabırsız ve katı olur; başkalarını kusurlu bulmaya başlar.',
+      growth: 'Rahatladığında derinleşir, odaklanır ve tek bir işe bütünüyle dalabilir.',
+      levels: {
+        saglikli: 'Minnettar, derin ve neşeli; hem şimdiyi yaşayan hem işi tamamlayan.',
+        ortalama: 'Çok yönlü, hareketli, planlarla dolu; sıkıntıyı yeni uyaranla dağıtan.',
+        zorlanan: 'Dağınık ve dürtüsel; kaçmak için aşırılığa kayan, sorumluluktan uzaklaşan.'
+      },
+      work: {
+        contribution: 'Ekibe yeni fikirler, iyimserlik ve çözümler için enerji getirir.',
+        environment: 'Çeşitliliğin, yeniliğin ve esnekliğin olduğu, mikro yönetimin az olduğu ortamlar.',
+        leadership: 'Vizyon ve heyecan üzerinden yönetir; ekibe olasılıkları gösterir.',
+        communicate: 'Enerjik ve kısa tutun; büyük resmi ve fırsatları vurgulayın.',
+        feedback: 'Olumlu bir çerçeve kurun ama zor kısmı da net söyleyin; takip adımı belirleyin.',
+        conflict: 'Konuyu hafifletmek ya da geçiştirmek ister; kısıtlandığını hissederse sertleşebilir.'
+      },
+      develop: ['Yeni bir işe başlamadan önce mevcut birini kapatın.', 'Zor bir duyguyu on dakika boyunca kaçmadan izleyin.', 'Taahhütlerinizi takvim üzerinde sınırlayın.', 'Sıkıldığınız anı bir uyarı işareti olarak fark edin.']
+    },
+    8: {
+      name: 'Kararlı', center: 'beden',
+      essence: 'Gücü, bağımsızlığı ve kontrolü kendi elinde tutarak hareket eder.',
+      desire: 'Kendi hayatına yön vermek, güçlü ve korunaklı olmak.',
+      fear: 'Kontrol edilmek, zarar görmek ya da zayıf düşmek.',
+      focus: 'Güç dengeleri, adalet ve doğrudanlık.',
+      avoids: 'Kırılganlığı ve başkalarına muhtaç olmayı.',
+      strengths: ['Kararlılık ve cesaret', 'Doğrudan iletişim', 'Kriz anında dümeni ele alma', 'Korumacılık ve adalet duygusu'],
+      blind: ['Baskın ve sert görünme', 'Kırılganlığı saklama', 'Aşırılık ve yoğunluk', 'Başkalarının hızını görmezden gelme'],
+      stress: 'Baskı altında içine çekilir, gizlenir ve sadece güvendiği bilgiyle hareket eder; şüphesi artar.',
+      growth: 'Rahatladığında yumuşar, kalbini açar; gücünü başkalarını desteklemek için kullanır.',
+      levels: {
+        saglikli: 'Cömert ve koruyucu bir lider; gücünü adalet ve başkalarının gelişimi için kullanan.',
+        ortalama: 'İddialı, kontrolü elinde tutan, doğrudan ve zaman zaman sert.',
+        zorlanan: 'Hükmeden ve meydan okuyan; karşısındakini ezmeden rahat etmeyen.'
+      },
+      work: {
+        contribution: 'Ekibe yön, kararlılık ve zor kararları alma cesareti getirir.',
+        environment: 'Yetkinin ve sorumluluğun açık, dürüstlüğün ödüllendirildiği ortamlar.',
+        leadership: 'Güçlü ve koruyucu yönetir; hızlı karar verir, ekibini savunur.',
+        communicate: 'Doğrudan, dürüst ve kısa olun; dolaylı anlatım güvenini sarsar.',
+        feedback: 'Açık ve net verin; sertliğe karşı dürüstlükle durun, geri adım atmayın.',
+        conflict: 'Çatışmaya doğrudan girer; karşısındakinin gücünü ve samimiyetini sınar.'
+      },
+      develop: ['Karar vermeden önce en sessiz kişinin görüşünü alın.', 'Yoğunluğunuzun başkaları üzerindeki etkisini sorun.', 'Kırılganlığınızı güvendiğiniz biriyle paylaşın.', 'Gücü bırakmanın da bir güç olduğunu deneyin.']
+    },
+    9: {
+      name: 'Uzlaştırıcı', center: 'beden',
+      essence: 'İç huzuru ve çevresindeki uyumu korumak üzerinden hareket eder.',
+      desire: 'İç huzur, bütünlük ve uyum içinde yaşamak.',
+      fear: 'Ayrılık, çatışma ve huzurun bozulması.',
+      focus: 'Başkalarının görüşleri, ortak zemin ve rahatlık.',
+      avoids: 'Çatışmayı ve kendi önceliklerini öne koymayı.',
+      strengths: ['Arabuluculuk ve kapsayıcılık', 'Sakinlik ve sabır', 'Farklı bakış açılarını anlama', 'Güven veren istikrar'],
+      blind: ['Kendi gündemini başkalarınınkine bırakma', 'Çatışmadan kaçma', 'Pasif direnç ve inat', 'Önemli işi küçük işlerle erteleme'],
+      stress: 'Baskı altında kaygılanır, şüphelenir ve kararsızlaşır; ne yapacağını bilemez.',
+      growth: 'Rahatladığında enerjisini toplar, harekete geçer ve kendi hedeflerine yönelir.',
+      levels: {
+        saglikli: 'Kendi sesini bulmuş, kapsayıcı ve sakinleştirici; insanları gerçekten birleştiren.',
+        ortalama: 'Uyumlu ve rahat, akışa bırakan; kendi isteğini başkalarınınkinin arkasına koyan.',
+        zorlanan: 'Kopuk ve uyuşmuş; sorunları görmezden gelen, sessizce direnen.'
+      },
+      work: {
+        contribution: 'Ekibe uyum, kapsayıcılık ve farklı görüşleri birleştirme becerisi katar.',
+        environment: 'Saygılı, istikrarlı, baskının az ve iş birliğinin yüksek olduğu ortamlar.',
+        leadership: 'Uzlaşma ve katılım üzerinden yönetir; herkesin sesini duyar.',
+        communicate: 'Sakin ve saygılı olun; görüşünü açıkça sorun ve düşünmesi için zaman verin.',
+        feedback: 'Baskı kurmadan, net önceliklerle verin; ne beklediğinizi somutlaştırın.',
+        conflict: 'Çatışmadan kaçınır, gerekirse sessizce direnir; baskıyla daha da kapanır.'
+      },
+      develop: ['Günün en önemli işini sabah ilk iş yapın.', 'Bir toplantıda görüşünüzü ilk sırada söyleyin.', '"Ne istiyorum?" sorusunu küçük seçimlerde de sorun.', 'Öfkenizi bir bilgi olarak fark edin; o da sizin bir parçanız.']
+    }
+  };
+
+  // Kanatlar: anahtar "1w9" biçiminde
+  var wings = {
+    '1w9': { name: 'Sakin ilkeli', text: 'İlkelerini daha sakin, mesafeli ve düşünceli bir tavırla yaşar. Tartışmadan çok örnek olmayı seçer; öfkesi daha derinde kalır.' },
+    '1w2': { name: 'Sıcak ilkeli', text: 'Doğruyu insanlara yardım ederek yaşatmak ister. Daha sıcak, katılımcı ve yönlendiricidir; düzeltme isteği ilişkilere de uzanır.' },
+    '2w1': { name: 'Görev bilen destekçi', text: 'Yardımı bir sorumluluk ve doğru davranış olarak görür. Daha ölçülü ve ilkelidir; kendine karşı da talepkâr olabilir.' },
+    '2w3': { name: 'Parlayan destekçi', text: 'Sosyal, çekici ve etkileyicidir. Yardımını görünür kılmayı ve ilişkilerde öne çıkmayı daha çok önemser.' },
+    '3w2': { name: 'İlişkisel hedefçi', text: 'Başarıya insanları kazanarak ulaşır. Sıcak, ikna edici ve popülerdir; takdir görmek ilişkilerle iç içedir.' },
+    '3w4': { name: 'Derin hedefçi', text: 'Başarıyı özgün ve nitelikli bir işle kanıtlamak ister. Daha ciddi, işine gömülen ve kendine has bir profesyoneldir.' },
+    '4w3': { name: 'Görünür özgün', text: 'Özgünlüğünü dünyaya sunmak ve tanınmak ister. Daha hırslı, dışa dönük ve imajına dikkat eden bir yaratıcıdır.' },
+    '4w5': { name: 'İçe dönük özgün', text: 'Duygusal derinliği düşünsel bir iç dünyayla birleştirir. Daha mesafeli, alışılmadık ve kendi alanında yaratıcıdır.' },
+    '5w4': { name: 'Yaratıcı gözlemci', text: 'Bilgiyi özgün ve sıra dışı fikirlere dönüştürür. Daha sezgisel, estetik duyarlılığı yüksek ve bağımsızdır.' },
+    '5w6': { name: 'Sistemci gözlemci', text: 'Bilgiyi işe yarar sistemlere ve çözümlere dönüştürür. Daha metodik, tedbirli ve ekip içinde güvenilirdir.' },
+    '6w5': { name: 'Düşünen tedbirli', text: 'Güvenliği bilgi ve hazırlıkla sağlar. Daha ciddi, analitik ve bağımsızdır; sadakati derindir ama gösterişsizdir.' },
+    '6w7': { name: 'Sosyal tedbirli', text: 'Güvenliği sıcak ilişkiler ve paylaşılan keyifle sağlar. Daha esprili, dışa dönük ve hareketlidir; kaygıyı sosyallikle dağıtır.' },
+    '7w6': { name: 'Bağlı keşifçi', text: 'Keşif isteğini insan ilişkileri ve sorumlulukla dengeler. Daha sıcak, eğlenceli ve ekip odaklıdır.' },
+    '7w8': { name: 'Atak keşifçi', text: 'İstediği deneyimi kararlılıkla elde eder. Daha iddialı, pratik ve girişimcidir; hızı ve iştahı yüksektir.' },
+    '8w7': { name: 'Hareketli kararlı', text: 'Güç ve enerjiyi dışa dönük bir atılganlıkla birleştirir. Daha girişimci, hızlı ve yaşam dolu bir liderdir.' },
+    '8w9': { name: 'Sakin kararlı', text: 'Gücünü sakin ve ağır bir duruşla taşır. Daha sabırlı ve koruyucudur; az konuşur ama gerektiğinde sarsılmaz.' },
+    '9w8': { name: 'Sağlam uzlaştırıcı', text: 'Uyum arayışını güçlü bir dayanıklılıkla birleştirir. Daha dışa dönük ve pratiktir; huzuru bozulduğunda net sınır koyar.' },
+    '9w1': { name: 'İdealist uzlaştırıcı', text: 'Uyum arayışını ilke ve düzenle birleştirir. Daha düzenli, ölçülü ve ideallerine bağlıdır; içsel eleştirisi daha belirgindir.' }
+  };
+
+  // Alt tipler: anahtar "KK-1" biçiminde
+  var subtypes = {
+    'KK-1': { name: 'Tedbirli düzen', text: 'Doğruluk ihtiyacını kendi hayatının düzeni, sağlığı ve güvencesi üzerinde yoğunlaştırır. Hazırlıklı olmazsa rahat edemez, ayrıntıyı kaçırmamaya çalışır.' },
+    'SO-1': { name: 'Örnek olan', text: 'Doğruyu toplum ve kurum içinde temsil etmek ister. Kurallara ve normlara bağlıdır, başkalarına model olmayı önemser.' },
+    'BB-1': { name: 'Dönüştüren', text: 'Doğruluk isteğini yakın ilişkilerine yöneltir; yakınındakini geliştirmek ve iyileştirmek ister. Tutkulu ve yoğun bir reformcudur.' },
+    'KK-2': { name: 'Sevimli yakınlık', text: 'Sevgiyi daha çok yakın çevrede ve kendi ihtiyaçlarının dolaylı karşılanmasıyla arar. Genç, sıcak ve ilgi çekici bir tavrı vardır.' },
+    'SO-2': { name: 'Etkili destekçi', text: 'Yardımseverliğini grup içinde etki ve saygınlık kazanmak için kullanır. Lider rolleri ve geniş ağlar ona doğal gelir.' },
+    'BB-2': { name: 'Çekici destekçi', text: 'Enerjisini belirli bir kişinin ilgisini ve yakınlığını kazanmaya yöneltir. Cazibesi yüksek, ilişkide yoğun ve kararlıdır.' },
+    'KK-3': { name: 'Güvenilir üretici', text: 'Başarıyı maddi güvence ve sağlam bir düzen kurmak için kullanır. Çok çalışkandır; gösterişten çok verimliliğe ve öz yeterliğe odaklanır.' },
+    'SO-3': { name: 'Görünür başarılı', text: 'Başarıyı toplumsal statü ve tanınırlıkla ilişkilendirir. Unvan, itibar ve doğru çevre onun için önemlidir.' },
+    'BB-3': { name: 'Destekleyen yıldız', text: 'Başarısını yakın ilişkilerinde etkileyici olmak ve sevdiklerini öne çıkarmak için kullanır. Çekici, uyumlu ve destekleyicidir.' },
+    'KK-4': { name: 'Sessiz dayanıklı', text: 'Acıyı içinde taşır ve dışarıya az yansıtır. Zorluklara katlanma ve kendi başına başa çıkma eğilimi belirgindir.' },
+    'SO-4': { name: 'Kendini kıyaslayan', text: 'Eksiklik hissini toplum içinde kendini başkalarıyla kıyaslayarak yaşar. Duygusal derinliği yüksek, kendine karşı eleştireldir.' },
+    'BB-4': { name: 'Tutkulu özgün', text: 'Eksiklik hissini dışa dönük bir yoğunluk ve rekabetle ifade eder. İstediğini talep eder; duyguları güçlü ve görünürdür.' },
+    'KK-5': { name: 'Kale kuran', text: 'Kendi alanını, kaynaklarını ve sınırlarını titizlikle korur. Az ile yetinir, bağımsızlığı her şeyin önündedir.' },
+    'SO-5': { name: 'Bilgi otoritesi', text: 'Bilgisini grubun değer verdiği alanlarda uzmanlaşarak kullanır. Fikir toplulukları ve ilkeler ona aidiyet sağlar.' },
+    'BB-5': { name: 'Seçici yakın', text: 'Derin güven duyduğu az sayıda kişiyle bütünüyle paylaşmak ister. Dışarıdan mesafeli, içeriden yoğun bir bağ kurar.' },
+    'KK-6': { name: 'Sıcak müttefik', text: 'Güvenliği sıcak, yakın ve güvenilir ilişkiler kurarak sağlar. Nazik ve dost canlısıdır; kaygısını yakınlıkla yatıştırır.' },
+    'SO-6': { name: 'Görev bilinçli', text: 'Güvenliği kurallar, roller ve kurumsal çerçeve içinde arar. Sorumluluğunu ciddiye alır, belirsizliği yapıyla azaltır.' },
+    'BB-6': { name: 'Korkuya meydan okuyan', text: 'Kaygısını güçlü ve cesur görünerek karşılar. Tehdide doğru yürür; dışarıdan atılgan, içeriden tetiktedir.' },
+    'KK-7': { name: 'Pratik keşifçi', text: 'Keyif ve fırsatları güvenilir bir çevre ve iyi ilişkiler ağıyla güvenceye alır. Fırsatçı, uyanık ve ilişkilerinde pratiktir.' },
+    'SO-7': { name: 'Gönüllü keşifçi', text: 'Kendi isteklerini grubun iyiliği için sınırlamaya özen gösterir. İdealist, katılımcı ve hizmet odaklıdır.' },
+    'BB-7': { name: 'Hayalperest keşifçi', text: 'Dünyayı olduğundan daha parlak görme eğilimindedir. Coşkulu, ilham veren ve yeni olasılıklara kolayca kapılan biridir.' },
+    'KK-8': { name: 'Doğrudan elde eden', text: 'İhtiyacını hızlı ve doğrudan karşılamak ister. Kaynaklarını ve alanını sert biçimde korur, sabırsız ve pratiktir.' },
+    'SO-8': { name: 'Koruyucu lider', text: 'Gücünü grubunu, dostlarını ve haksızlığa uğrayanları korumak için kullanır. Sadakati ve dayanışmayı önemser.' },
+    'BB-8': { name: 'Yoğun sahiplenen', text: 'Yakın ilişkilerinde yoğun, tutkulu ve sahiplenicidir. Karizması güçlüdür; çevresini etkisi altına alabilir.' },
+    'KK-9': { name: 'Rahatına bağlı', text: 'Huzuru alışkanlıklar, rutinler ve fiziksel rahatlık içinde bulur. Sakin ve istikrarlıdır; konfor alanını korur.' },
+    'SO-9': { name: 'Grupla bütünleşen', text: 'Huzuru grubun bir parçası olarak çalışarak bulur. Çalışkan ve fedakârdır; ekip için kendinden çok verir.' },
+    'BB-9': { name: 'Yakınıyla bütünleşen', text: 'Huzuru yakın olduğu kişiyle bütünleşerek bulur. Kendi isteklerini partnerinin isteklerinde eritebilir.' }
+  };
+
+  // Hatlar
+  var lines = {
+    stress: { 1: 4, 2: 8, 3: 9, 4: 2, 5: 7, 6: 3, 7: 1, 8: 5, 9: 6 },
+    growth: { 1: 7, 2: 4, 3: 6, 4: 1, 5: 8, 6: 9, 7: 5, 8: 2, 9: 3 }
+  };
+
+  var confidence = {
+    net: { name: 'Net', text: 'Ana tip diğerlerinden belirgin biçimde ayrışıyor. Sonuç tutarlı bir motivasyon örüntüsüne işaret ediyor.' },
+    orta: { name: 'Orta', text: 'Ana tip öne çıkıyor ancak ikinci tip yakın. Her iki tipin açıklamasını okuyup hangisinin "neden"ini daha çok paylaştığınızı değerlendirin.' },
+    belirsiz: { name: 'Belirsiz', text: 'İlk iki ya da üç tip birbirine çok yakın. Bu durumda raporu kesin bir tip olarak değil, aday tipler olarak okuyun ve bir uzmanla görüşmeyi değerlendirin.' }
+  };
+
+  var disclaimer = 'Bu rapor bir öz-değerlendirme envanterinin sonucudur. Psikolojik tanı değildir; işe alım, terfi veya eleme kararında tek başına kullanılmamalıdır. Sonuçlar ipsatif bir profildir: kişinin tipleri kendi içinde karşılaştırılır, başkalarıyla kıyaslanmaz. Henüz Türkiye norm örneklemi bulunmamaktadır.';
+
+  g.ENNEA_CONTENT = {
+    version: '1.0.0',
+    centers: centers, hornevian: hornevian, harmonic: harmonic,
+    instincts: instincts, types: types, wings: wings, subtypes: subtypes,
+    lines: lines, confidence: confidence, disclaimer: disclaimer
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+/*
+ * Enneagram Profil Envanteri — puanlama ve psikometri motoru
+ * Kod lisansı: MIT. Ağ isteği yapmaz; yalnız verilen yanıt nesnesi üzerinde çalışır.
+ */
+(function (g) {
+  'use strict';
+  var IT = g.ENNEA_ITEMS, CT = g.ENNEA_CONTENT;
+  var TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  var INST = ['KK', 'SO', 'BB'];
+  var W_LIKERT = 0.7, W_FC = 0.3;
+  var GAP_NET = 0.75, GAP_ORTA = 0.35, WING_BAL = 0.2;
+
+  function mean(a) { return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : NaN; }
+  function sd(a) { var m = mean(a); return a.length > 1 ? Math.sqrt(a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (a.length - 1)) : 0; }
+  function zs(map) {
+    var v = TYPES.map(function (t) { return map[t]; }), m = mean(v), s = sd(v) || 1, o = {};
+    TYPES.forEach(function (t) { o[t] = (map[t] - m) / s; });
+    return o;
+  }
+  function round(x, d) { var p = Math.pow(10, d || 0); return Math.round(x * p) / p; }
+  function centerOf(t) { return [8, 9, 1].indexOf(t) >= 0 ? 'beden' : [2, 3, 4].indexOf(t) >= 0 ? 'kalp' : 'zihin'; }
+  function wrap(t) { return t < 1 ? 9 : t > 9 ? 1 : t; }
+
+  function likertVal(it, raw) { return it.rev ? 6 - raw : raw; }
+
+  /* Tek bir yanıt setini puanlar.
+   * resp = { answers: {id: değer}, order?: [id...], durationMs?: sayı, meta?: {...} } */
+  function score(resp) {
+    var A = resp.answers || {};
+    var res = { version: IT.version, likert: {}, facets: {}, fc: {}, composite: {}, z: {} };
+
+    // A — Likert tip ölçekleri
+    var answeredPerType = {};
+    TYPES.forEach(function (t) {
+      var vals = [], fac = { a: [], k: [], d: [], i: [] };
+      IT.likert.forEach(function (it) {
+        if (it.type !== t) return;
+        var raw = A[it.id];
+        if (typeof raw !== 'number') return;
+        var v = likertVal(it, raw);
+        vals.push(v); fac[it.facet].push(v);
+      });
+      answeredPerType[t] = vals.length;
+      var m = mean(vals);
+      res.likert[t] = vals.length ? round((m - 1) / 4 * 100, 1) : null;
+      res.facets[t] = {};
+      Object.keys(fac).forEach(function (f) { res.facets[t][f] = fac[f].length ? round((mean(fac[f]) - 1) / 4 * 100, 1) : null; });
+    });
+
+    // B — Zorunlu seçim
+    var fcPts = {}, fcN = 0;
+    TYPES.forEach(function (t) { fcPts[t] = 0; });
+    IT.forced.forEach(function (p) {
+      var x = A[p.id];
+      if (typeof x !== 'number' || x === 0) return;
+      fcN++;
+      if (x < 0) fcPts[p.a.type] += -x; else fcPts[p.b.type] += x;
+    });
+    TYPES.forEach(function (t) { res.fc[t] = fcN ? round(fcPts[t] / 16 * 100, 1) : null; });
+
+    // Bileşik skor (kişi içi z)
+    var lMap = {}, fMap = {};
+    TYPES.forEach(function (t) { lMap[t] = res.likert[t] == null ? 0 : res.likert[t]; fMap[t] = res.fc[t] == null ? 0 : res.fc[t]; });
+    var zL = zs(lMap), zF = fcN >= 18 ? zs(fMap) : null;
+    TYPES.forEach(function (t) {
+      res.z[t] = { likert: round(zL[t], 3), fc: zF ? round(zF[t], 3) : null };
+      res.composite[t] = round(zF ? W_LIKERT * zL[t] + W_FC * zF[t] : zL[t], 3);
+    });
+
+    var ranked = TYPES.slice().sort(function (a, b) { return res.composite[b] - res.composite[a] || lMap[b] - lMap[a]; });
+    res.ranked = ranked;
+    res.primary = ranked[0];
+    res.gap = round(res.composite[ranked[0]] - res.composite[ranked[1]], 3);
+
+    // Kanat
+    var t0 = res.primary, wl = wrap(t0 - 1), wr = wrap(t0 + 1);
+    var wing = res.composite[wl] >= res.composite[wr] ? wl : wr;
+    res.wing = { type: wing, key: t0 + 'w' + wing, balanced: Math.abs(res.composite[wl] - res.composite[wr]) < WING_BAL, other: wing === wl ? wr : wl };
+
+    // Tritype: her merkezden en yüksek tip, güce göre sıralı
+    var tri = ['beden', 'kalp', 'zihin'].map(function (c) {
+      return CT.centers[c].types.slice().sort(function (a, b) { return res.composite[b] - res.composite[a]; })[0];
+    }).sort(function (a, b) { return res.composite[b] - res.composite[a]; });
+    res.tritype = tri;
+
+    // Merkez ve grup ortalamaları (Likert yüzdesi üzerinden)
+    function groupAvg(groups) {
+      var o = {};
+      Object.keys(groups).forEach(function (k) { o[k] = round(mean(groups[k].types.map(function (t) { return lMap[t]; })), 1); });
+      return o;
+    }
+    res.centers = groupAvg(CT.centers);
+    res.hornevian = groupAvg(CT.hornevian);
+    res.harmonic = groupAvg(CT.harmonic);
+    res.lines = { stress: CT.lines.stress[t0], growth: CT.lines.growth[t0] };
+
+    // C — İçgüdüler
+    res.instinct = {};
+    INST.forEach(function (k) {
+      var vals = IT.instinct.filter(function (it) { return it.inst === k && typeof A[it.id] === 'number'; })
+        .map(function (it) { return likertVal(it, A[it.id]); });
+      res.instinct[k] = vals.length ? round((mean(vals) - 1) / 4 * 100, 1) : null;
+    });
+    var stack = INST.slice().sort(function (a, b) { return (res.instinct[b] || 0) - (res.instinct[a] || 0); });
+    res.stack = stack;
+    res.instinctGap = round((res.instinct[stack[0]] || 0) - (res.instinct[stack[1]] || 0), 1);
+    res.subtype = stack[0] + '-' + t0;
+
+    // D — Geçerlilik
+    res.validity = validity(resp, answeredPerType);
+
+    // Güven düzeyi
+    var lvl = res.gap >= GAP_NET ? 2 : res.gap >= GAP_ORTA ? 1 : 0;
+    if (res.validity.status === 'dikkat') lvl = Math.max(0, lvl - 1);
+    if (res.validity.status === 'supheli') lvl = 0;
+    res.confidence = ['belirsiz', 'orta', 'net'][lvl];
+    return res;
+  }
+
+  function validity(resp, answeredPerType) {
+    var A = resp.answers || {}, flags = [];
+    // Tutarlılık
+    var diffs = [];
+    IT.consistency.forEach(function (c) {
+      if (typeof A[c.id] === 'number' && typeof A[c.pair] === 'number') diffs.push(Math.abs(A[c.id] - A[c.pair]));
+    });
+    var cMean = diffs.length ? mean(diffs) : 0, cBig = diffs.filter(function (d) { return d >= 3; }).length;
+    var cons = cMean <= 1 && cBig === 0 ? 'iyi' : (cMean <= 1.5 && cBig <= 1 ? 'orta' : 'zayif');
+    if (cons === 'orta') flags.push({ level: 1, code: 'tutarlilik', text: 'Benzer anlamlı ifadelere verilen yanıtlarda kısmi tutarsızlık var.' });
+    if (cons === 'zayif') flags.push({ level: 2, code: 'tutarlilik', text: 'Benzer anlamlı ifadelere belirgin biçimde farklı yanıtlar verilmiş.' });
+
+    // Dikkat
+    var att = IT.attention.map(function (a) { return A[a.id] === a.expect; });
+    var attFail = att.filter(function (x) { return !x; }).length;
+    if (attFail === 1) flags.push({ level: 1, code: 'dikkat', text: 'Dikkat kontrol maddelerinden biri beklenen şekilde yanıtlanmamış.' });
+    if (attFail === 2) flags.push({ level: 2, code: 'dikkat', text: 'İki dikkat kontrol maddesi de beklenen şekilde yanıtlanmamış.' });
+
+    // Likert ham değerler (sunum sırasıyla)
+    var likIds = IT.likert.map(function (i) { return i.id; });
+    var order = (resp.order && resp.order.length ? resp.order : likIds).filter(function (id) { return /^[LVD]/.test(id) && typeof A[id] === 'number'; });
+    var run = 1, maxRun = order.length ? 1 : 0;
+    for (var i = 1; i < order.length; i++) {
+      if (A[order[i]] === A[order[i - 1]]) { run++; if (run > maxRun) maxRun = run; } else run = 1;
+    }
+    if (maxRun >= 12) flags.push({ level: 2, code: 'tekduze', text: 'Art arda ' + maxRun + ' maddeye aynı yanıt verilmiş.' });
+
+    var raws = likIds.filter(function (id) { return typeof A[id] === 'number'; }).map(function (id) { return A[id]; });
+    var acq = mean(raws), spread = sd(raws);
+    if (acq > 4.3) flags.push({ level: 1, code: 'onaylama', text: 'Yanıtlar genel olarak "katılıyorum" yönünde yığılmış (ortalama ' + round(acq, 2) + ').' });
+    if (acq < 1.7) flags.push({ level: 1, code: 'reddetme', text: 'Yanıtlar genel olarak "katılmıyorum" yönünde yığılmış (ortalama ' + round(acq, 2) + ').' });
+    if (spread < 0.6 && raws.length) flags.push({ level: 1, code: 'dar', text: 'Yanıtlar dar bir aralıkta toplanmış; tipler arası ayrışma zayıf olabilir.' });
+
+    // Süre
+    var total = IT.likert.length + IT.consistency.length + IT.attention.length + IT.forced.length + IT.instinct.length;
+    var perItem = resp.durationMs ? resp.durationMs / total : null;
+    if (perItem != null && perItem < 2000) flags.push({ level: 1, code: 'hiz', text: 'Madde başına ortalama ' + round(perItem / 1000, 1) + ' saniye; okumadan yanıtlama olasılığı var.' });
+
+    // Eksik
+    var answered = Object.keys(A).filter(function (k) { return typeof A[k] === 'number'; }).length;
+    var lowType = Object.keys(answeredPerType).filter(function (t) { return answeredPerType[t] < 8; });
+    if (lowType.length) flags.push({ level: 2, code: 'eksik', text: 'Bazı tiplerde yeterli madde yanıtlanmamış (Tip ' + lowType.join(', ') + ').' });
+
+    var maxLvl = flags.reduce(function (m, f) { return Math.max(m, f.level); }, 0);
+    var nWarn = flags.filter(function (f) { return f.level === 1; }).length;
+    var status = maxLvl === 2 || nWarn >= 3 ? 'supheli' : maxLvl === 1 ? 'dikkat' : 'gecerli';
+    return {
+      status: status, flags: flags,
+      consistency: { mean: round(cMean, 2), large: cBig, level: cons },
+      attention: { passed: att.length - attFail, total: att.length },
+      longestRun: maxRun, acquiescence: round(acq || 0, 2), spread: round(spread || 0, 2),
+      secondsPerItem: perItem != null ? round(perItem / 1000, 1) : null,
+      answered: answered, total: total
+    };
+  }
+
+  /* Psikometri: Cronbach alfa, düzeltilmiş madde-toplam korelasyonu, madde istatistikleri */
+  function corr(x, y) {
+    var mx = mean(x), my = mean(y), sx = 0, sy = 0, sxy = 0;
+    for (var i = 0; i < x.length; i++) { var a = x[i] - mx, b = y[i] - my; sxy += a * b; sx += a * a; sy += b * b; }
+    return sx && sy ? sxy / Math.sqrt(sx * sy) : NaN;
+  }
+  function variance(a) { var s = sd(a); return s * s; }
+  function scaleStats(items, responses) {
+    // Yalnız tüm maddeleri yanıtlanmış kişiler
+    var rows = responses.map(function (r) {
+      var A = r.answers || {};
+      var row = items.map(function (it) { return typeof A[it.id] === 'number' ? likertVal(it, A[it.id]) : null; });
+      return row.indexOf(null) >= 0 ? null : row;
+    }).filter(Boolean);
+    var n = rows.length, k = items.length;
+    if (n < 3) return { n: n, alpha: null, items: [] };
+    var cols = items.map(function (_, j) { return rows.map(function (r) { return r[j]; }); });
+    var totals = rows.map(function (r) { return r.reduce(function (s, x) { return s + x; }, 0); });
+    var sumVar = cols.reduce(function (s, c) { return s + variance(c); }, 0), totVar = variance(totals);
+    var alpha = totVar ? (k / (k - 1)) * (1 - sumVar / totVar) : null;
+    var itemStats = items.map(function (it, j) {
+      var rest = rows.map(function (r, i) { return totals[i] - r[j]; });
+      var restTot = totals.map(function (t, i) { return t - rows[i][j]; });
+      // alfa (madde çıkarılırsa)
+      var sv = sumVar - variance(cols[j]), tv = variance(restTot);
+      var aDel = tv ? ((k - 1) / (k - 2)) * (1 - sv / tv) : null;
+      return { id: it.id, text: it.text, rev: !!it.rev, mean: round(mean(cols[j]), 2), sd: round(sd(cols[j]), 2),
+        rit: round(corr(cols[j], rest), 3), alphaIfDeleted: aDel == null ? null : round(aDel, 3) };
+    });
+    return { n: n, k: k, alpha: alpha == null ? null : round(alpha, 3), items: itemStats };
+  }
+  function psychometrics(responses) {
+    var out = { n: responses.length, types: {}, instincts: {}, intercorr: null };
+    TYPES.forEach(function (t) { out.types[t] = scaleStats(IT.likert.filter(function (i) { return i.type === t; }), responses); });
+    INST.forEach(function (k) { out.instincts[k] = scaleStats(IT.instinct.filter(function (i) { return i.inst === k; }), responses); });
+    if (responses.length >= 3) {
+      var scores = responses.map(function (r) { return score(r).likert; });
+      out.intercorr = TYPES.map(function (a) {
+        return TYPES.map(function (b) { return round(corr(scores.map(function (s) { return s[a]; }), scores.map(function (s) { return s[b]; })), 2); });
+      });
+    }
+    return out;
+  }
+
+  /* Sentetik yanıtlayıcı üretici (demo ve test içindir; gerçek veri değildir) */
+  function rng(seed) {
+    // mulberry32; tohum önce karıştırılır ki ardışık tohumlar benzer dizi üretmesin
+    var s = Math.imul((seed >>> 0) ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
+    function next() {
+      s = (s + 0x6d2b79f5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (var i = 0; i < 8; i++) next();
+    return next;
+  }
+  function synth(opts) {
+    opts = opts || {};
+    var r = rng(opts.seed || 7), noise = opts.noise == null ? 0.8 : opts.noise;
+    function gauss() { var u = r() || 1e-9, v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+    function clamp(x) { return Math.max(1, Math.min(5, Math.round(x))); }
+    var t = opts.type || 1 + Math.floor(r() * 9);
+    var wing = opts.wing || (r() < 0.5 ? wrap(t - 1) : wrap(t + 1));
+    var latent = {};
+    TYPES.forEach(function (x) { latent[x] = 2 + r() * 1.2; });
+    latent[t] = opts.strength || 4.3; latent[wing] = opts.tie ? latent[t] : Math.max(latent[wing], 3.4);
+    var inst = opts.inst || INST[Math.floor(r() * 3)], iLat = {};
+    INST.forEach(function (k) { iLat[k] = 2.4 + r() * 0.8; }); iLat[inst] = 4.1;
+    var A = {};
+    IT.likert.forEach(function (it) { var v = clamp(latent[it.type] + gauss() * noise); A[it.id] = it.rev ? 6 - v : v; });
+    IT.consistency.forEach(function (c) { A[c.id] = Math.max(1, Math.min(5, A[c.pair] + (r() < 0.3 ? (r() < 0.5 ? -1 : 1) : 0))); });
+    IT.attention.forEach(function (a) { A[a.id] = opts.careless ? 5 : a.expect; });
+    IT.forced.forEach(function (p) {
+      var d = latent[p.b.type] - latent[p.a.type] + gauss() * 0.6;
+      A[p.id] = d > 0 ? (d > 0.8 ? 2 : 1) : (d < -0.8 ? -2 : -1);
+    });
+    IT.instinct.forEach(function (it) { var v = clamp(iLat[it.inst] + gauss() * noise); A[it.id] = it.rev ? 6 - v : v; });
+    if (opts.careless) Object.keys(A).forEach(function (k) { if (/^[LVI]/.test(k)) A[k] = 4; });
+    return { answers: A, durationMs: opts.careless ? 150000 : 1800000 + Math.floor(r() * 900000), truth: { type: t, wing: wing, inst: inst }, synthetic: true };
+  }
+
+  g.ENNEA_ENGINE = { score: score, psychometrics: psychometrics, synth: synth, centerOf: centerOf, TYPES: TYPES, INST: INST,
+    params: { W_LIKERT: W_LIKERT, W_FC: W_FC, GAP_NET: GAP_NET, GAP_ORTA: GAP_ORTA, WING_BAL: WING_BAL } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+/* Enneagram Profil — enneagram çarkı (SVG, düz baskı dili). Kod lisansı: MIT.
+ * Uyum sözleşmesi (stil/stil-prompt.md): tek kâğıt, dört ton (mürekkep, kırmızı, orta gri, kâğıt),
+ * iki çizgi kalınlığı (1.5 kılcal / 3 kalın), düz dolgulu halka dilimleri, sayı ait olduğu dilimin içinde.
+ * Yapı (içten dışa): göbek (tip numarası) · klasik enneagram figürü + numaralı düğümler ·
+ * merkez yayları ve adları · puan halkası (dolu = değer, gri = kalan) · tip adları.
+ * API: ENNEA_WHEEL.render(opts) -> SVG metni; ENNEA_WHEEL.animate(svgEl, opts) */
+(function () {
+  'use strict';
+  var TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  var HEX = [1, 4, 2, 8, 5, 7], TRI = [3, 6, 9];
+  var CENTERS = [
+    { name: 'BEDEN', types: [8, 9, 1], mid: 9 },
+    { name: 'KALP', types: [2, 3, 4], mid: 3 },
+    { name: 'ZİHİN', types: [5, 6, 7], mid: 6 }
+  ];
+  var W = 1160, H = 1000, CX = 580, CY = 500;
+  var R_FIG = 172, R_NODE = 25, R_HUB = 64;
+  var R_BAND0 = 209, R_BAND1 = 213, R_TXT_TOP = 219, R_TXT_BOT = 240;
+  var R0 = 252, LEN = 168, R1 = R0 + LEN, R_NAME = R1 + 30;
+  var GAP = 1.6; // derece, dilim aralığı
+
+  function rad(d) { return d * Math.PI / 180; }
+  function ang(t) { return -90 + (t % 9) * 40; } // ekran açısı: 9 üstte, saat yönünde
+  function P(r, d) { var a = rad(d); return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function sector(r0, r1, d0, d1) {
+    var a = P(r1, d0), b = P(r1, d1), c = P(r0, d1), e = P(r0, d0), large = d1 - d0 > 180 ? 1 : 0;
+    return 'M' + f(a[0]) + ' ' + f(a[1]) + 'A' + r1 + ' ' + r1 + ' 0 ' + large + ' 1 ' + f(b[0]) + ' ' + f(b[1]) +
+      'L' + f(c[0]) + ' ' + f(c[1]) + 'A' + r0 + ' ' + r0 + ' 0 ' + large + ' 0 ' + f(e[0]) + ' ' + f(e[1]) + 'Z';
+  }
+  function arc(r, d0, d1, ccw) {
+    var a = P(r, ccw ? d1 : d0), b = P(r, ccw ? d0 : d1);
+    return 'M' + f(a[0]) + ' ' + f(a[1]) + 'A' + r + ' ' + r + ' 0 0 ' + (ccw ? 0 : 1) + ' ' + f(b[0]) + ' ' + f(b[1]);
+  }
+
+  function render(o) {
+    o = o || {};
+    var id = o.id || 'w' + Math.random().toString(36).slice(2, 7);
+    var mode = o.mode || 'intro', bars = mode !== 'intro';
+    var vals = {}, maxV = 0;
+    TYPES.forEach(function (t) { var v = o.scores ? o.scores[t] || 0 : o.dots ? o.dots[t] || 0 : 0; vals[t] = v; maxV = Math.max(maxV, v); });
+    var focal = o.primary || null;
+    if (mode === 'team' && maxV) { var top = TYPES.filter(function (t) { return vals[t] === maxV; }); focal = top.length === 1 ? top[0] : null; }
+    function frac(t) { return mode === 'report' ? vals[t] / 100 : maxV ? vals[t] / maxV : 0; }
+
+    var vb = bars ? '0 0 ' + W + ' ' + H : (CX - 420) + ' ' + (CY - 360) + ' 840 720';
+    var s = '<svg class="wheel" id="' + id + '" viewBox="' + vb + '" role="img" aria-label="' + esc(o.label || 'Enneagram çarkı') + '">';
+    s += '<defs>' + CENTERS.map(function (c, i) {
+      var m = ang(c.mid), bottom = Math.sin(rad(m)) > 0.2;
+      return '<path id="' + id + '-c' + i + '" d="' + arc(bottom ? R_TXT_BOT : R_TXT_TOP, m - 56, m + 56, bottom) + '"/>';
+    }).join('') + '</defs>';
+
+    // Puan halkası: gri iz (kalan) + dolu değer + kâğıt renkli ölçek halkaları
+    if (bars) {
+      s += '<g class="w-ring">';
+      TYPES.forEach(function (t) {
+        var d0 = ang(t) - 20 + GAP, d1 = ang(t) + 20 - GAP;
+        s += '<path class="w-track" d="' + sector(R0, R1, d0, d1) + '"/>';
+      });
+      TYPES.forEach(function (t) {
+        var d0 = ang(t) - 20 + GAP, d1 = ang(t) + 20 - GAP, v = frac(t);
+        s += '<path class="w-val' + (t === focal ? ' f' : '') + '" data-t="' + t + '" data-v="' + v + '" data-d0="' + d0 + '" data-d1="' + d1 + '" d="' + sector(R0, R0 + Math.max(0.5, LEN * v), d0, d1) + '"/>';
+      });
+      [0.25, 0.5, 0.75].forEach(function (k) { s += '<circle class="w-scale" cx="' + CX + '" cy="' + CY + '" r="' + (R0 + LEN * k) + '"/>'; });
+      s += '</g>';
+    } else {
+      s += '<g class="w-ring">' + TYPES.map(function (t) {
+        return '<path class="w-track" d="' + sector(R0, R0 + 46, ang(t) - 20 + GAP, ang(t) + 20 - GAP) + '"/>';
+      }).join('') + '</g>';
+    }
+
+    // Merkez yayları ve adları
+    s += '<g class="w-centers">' + CENTERS.map(function (c, i) {
+      var m = ang(c.mid);
+      return '<path class="w-band" d="' + sector(R_BAND0, R_BAND1, m - 58, m + 58) + '"/>' +
+        '<text class="w-ctext"><textPath href="#' + id + '-c' + i + '" startOffset="50%" text-anchor="middle">' + c.name + ' · ' + c.types.join(' ') + '</textPath></text>';
+    }).join('') + '</g>';
+
+    // Klasik figür
+    var pts = {}; TYPES.forEach(function (t) { pts[t] = P(R_FIG, ang(t)); });
+    function poly(list) { return 'M' + list.map(function (t) { return f(pts[t][0]) + ' ' + f(pts[t][1]); }).join('L') + 'Z'; }
+    s += '<g class="w-fig"><circle class="w-hair" cx="' + CX + '" cy="' + CY + '" r="' + R_FIG + '"/>' +
+      '<path class="w-hair w-draw" d="' + poly(TRI) + '"/><path class="w-hair w-draw" d="' + poly(HEX) + '"/></g>';
+
+    // Numaralı düğümler
+    s += '<g class="w-nodes">' + TYPES.map(function (t) {
+      var p = pts[t], isF = t === focal;
+      return '<g class="w-node' + (isF ? ' f' : '') + '" data-t="' + t + '"><circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + R_NODE + '"/><text x="' + f(p[0]) + '" y="' + f(p[1] + 9) + '">' + t + '</text></g>';
+    }).join('') + '</g>';
+
+    // Göbek
+    if (o.hub) {
+      s += '<g class="w-hub"><circle cx="' + CX + '" cy="' + CY + '" r="' + R_HUB + '"/><text class="w-hub-s" x="' + CX + '" y="' + (CY - 24) + '">' + esc(o.hub[0]) + '</text><text class="w-hub-n" x="' + CX + '" y="' + (CY + 30) + '">' + esc(o.hub[1]) + '</text></g>';
+    }
+
+    // Baskı / gelişim okları
+    if (mode === 'report' && o.primary && o.lines) {
+      s += '<g class="w-arrows">';
+      [['growth', '', 'GELİŞİM'], ['stress', '8 6', 'BASKI']].forEach(function (L) {
+        var a = pts[o.primary], b = pts[o.lines[L[0]]], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.sqrt(dx * dx + dy * dy), ux = dx / n, uy = dy / n;
+        var x0 = a[0] + ux * (R_NODE + 6), y0 = a[1] + uy * (R_NODE + 6), x1 = b[0] - ux * (R_NODE + 8), y1 = b[1] - uy * (R_NODE + 8);
+        s += '<line class="w-arrow" x1="' + f(x0) + '" y1="' + f(y0) + '" x2="' + f(x1) + '" y2="' + f(y1) + '"' + (L[1] ? ' stroke-dasharray="' + L[1] + '"' : '') + '/>';
+        s += '<path class="w-arrowhead" d="M' + f(x1 - ux * 14 - uy * 8) + ' ' + f(y1 - uy * 14 + ux * 8) + 'L' + f(x1) + ' ' + f(y1) + 'L' + f(x1 - ux * 14 + uy * 8) + ' ' + f(y1 - uy * 14 - ux * 8) + '"/>';
+        var mx = x0 + (x1 - x0) * 0.66, my = y0 + (y1 - y0) * 0.66, txt = L[2] + ' → ' + o.lines[L[0]], tw = txt.length * 8.2 + 12;
+        s += '<g class="w-alab"><rect x="' + f(mx - tw / 2) + '" y="' + f(my - 11) + '" width="' + f(tw) + '" height="22"/><text x="' + f(mx) + '" y="' + f(my + 5) + '">' + txt + '</text></g>';
+      });
+      s += '</g>';
+    }
+
+    // Tip adları (halkanın hemen dışında) ve değerler (dilimin içinde)
+    s += '<g class="w-labels">' + TYPES.map(function (t) {
+      var a = ang(t), c = Math.cos(rad(a)), sn = Math.sin(rad(a)), isF = t === focal;
+      var rn = bars ? R_NAME : R0 + 46 + 26, p = P(rn, a);
+      var anchor = c > 0.35 ? 'start' : c < -0.35 ? 'end' : 'middle', dy = sn > 0.35 ? 16 : sn < -0.35 ? -4 : 6;
+      var out = '<text class="w-name' + (isF ? ' f' : '') + '" data-t="' + t + '" x="' + f(p[0]) + '" y="' + f(p[1] + dy) + '" text-anchor="' + anchor + '">' + esc(o.names ? o.names[t] : '') + '</text>';
+      if (bars) {
+        var v = frac(t), inside = LEN * v >= 58, rv = inside ? R0 + LEN * v - 26 : R0 + LEN * v + 24, q = P(rv, a);
+        out += '<text class="w-num' + (inside ? ' in' : '') + (isF ? ' f' : '') + '" data-t="' + t + '" x="' + f(q[0]) + '" y="' + f(q[1] + 9) + '">' + esc(o.value ? o.value(t) : Math.round(vals[t])) + '</text>';
+      }
+      return out;
+    }).join('') + '</g>';
+    return s + '</svg>';
+  }
+
+  // Açılış: çizgiler çizilir, dilimler iç kenardan değerine bir kez uzar, etiketler sonra gelir.
+  function animate(svg, opts) {
+    opts = opts || {};
+    if (!svg) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vals = svg.querySelectorAll('.w-val');
+    if (reduce) return;
+    svg.classList.add('w-anim');
+    var t0 = performance.now(), D = 900;
+    function ease(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+    function step(now) {
+      var done = true;
+      Array.prototype.forEach.call(vals, function (p, i) {
+        var u = ease(Math.max(0, Math.min(1, (now - t0 - 250 - i * 60) / D)));
+        if (u < 1) done = false;
+        var v = Number(p.getAttribute('data-v')), d0 = Number(p.getAttribute('data-d0')), d1 = Number(p.getAttribute('data-d1'));
+        p.setAttribute('d', sector(R0, R0 + Math.max(0.5, LEN * v * u), d0, d1));
+      });
+      if (!done) requestAnimationFrame(step); else svg.classList.add('w-done');
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Üzerine gelme: ilgili tip öne çıkar, diğerleri soluklaşır
+  function interact(svg, tip, untip) {
+    if (!svg) return;
+    function on(t, e) {
+      svg.classList.add('w-hovering');
+      Array.prototype.forEach.call(svg.querySelectorAll('[data-t]'), function (n) { n.classList.toggle('hot', n.getAttribute('data-t') === String(t)); });
+      if (tip) tip(t, e.clientX, e.clientY);
+    }
+    function off() {
+      svg.classList.remove('w-hovering');
+      Array.prototype.forEach.call(svg.querySelectorAll('.hot'), function (n) { n.classList.remove('hot'); });
+      if (untip) untip();
+    }
+    Array.prototype.forEach.call(svg.querySelectorAll('.w-val, .w-node, .w-name, .w-num'), function (n) {
+      var t = n.getAttribute('data-t');
+      n.addEventListener('pointermove', function (e) { on(t, e); });
+      n.addEventListener('pointerleave', off);
+    });
+  }
+
+  window.ENNEA_WHEEL = { render: render, animate: animate, interact: interact };
+})();
+
+;
+/* Enneagram Profil Envanteri — arayüz uygulaması. Kod lisansı: MIT.
+ * Görsel dil: Kırmızı Omurga — Teknik Editoryal (stil/stil-prompt.md).
+ * Ağ isteği yoktur. Veriler yalnız bu tarayıcıda (localStorage) ve kullanıcının indirdiği dosyalarda tutulur. */
+(function () {
+  'use strict';
+  var IT = window.ENNEA_ITEMS, CT = window.ENNEA_CONTENT, E = window.ENNEA_ENGINE;
+  var TYPES = E.TYPES, INST = E.INST;
+  var FORMAT = 'ennea-profil';
+  var K_SESSION = 'ennea.v1.session', K_LAST = 'ennea.v1.last', K_THEME = 'ennea.v1.theme';
+
+  /* ---------- yardımcılar ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var store = {
+    get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* yok */ } }
+  };
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    return d.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+  // claude.ai artifact görüntüleyicisinde (telefon dahil) indirme yalnız "downloads" yeteneğiyle olur;
+  // yerel dosya olarak açıldığında window.claude yoktur ve normal indirme bağlantısı kullanılır.
+  var dlNs = null, inViewer = !!(window.claude && window.claude.use);
+  if (inViewer) { try { window.claude.use('downloads').then(function (d) { dlNs = d; }, function () { /* yok */ }); } catch (e) { /* yok */ } }
+  function download(name, text, mime) {
+    if (inViewer) {
+      if (!dlNs) { toast('Bu görünümde dosya indirme kullanılamıyor.'); return; }
+      dlNs.save({ filename: name, data: text }).then(function () { toast('Dosya kaydedildi.'); }, function (e) {
+        var c = e && e.code;
+        if (c === 'declined') return;
+        toast(c === 'host_unavailable' ? 'Bu uygulama dosya kaydedemiyor; sayfayı tarayıcıda açın.' : 'Dosya kaydedilemedi.');
+      });
+      return;
+    }
+    var blob = new Blob([text], { type: mime || 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function slug(s) { return String(s || 'katilimci').toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'katilimci'; }
+  function pad(n, k) { return String(n).padStart(k || 2, '0'); }
+  function up(s) { return String(s).toLocaleUpperCase('tr'); }
+  function cOf(t) { return E.centerOf(t); }
+  function tname(t) { return CT.types[t].name; }
+  // Merkezler renkle değil dokuyla ayrışır; kırmızı yalnız odak içindir.
+  var TEX = { beden: 'var(--ink)', kalp: 'var(--ink)', zihin: 'var(--ink)' };
+  function tex(c) { return TEX[c]; }
+  function swatch(c, red) {
+    return '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" fill="' + (red ? 'var(--red)' : tex(c)) + '" stroke="var(--ink)" stroke-width="1.5"/></svg>';
+  }
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s + 0x6d2b79f5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function f1(x) { return Math.round(x * 10) / 10; }
+
+  var ICON = {
+    left: '<path d="M15 18l-6-6 6-6"/>', right: '<path d="M9 6l6 6-6 6"/>',
+    down: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>', up: '<path d="M12 16V5m-5 5 5-5 5 5M5 20h14"/>',
+    print: '<path d="M7 9V4h10v5M7 17H4v-7h16v7h-3"/><path d="M7 14h10v6H7z"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', alert: '<path d="M12 8.5v4.5m0 3v.01"/><path d="M12 3 2 20h20z"/>',
+    trash: '<path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', table: '<path d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/>'
+  };
+  function icon(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>'; }
+  function statusBadge(kind, text) { return '<span class="badge ' + kind + '">' + icon(kind === 'good' ? 'check' : 'alert') + esc(text) + '</span>'; }
+  function stCell(kind, text) { return '<span class="st ' + kind + '">' + icon(kind === 'good' ? 'check' : 'alert') + esc(text) + '</span>'; }
+  function confKind(c) { return c === 'net' ? 'good' : c === 'orta' ? 'warn' : 'bad'; }
+  function valKind(v) { return v === 'gecerli' ? 'good' : v === 'dikkat' ? 'warn' : 'bad'; }
+  var VAL_LABEL = { gecerli: 'Geçerli', dikkat: 'Dikkatle okunmalı', supheli: 'Şüpheli' };
+  function tag(t, red) { return '<span class="tag">' + swatch(cOf(t), red) + 'Tip ' + t + '</span>'; }
+
+  /* ---------- ipucu katmanı ---------- */
+  var tipEl;
+  function bindTips(root) {
+    $$('[data-tip]', root).forEach(function (el) {
+      el.addEventListener('pointerenter', showTip); el.addEventListener('pointermove', moveTip); el.addEventListener('pointerleave', hideTip);
+      el.addEventListener('focus', function (e) { showTip(e); var r = el.getBoundingClientRect(); place(r.left + r.width / 2, r.top); });
+      el.addEventListener('blur', hideTip);
+    });
+  }
+  function showTip(e) { tipEl.innerHTML = e.currentTarget.getAttribute('data-tip'); tipEl.classList.add('on'); moveTip(e); }
+  function moveTip(e) { if (e.clientX != null) place(e.clientX, e.clientY); }
+  function place(x, y) {
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14)), top = y - h - 12;
+    if (top < 8) top = y + 18;
+    tipEl.style.left = left + 'px'; tipEl.style.top = top + 'px';
+  }
+  function hideTip() { tipEl.classList.remove('on'); }
+
+  /* ---------- çizim ilkelleri ---------- */
+  function hexPath(x, y, r) {
+    var d = '';
+    for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i; d += (i ? 'L' : 'M') + f1(x + r * Math.cos(a)) + ' ' + f1(y + r * Math.sin(a)); }
+    return d + 'Z';
+  }
+  function blobPath(seed, cx, cy, rx, ry, n) {
+    var r = rng(seed), pts = [];
+    n = n || 11;
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2, k = 0.78 + r() * 0.34;
+      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+    }
+    var d = 'M' + f1(pts[0][0]) + ' ' + f1(pts[0][1]);
+    for (var j = 0; j < n; j++) {
+      var p0 = pts[(j - 1 + n) % n], p1 = pts[j], p2 = pts[(j + 1) % n], p3 = pts[(j + 2) % n];
+      d += 'C' + f1(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f1(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f1(p2[0]) + ' ' + f1(p2[1]);
+    }
+    return d + 'Z';
+  }
+  function halftoneGlyph(v) {
+    // 5x5 nokta matrisi; nokta yarıçapı değeri taşır
+    var out = '<svg viewBox="0 0 46 46" aria-hidden="true">';
+    for (var i = 0; i < 5; i++) for (var j = 0; j < 5; j++) {
+      var rr = 0.7 + v * 0.72 * (0.82 + ((i + j) % 3) * 0.09);
+      out += '<circle cx="' + (5 + i * 9) + '" cy="' + (5 + j * 9) + '" r="' + f1(rr) + '" fill="currentColor"/>';
+    }
+    return out + '</svg>';
+  }
+
+  /* ---------- teknik kadran (enneagram figürü) ---------- */
+  function pt(t, r, cx, cy) { var a = (-90 + (t % 9) * 40) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+  function figure(o) {
+    o = o || {};
+    var W = 720, H = 540, cx = 360, cy = 272, R = 170;
+    var out = '<svg class="chart figure draw" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.label || 'Enneagram kadranı') + '">';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 30) + '" style="fill:var(--sheet)"/>';
+    // kadran çentikleri
+    for (var deg = 0; deg < 360; deg += 4) {
+      var major = deg % 40 === 0, a = (deg - 90) * Math.PI / 180, r1 = R + (major ? 4 : 9), r2 = R + (major ? 22 : 15);
+      out += '<line x1="' + f1(cx + r1 * Math.cos(a)) + '" y1="' + f1(cy + r1 * Math.sin(a)) + '" x2="' + f1(cx + r2 * Math.cos(a)) + '" y2="' + f1(cy + r2 * Math.sin(a)) + '" class="tick" stroke-width="' + (major ? 1.6 : .7) + '"/>';
+    }
+    [0.33, 0.66].forEach(function (k) { out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R * k + '" fill="none" class="hair" stroke-dasharray="2 4"/>'; });
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" class="tick" stroke-width="1.6"/>';
+    out += '<line x1="' + (cx - 8) + '" y1="' + cy + '" x2="' + (cx + 8) + '" y2="' + cy + '" class="tick"/><line x1="' + cx + '" y1="' + (cy - 8) + '" x2="' + cx + '" y2="' + (cy + 8) + '" class="tick"/>';
+    var tri = [3, 6, 9].map(function (t) { return pt(t, R, cx, cy).map(f1).join(' '); }).join(' L');
+    var hex = [1, 4, 2, 8, 5, 7].map(function (t) { return pt(t, R, cx, cy).map(f1).join(' '); }).join(' L');
+    out += '<path d="M' + tri + 'Z" fill="none" class="tick" stroke-width="1"/><path d="M' + hex + 'Z" fill="none" class="tick" stroke-width="1"/>';
+    if (o.scores) {
+      var P = TYPES.map(function (t) { return pt(t, R * Math.max(0.05, (o.scores[t] || 0) / 100), cx, cy); });
+      out += '<path d="M' + P.map(function (p) { return p.map(f1).join(' '); }).join(' L') + 'Z" fill="url(#p-dot)" fill-opacity=".55" style="stroke:var(--ink)" stroke-width="2.2" stroke-linejoin="miter"/>';
+      P.forEach(function (p) { out += '<rect x="' + f1(p[0] - 3) + '" y="' + f1(p[1] - 3) + '" width="6" height="6" style="fill:var(--ink)"/>'; });
+    }
+    if (o.primary && o.lines) {
+      var p0 = pt(o.primary, R, cx, cy);
+      [['stress', '7 6'], ['growth', '']].forEach(function (L) {
+        var p1 = pt(o.lines[L[0]], R, cx, cy), dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+        var ax = p1[0] - ux * 24, ay = p1[1] - uy * 24;
+        out += '<line x1="' + f1(p0[0] + ux * 24) + '" y1="' + f1(p0[1] + uy * 24) + '" x2="' + f1(ax) + '" y2="' + f1(ay) + '" style="stroke:var(--red)" stroke-width="2.6"' + (L[1] ? ' stroke-dasharray="' + L[1] + '"' : '') + '/>';
+        out += '<path d="M' + f1(ax - uy * 7 - ux * 12) + ' ' + f1(ay + ux * 7 - uy * 12) + 'L' + f1(ax) + ' ' + f1(ay) + 'L' + f1(ax + uy * 7 - ux * 12) + ' ' + f1(ay - ux * 7 - uy * 12) + '" style="stroke:var(--red)" stroke-width="2.6" fill="none"/>';
+      });
+    }
+    var maxDot = 0; if (o.dots) TYPES.forEach(function (t) { maxDot = Math.max(maxDot, o.dots[t] || 0); });
+    TYPES.forEach(function (t, i) {
+      var p = pt(t, R, cx, cy), c = cOf(t), isP = o.primary === t;
+      var rad = isP ? 22 : 16;
+      if (o.dots) rad = 11 + Math.min(16, (o.dots[t] || 0) * 3);
+      var focal = isP || (o.dots && maxDot && o.dots[t] === maxDot);
+      var fill = focal ? 'var(--red)' : (o.dots && !o.dots[t]) ? 'var(--sheet)' : tex(c);
+      var tip = '<b>Tip ' + t + ' · ' + esc(tname(t)) + '</b>' + (o.scores ? '<br>Motivasyon ' + Math.round(o.scores[t]) : '') + (o.dots ? '<br>' + (o.dots[t] || 0) + ' kişi' : '') + '<br>' + CT.centers[c].name;
+      // kılavuz çizgi: radyal çıkış, 90 derece dirsek, uç noktası
+      if (o.leaders !== false) {
+        var side = (t === 9 || (t >= 1 && t <= 4)) ? 1 : -1;
+        var q = pt(t, R + 50, cx, cy), ex = side > 0 ? W - 6 : 6, ly = Math.max(26, Math.min(H - 30, q[1]));
+        var a0 = (-90 + (t % 9) * 40) * Math.PI / 180, sx = p[0] + Math.cos(a0) * (rad + 4), sy = p[1] + Math.sin(a0) * (rad + 4);
+        var lx = side > 0 ? Math.max(q[0], cx + 40) : Math.min(q[0], cx - 40);
+        out += '<polyline class="leader lead-label" points="' + f1(sx) + ',' + f1(sy) + ' ' + f1(lx) + ',' + f1(ly) + ' ' + f1(ex - side * 132) + ',' + f1(ly) + '" fill="none" style="stroke:var(--' + (focal ? 'red' : 'ink') + ');animation-delay:' + (i * 60) + 'ms" stroke-width="1.2"/>';
+        out += '<circle class="lead-label" cx="' + f1(ex - side * 132) + '" cy="' + f1(ly) + '" r="2.6" style="fill:var(--' + (focal ? 'red' : 'ink') + ')"/>';
+        var tx = side > 0 ? ex - 124 : ex - 2, anchor = 'start';
+        if (side < 0) { tx = ex + 124; anchor = 'end'; }
+        var sub = o.scores ? 'MOT ' + Math.round(o.scores[t]) + (o.fc && o.fc[t] != null ? ' · ZS ' + Math.round(o.fc[t]) : '') : o.dots ? (o.dots[t] || 0) + ' KİŞİ' : up(CT.centers[c].short) + ' MERKEZİ';
+        out += '<g class="lead-label"><text x="' + tx + '" y="' + f1(ly - 4) + '" text-anchor="' + anchor + '" class="dtxt" style="font-size:19px;' + (focal ? 'fill:var(--red)' : '') + '">' + t + ' ' + esc(up(tname(t))) + '</text>';
+        out += '<text x="' + tx + '" y="' + f1(ly + 13) + '" text-anchor="' + anchor + '" class="mtxt">' + esc(sub) + '</text></g>';
+      }
+      out += '<g data-tip="' + esc(tip) + '" tabindex="0" style="cursor:default">';
+      out += '<path d="' + hexPath(p[0], p[1], rad) + '" fill="' + fill + '" style="stroke:var(--ink)" stroke-width="' + (focal ? 2.2 : 1.5) + '"/>';
+      var nl = pt(t, R + 36, cx, cy);
+      out += '<text x="' + f1(nl[0]) + '" y="' + f1(nl[1] + 6) + '" text-anchor="middle" class="dtxt nlab' + (o.leaders === false ? ' always' : '') + '" style="font-size:20px">' + t + '</text>';
+      out += '</g>';
+    });
+    return out + '</svg>';
+  }
+
+  /* ---------- çubuk grafikler ---------- */
+  function scaleHead(left, w, y, W) {
+    var out = '';
+    for (var v = 0; v <= 100; v += 5) {
+      var x = f1(left + w * v / 100), M = v % 25 === 0;
+      out += '<line x1="' + x + '" y1="' + (y - (M ? 9 : 4)) + '" x2="' + x + '" y2="' + y + '" class="tick" stroke-width="' + (M ? 1.4 : .8) + '"/>';
+      if (M) out += '<text x="' + x + '" y="' + (y - 13) + '" text-anchor="middle" class="mtxt">' + v + '</text>';
+    }
+    return out + '<line x1="' + left + '" y1="' + y + '" x2="' + (left + w) + '" y2="' + y + '" class="tick" stroke-width="1.4"/>';
+  }
+  function typeBars(sc) {
+    var W = 580, rowH = 38, top = 34, left = 168, right = 58, H = top + rowH * 9 + 10, w = W - left - right;
+    var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Dokuz tipin motivasyon ve zorunlu seçim puanları">';
+    out += scaleHead(left, w, top - 4, W);
+    out += '<text x="' + W + '" y="' + (top - 17) + '" text-anchor="end" class="mtxt">PUAN</text>';
+    [25, 50, 75].forEach(function (v) { var x = f1(left + w * v / 100); out += '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (top + rowH * 9) + '" class="hair" stroke-dasharray="1 4"/>'; });
+    TYPES.forEach(function (t, i) {
+      var y = top + i * rowH, v = sc.likert[t] || 0, f = sc.fc[t], c = cOf(t), isP = sc.primary === t, bw = Math.max(2, w * v / 100);
+      var tip = '<b>Tip ' + t + ' · ' + esc(tname(t)) + '</b><br>Motivasyon ' + Math.round(v) + (f != null ? '<br>Zorunlu seçim ' + Math.round(f) : '') + '<br>Sıra ' + (sc.ranked.indexOf(t) + 1) + ' · bileşik ' + sc.composite[t].toFixed(2);
+      out += '<g data-tip="' + esc(tip) + '" tabindex="0"><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>';
+      out += '<text x="0" y="' + (y + rowH / 2 + 7) + '" class="dtxt" style="font-size:22px;' + (isP ? 'fill:var(--red)' : '') + '">' + t + '</text>';
+      out += '<text x="22" y="' + (y + rowH / 2 + 5) + '" class="dtxt" style="font-size:15px;font-weight:' + (isP ? 700 : 600) + ';' + (isP ? 'fill:var(--red)' : '') + '">' + esc(up(tname(t))) + '</text>';
+      out += '<rect x="' + left + '" y="' + (y + 11) + '" width="' + w + '" height="16" style="fill:var(--track)"/>';
+      out += '<rect x="' + left + '" y="' + (y + 11) + '" width="' + f1(bw) + '" height="16" style="fill:var(--' + (isP ? 'red' : 'ink') + ')"/>';
+      if (f != null) { var fx = left + w * f / 100, fy = y + 19; out += '<circle cx="' + f1(fx) + '" cy="' + fy + '" r="5.5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="3"/>'; }
+      out += '<text x="' + W + '" y="' + (y + rowH / 2 + 8) + '" text-anchor="end" class="dtxt" style="font-size:24px;' + (isP ? 'fill:var(--red)' : '') + '">' + Math.round(v) + '</text></g>';
+    });
+    out += '</svg>';
+    return out + legendCenters(true);
+  }
+  function legendInner() { return ''; }
+  function legendCenters(withFc) {
+    return '<div class="legend"><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--red)"/></svg>Ana tip</span><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--ink)"/></svg>Motivasyon puanı</span><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--track)"/></svg>100\'e kalan</span>' +
+      (withFc ? '<span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="3"/></svg>Zorunlu seçim puanı</span>' : '') + '</div>';
+  }
+  function groupBars(map, labels, opt) {
+    opt = opt || {};
+    var keys = Object.keys(labels), W = 360, rowH = 34, top = 30, left = 124, right = 44, H = top + rowH * keys.length + 4, w = W - left - right;
+    var srt = keys.slice().sort(function (a, b) { return (map[b] || 0) - (map[a] || 0); });
+    var maxK = (map[srt[0]] || 0) - (map[srt[1]] || 0) >= 0.5 ? srt[0] : null; // eşitlikte odak yok
+    var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + scaleHead(left, w, top - 4, W);
+    keys.forEach(function (k, i) {
+      var y = top + i * rowH, v = map[k] || 0, bw = Math.max(2, w * v / 100), L = labels[k], hi = opt.focus !== false && k === maxK;
+      out += '<g data-tip="' + esc('<b>' + L.name + '</b><br>' + Math.round(v) + (L.tip ? '<br>' + L.tip : '')) + '" tabindex="0"><rect x="0" y="' + y + '" width="' + W + '" height="' + rowH + '" fill="transparent"/>';
+      out += '<text x="0" y="' + (y + rowH / 2 + 5) + '" class="dtxt" style="font-size:15px;' + (hi ? 'fill:var(--red)' : '') + '">' + esc(up(L.name)) + '</text>';
+      out += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + w + '" height="14" style="fill:var(--track)"/>';
+      out += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + f1(bw) + '" height="14" style="fill:var(--' + (hi ? 'red' : 'ink') + ')"/>';
+      out += '<text x="' + W + '" y="' + (y + rowH / 2 + 7) + '" text-anchor="end" class="dtxt" style="font-size:20px;' + (hi ? 'fill:var(--red)' : '') + '">' + Math.round(v) + '</text></g>';
+    });
+    return out + '</svg>';
+  }
+
+  /* ---------- 3D kadran bağlama ---------- */
+  var fig3ds = [];
+  function clear3d() { fig3ds.forEach(function (f) { f.destroy(); }); fig3ds = []; }
+  function stage(id, cls) { return '<div class="stage3d st-' + (cls || '') + '" id="' + id + '"></div>'; }
+  function tip3d(html) {
+    return function (t, x, y) { tipEl.innerHTML = html(t); tipEl.classList.add('on'); place(x, y); };
+  }
+  function mount3d(id, opts) {
+    var el = document.getElementById(id); if (!el) return;
+    opts.id = id + '-svg'; opts.hub = opts.hubText;
+    el.innerHTML = window.ENNEA_WHEEL.render(opts);
+    var svg = el.querySelector('svg');
+    window.ENNEA_WHEEL.animate(svg, opts);
+    window.ENNEA_WHEEL.interact(svg, opts.tip, opts.untip);
+  }
+  var NAMES = {}; TYPES.forEach(function (t) { NAMES[t] = up(tname(t)); });
+
+  /* ---------- router ---------- */
+  var views = ['envanter', 'rapor', 'ekip', 'psikometri', 'hakkinda'];
+  function route() {
+    var h = (location.hash || '#/envanter').replace('#/', '').split('?')[0];
+    if (views.indexOf(h) < 0) h = 'envanter';
+    views.forEach(function (v) { $('#v-' + v).hidden = v !== h; });
+    $$('.nav a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#/' + h ? 'page' : 'false'); });
+    hideTip(); clear3d();
+    if (h === 'envanter') renderQuiz();
+    if (h === 'rapor') renderReport();
+    if (h === 'ekip') renderTeam();
+    if (h === 'psikometri') renderPsy();
+    if (h === 'hakkinda') renderAbout();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- envanter ---------- */
+  var S = null;
+  var itemById = {};
+  IT.likert.forEach(function (i) { itemById[i.id] = { kind: 'L', it: i, text: i.text }; });
+  IT.consistency.forEach(function (i) { itemById[i.id] = { kind: 'L', it: i, text: i.text }; });
+  IT.attention.forEach(function (i) { itemById[i.id] = { kind: 'L', it: i, text: i.text }; });
+  IT.forced.forEach(function (i) { itemById[i.id] = { kind: 'F', it: i }; });
+  IT.instinct.forEach(function (i) { itemById[i.id] = { kind: 'I', it: i, text: i.text }; });
+  var SECTIONS = [
+    { title: ['Motivasyon', 'ifadeleri'], count: 116, min: 18,
+      text: 'Her ifadenin sizi ne ölçüde yansıttığını seçin. Yetişkin hayatınızın büyük bölümünde nasıl olduğunuzu düşünün; olmak istediğiniz kişiyi ya da yalnızca iş rolünüzü değil.' },
+    { title: ['İkili', 'seçimler'], count: 36, min: 8,
+      text: 'Her ekranda iki ifade var. İkisi de size uyabilir ya da uymayabilir; size daha yakın olanı ve ne kadar yakın olduğunu seçin. Bu bölüm, "iyi görünen" yanıtların etkisini azaltır.' },
+    { title: ['Enerjinizin', 'yönü'], count: 27, min: 5,
+      text: 'Bu ifadeler kişilik tipinizi değil, enerjinizin önce nereye aktığını (kendini koruma, sosyal, birebir) ölçer.' }
+  ];
+
+  function newSession(meta) {
+    var seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0, r = rng(seed);
+    var s1, tries = 0;
+    var s1ids = IT.likert.map(function (i) { return i.id; }).concat(IT.consistency.map(function (i) { return i.id; }));
+    do { s1 = shuffle(s1ids, r); tries++; }
+    while (tries < 200 && IT.consistency.some(function (c) { return Math.abs(s1.indexOf(c.id) - s1.indexOf(c.pair)) < 25; }));
+    s1.splice(38, 0, IT.attention[0].id); s1.splice(88, 0, IT.attention[1].id);
+    var s2 = shuffle(IT.forced.map(function (i) { return i.id; }), r);
+    var s3 = shuffle(IT.instinct.map(function (i) { return i.id; }), r);
+    return { id: seed.toString(36), meta: meta, order: [s1, s2, s3], answers: {}, idx: 0, activeMs: 0, startedAt: new Date().toISOString() };
+  }
+  function flow() {
+    var f = [];
+    S.order.forEach(function (ids, si) { f.push({ brk: si }); ids.forEach(function (id) { f.push({ id: id, sec: si }); }); });
+    f.push({ done: true });
+    return f;
+  }
+  function flatOrder() { return S.order[0].concat(S.order[1], S.order[2]); }
+  function saveSession() { if (S) store.set(K_SESSION, S); }
+  setInterval(function () {
+    if (S && !$('#v-envanter').hidden && document.visibilityState === 'visible' && S.idx > 0) { S.activeMs += 1000; if (S.activeMs % 10000 === 0) saveSession(); }
+  }, 1000);
+
+  function progressRuler(curId) {
+    // 179 çentikli ölçü cetveli; bölümler arasında boşluk
+    var ids = flatOrder(), W = 1000, H = 26, gap = 14, n = ids.length, step = (W - gap * 2) / n, out = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+    var x = 0, b1 = S.order[0].length, b2 = b1 + S.order[1].length;
+    ids.forEach(function (id, i) {
+      if (i === b1 || i === b2) x += gap;
+      var done = S.answers[id] != null, cur = id === curId, h = cur ? 26 : done ? 18 : (i % 10 === 0 ? 12 : 7);
+      out += '<rect x="' + f1(x) + '" y="' + (H - h) + '" width="' + f1(Math.max(1.2, step * 0.55)) + '" height="' + h + '" style="fill:var(--' + (cur ? 'red' : done ? 'ink' : 'fog') + ')"/>';
+      x += step;
+    });
+    return out + '</svg>';
+  }
+
+  function renderQuiz() {
+    var v = $('#v-envanter');
+    if (!S) { renderIntro(v); return; }
+    var F = flow(), step = F[S.idx];
+    if (!step) { S.idx = 0; step = F[0]; }
+    if (step.done) { finish(); return; }
+    var sec = step.brk != null ? step.brk : step.sec, answered = Object.keys(S.answers).length, pct = Math.round(answered / 179 * 100);
+    var spine = '<aside class="spine' + (step.brk != null ? ' enter' : '') + '"><span class="mono">Bölüm</span><span class="num two">' + pad(sec + 1) + '</span><span class="mono">/ 03</span><span class="ticks"></span><span class="mono">%' + pct + '</span></aside>';
+    var pos = step.id ? flatOrder().indexOf(step.id) + 1 : null;
+    var bar = '<div class="qbar"><span class="mono">' + (pos ? 'Madde ' + pad(pos, 3) + ' / 179' : 'Bölüm ' + pad(sec + 1) + ' · ' + SECTIONS[sec].count + ' madde') + '</span><span class="mono">' + answered + ' yanıt · yalnız bu cihazda</span></div>';
+    var ruler = '<div class="qruler">' + progressRuler(step.id) + '</div>';
+    var body;
+    if (step.brk != null) {
+      var s = SECTIONS[step.brk];
+      body = '<div class="section-break"><h1 class="wipe">' + esc(s.title[0]) + ' <span class="red">' + esc(s.title[1]) + '</span></h1><p class="lede">' + esc(s.text) + '</p><p class="mono">' + s.count + ' madde · yaklaşık ' + s.min + ' dk · rakam tuşları seçer, sol ok geri gider</p>' +
+        '<div class="row"><button class="btn primary" id="go">' + (step.brk === 0 ? 'Başla' : 'Devam et') + icon('right') + '</button>' + (S.idx > 0 ? '<button class="btn quiet" id="back">' + icon('left') + 'Geri</button>' : '') + '</div></div>';
+    } else {
+      var x = itemById[step.id], cur = S.answers[step.id];
+      if (x.kind === 'F') {
+        var p = x.it;
+        body = '<p class="mono" style="margin:0">Hangisi sizi daha iyi anlatıyor?</p><div class="pair wipe"><div class="side' + (cur < 0 ? ' lean' : '') + '"><span class="mono">A · sol</span>' + esc(p.a.text) + '</div><div class="side' + (cur > 0 ? ' lean' : '') + '"><span class="mono">B · sağ</span>' + esc(p.b.text) + '</div></div>' +
+          '<div class="fcscale" role="group" aria-label="Seçim">' + IT.fcScale.map(function (o, i) {
+            return '<button class="opt" data-v="' + o.v + '" aria-pressed="' + (cur === o.v) + '"><span class="k">' + pad(i + 1) + '</span><span class="lab">' + esc(o.label) + '</span></button>';
+          }).join('') + '</div>';
+      } else {
+        body = '<div class="qtext wipe" id="qtext">' + esc(x.text) + '</div><div class="scale" role="group" aria-labelledby="qtext">' + IT.scale.map(function (o) {
+          return '<button class="opt" data-v="' + o.v + '" aria-pressed="' + (cur === o.v) + '"><span class="k">' + pad(o.v) + '</span>' + halftoneGlyph(o.v) + '<span class="lab">' + esc(o.label) + '</span></button>';
+        }).join('') + '</div>';
+      }
+      body += '<div class="qnav"><button class="btn quiet" id="back">' + icon('left') + 'Geri</button><button class="btn quiet" id="fwd"' + (cur == null ? ' disabled' : '') + '>İleri' + icon('right') + '</button></div>';
+    }
+    v.innerHTML = '<div class="quiz">' + spine + '<div class="quiz-main">' + bar + ruler + body + '</div></div>';
+    var go = $('#go', v); if (go) { go.addEventListener('click', next); go.focus(); }
+    var back = $('#back', v); if (back) back.addEventListener('click', prev);
+    var fwd = $('#fwd', v); if (fwd) fwd.addEventListener('click', next);
+    $$('.opt', v).forEach(function (b) { b.addEventListener('click', function () { answer(step.id, Number(b.getAttribute('data-v'))); }); });
+  }
+  var lock = false;
+  function answer(id, val) {
+    if (lock) return;
+    S.answers[id] = val; saveSession();
+    $$('#v-envanter .opt').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-v')) === val)); });
+    lock = true;
+    setTimeout(function () { lock = false; next(); }, 220);
+  }
+  function next() { S.idx = Math.min(S.idx + 1, flow().length - 1); saveSession(); renderQuiz(); }
+  function prev() { S.idx = Math.max(0, S.idx - 1); saveSession(); renderQuiz(); }
+  document.addEventListener('keydown', function (e) {
+    if ($('#v-envanter').hidden || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ''))) return;
+    var step = flow()[S.idx]; if (!step) return;
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); prev(); return; }
+    if (step.brk != null && e.key === 'Enter') { e.preventDefault(); next(); return; }
+    if (!step.id) return;
+    if (e.key === 'ArrowRight' && S.answers[step.id] != null) { next(); return; }
+    var n = Number(e.key);
+    if (itemById[step.id].kind === 'F') { if (n >= 1 && n <= 4) answer(step.id, IT.fcScale[n - 1].v); }
+    else if (n >= 1 && n <= 5) answer(step.id, n);
+  });
+  function finish() {
+    var rec = { format: FORMAT, version: IT.version, id: S.id, meta: S.meta, startedAt: S.startedAt, completedAt: new Date().toISOString(),
+      durationMs: S.activeMs, order: flatOrder(), answers: S.answers };
+    store.set(K_LAST, rec); store.del(K_SESSION); S = null; current = rec;
+    location.hash = '#/rapor';
+  }
+
+  function renderIntro(v) {
+    var pending = store.get(K_SESSION), last = store.get(K_LAST);
+    var resume = '';
+    if (pending && pending.answers) {
+      var n = Object.keys(pending.answers).length;
+      resume = '<div class="resume"><b>Yarım kalan envanter</b><span class="mono">' + n + ' / 179 madde yanıtlandı' + (pending.meta && pending.meta.name ? ' · ' + esc(pending.meta.name) : '') + '</span><div class="row"><button class="btn primary" id="resume">Kaldığım yerden devam' + icon('right') + '</button><button class="btn danger" id="discard">' + icon('trash') + 'Sil</button></div></div>';
+    }
+    v.innerHTML = '<div class="hero">' +
+      '<div class="hero-l"><h1 class="wipe">Neyi <span class="r">neden</span> yaptığınızı gösteren profil</h1>' +
+      '<p class="lede">Enneagram dokuz temel motivasyon örüntüsünü tanımlar. Bu envanter davranıştan çok davranışın arkasındaki arzu ve kaygıyı ölçer; sonucu güven düzeyi ve geçerlilik kontrolüyle verir.</p>' +
+      '<ul class="parts">' +
+      '<li><span class="n">01</span><div><b>Motivasyon</b><span>108 ifade · arzu, korku, dikkat ve ifade boyutları</span></div><em>~18 DK</em></li>' +
+      '<li><span class="n">02</span><div><b>İkili seçimler</b><span>36 karşılaştırma · iyi görünme etkisini dengeler</span></div><em>~8 DK</em></li>' +
+      '<li><span class="n">03</span><div><b>Enerji yönü</b><span>27 ifade · kendini koruma, sosyal, birebir</span></div><em>~5 DK</em></li>' +
+      '<li><span class="n">04</span><div><b>Geçerlilik</b><span>8 kontrol · tutarlılık ve dikkat ölçümü</span></div><em>İÇİNDE</em></li></ul>' +
+      '<p class="mono">Öz-değerlendirme envanteridir · tanı değildir · işe alım veya elemede tek başına kullanılmaz</p></div>' +
+      '<aside class="spine enter"><span class="mono">Tip</span><span class="num">9</span><span class="mono">3 merkez</span><span class="ticks"></span><span class="mono">179</span><span class="mono">madde</span></aside>' +
+      '<div class="hero-r"><div class="figwrap">' + stage('fig-intro', 'intro') + '</div>' + resume +
+      '<form class="startbox sheet" id="startForm" autocomplete="off">' +
+      '<div class="two"><label class="field"><span>Ad veya kod</span><input type="text" id="fName" maxlength="60" placeholder="İsteğe bağlı"></label>' +
+      '<label class="field"><span>Birim / ekip</span><input type="text" id="fDept" maxlength="60" placeholder="İsteğe bağlı"></label></div>' +
+      '<label class="check"><input type="checkbox" id="fOk" required> Yanıtlarımın yalnız bu cihazda tutulduğunu, hiçbir sunucuya gönderilmediğini ve sonuç dosyasını kiminle paylaşacağıma kendimin karar vereceğini anladım.</label>' +
+      '<div class="row"><button class="btn primary" type="submit">' + (pending ? 'Yeni envanter başlat' : 'Envantere başla') + icon('right') + '</button>' + (last ? '<a class="btn quiet" href="#/rapor">Son raporu aç</a>' : '') + '</div></form></div></div>';
+    bindTips(v);
+    mount3d('fig-intro', { mode: 'intro', names: NAMES, hubText: ['TİP', '9'], label: 'Enneagram çarkı: dokuz tip ve üç merkez',
+      tip: tip3d(function (t) { return '<b>Tip ' + t + ' · ' + esc(tname(t)) + '</b><br>' + esc(CT.types[t].essence); }), untip: hideTip },
+      figure({ leaders: false, label: 'Enneagram kadranı' }));
+    $('#startForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!$('#fOk').checked) { toast('Devam etmek için bilgilendirme kutusunu işaretleyin.'); return; }
+      S = newSession({ name: $('#fName').value.trim().slice(0, 60), dept: $('#fDept').value.trim().slice(0, 60) });
+      saveSession(); renderQuiz();
+    });
+    var r = $('#resume'); if (r) r.addEventListener('click', function () { S = pending; if (!S.activeMs) S.activeMs = 0; renderQuiz(); });
+    var d = $('#discard'); if (d) d.addEventListener('click', function () { store.del(K_SESSION); toast('Yarım kalan envanter silindi.'); renderQuiz(); });
+  }
+
+  /* ---------- kayıt doğrulama (içe aktarma güvenliği) ---------- */
+  function sanitize(o) {
+    if (!o || typeof o !== 'object' || o.format !== FORMAT || !o.answers || typeof o.answers !== 'object') return null;
+    var A = {};
+    Object.keys(o.answers).forEach(function (k) {
+      if (!itemById[k]) return;
+      var v = Number(o.answers[k]); if (!isFinite(v)) return;
+      if (itemById[k].kind === 'F') { if ([-2, -1, 1, 2].indexOf(v) >= 0) A[k] = v; }
+      else if (v >= 1 && v <= 5 && v === Math.round(v)) A[k] = v;
+    });
+    if (Object.keys(A).length < 100) return null;
+    var meta = o.meta && typeof o.meta === 'object' ? o.meta : {};
+    return {
+      format: FORMAT, version: String(o.version || ''), id: String(o.id || Math.random().toString(36).slice(2)).slice(0, 40),
+      meta: { name: String(meta.name || '').slice(0, 60), dept: String(meta.dept || '').slice(0, 60) },
+      completedAt: String(o.completedAt || ''), durationMs: Number(o.durationMs) || null,
+      order: Array.isArray(o.order) ? o.order.filter(function (id) { return typeof id === 'string' && itemById[id]; }) : [],
+      answers: A, synthetic: !!o.synthetic
+    };
+  }
+  function readFiles(files, cb) {
+    var out = [], bad = 0, left = files.length;
+    if (!left) return cb(out, bad);
+    Array.prototype.forEach.call(files, function (f) {
+      if (f.size > 20 * 1024 * 1024) { bad++; if (--left === 0) cb(out, bad); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var j = JSON.parse(rd.result), arr = Array.isArray(j) ? j : (j && Array.isArray(j.records) ? j.records : [j]);
+          arr.forEach(function (x) { var s = sanitize(x); if (s) out.push(s); else bad++; });
+        } catch (e) { bad++; }
+        if (--left === 0) cb(out, bad);
+      };
+      rd.onerror = function () { bad++; if (--left === 0) cb(out, bad); };
+      rd.readAsText(f);
+    });
+  }
+
+  /* ---------- rapor ---------- */
+  var current = null;
+  function renderReport() {
+    var v = $('#v-rapor');
+    if (!current) current = store.get(K_LAST);
+    if (!current) {
+      v.innerHTML = '<div class="empty"><h1>Henüz <span class="red">rapor</span> yok</h1><p class="lede">Envanteri tamamladığınızda raporunuz burada açılır. Daha önce indirdiğiniz bir sonuç dosyasını da açabilirsiniz.</p><div class="row"><a class="btn primary" href="#/envanter">Envantere git' + icon('right') + '</a><label class="btn">' + icon('up') + 'Sonuç dosyası aç<input type="file" accept=".json,application/json" id="openFile" hidden></label></div></div>';
+      $('#openFile').addEventListener('change', openOne);
+      return;
+    }
+    var R = current, sc = E.score(R), t = sc.primary, T = CT.types[t], c = cOf(t);
+    var wing = CT.wings[sc.wing.key], sub = CT.subtypes[sc.subtype], conf = CT.confidence[sc.confidence];
+    var who = R.meta && R.meta.name ? esc(R.meta.name) : 'Katılımcı';
+    var secs = [['r-profil', 'Profil'], ['r-motiv', 'Motivasyon'], ['r-yon', 'Yönler'], ['r-duzey', 'Düzeyler'], ['r-alt', 'Kanat · alt tip'], ['r-merkez', 'Merkezler'], ['r-is', 'İş yaşamı'], ['r-gecer', 'Geçerlilik']];
+    var spine = '<aside class="spine enter"><span class="mono">Tip</span><span class="num">' + t + '</span><span class="mono">' + esc(CT.centers[c].short) + '</span><nav class="spine-nav no-print" aria-label="Rapor bölümleri">' +
+      secs.map(function (s, i) { return '<a tabindex="0" role="button" data-go="' + s[0] + '">' + pad(i + 1) + ' ' + esc(s[1]) + '</a>'; }).join('') + '</nav><span class="ticks"></span></aside>';
+    var head = '<div class="rhead" id="r-profil"><div><h1 class="wipe"><span class="r">Tip ' + t + '</span>' + esc(T.name) + '</h1><p class="essence">' + esc(T.essence) + '</p>' +
+      '<p class="mono" style="margin:0">' + who + (R.meta && R.meta.dept ? ' · ' + esc(R.meta.dept) : '') + (R.completedAt ? ' · ' + fmtDate(R.completedAt) : '') + (R.synthetic ? ' · sentetik örnek veri' : '') + ' · sürüm ' + esc(IT.version) + '</p><p class="mono no-print savehint">Sonuç yalnız bu tarayıcıda durur · saklamak veya paylaşmak için "Sonucu kaydet"</p></div>' +
+      '<div class="toolbar no-print"><button class="btn" id="pr">' + icon('print') + 'Yazdır / PDF</button><button class="btn" id="dl">' + icon('down') + 'Sonucu kaydet</button><label class="btn quiet">' + icon('up') + 'Dosya aç<input type="file" accept=".json,application/json" id="openFile" hidden></label></div></div>';
+    var facts = '<dl class="facts">' +
+      '<div><dt>Ana tip</dt><dd class="red">' + t + '<small>' + esc(CT.centers[c].name) + '</small></dd></div>' +
+      '<div><dt>Kanat</dt><dd>' + sc.wing.key + '<small>' + esc(wing.name) + (sc.wing.balanced ? ' · iki kanat dengeli' : '') + '</small></dd></div>' +
+      '<div><dt>Alt tip</dt><dd>' + sc.subtype.replace('-', ' ') + '<small>' + esc(sub.name) + '</small></dd></div>' +
+      '<div><dt>Tritype</dt><dd>' + sc.tritype.join('·') + '<small>Her merkezden en güçlü tip</small></dd></div>' +
+      '<div><dt>Güven düzeyi</dt><dd>' + statusBadge(confKind(sc.confidence), conf.name) + '<small>İlk iki tip farkı ' + sc.gap.toFixed(2) + ' z</small></dd></div></dl>';
+
+    var reading = '<p>' + esc(conf.text) + '</p>';
+    if (sc.confidence !== 'net') reading += '<p>Aday tipler: ' + sc.ranked.slice(0, 3).map(function (x) { return '<b>' + x + ' ' + esc(tname(x)) + '</b>'; }).join(', ') + '. "Temel arzu" ve "temel korku" satırlarını bu tipler için karşılaştırın; davranış benzer olsa da motivasyon farklıdır.</p>';
+    var plate = '<div class="stagewrap">' + stage('fig-report', 'report')  +
+      '<div class="legend wheel-legend"><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--ink)"/></svg>Dolu dilim = motivasyon puanı</span><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--track)"/></svg>Gri = 100\'e kalan · ince halkalar 25\'er puan</span><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--red)"/></svg>Kırmızı = ana tip</span><span><svg viewBox="0 0 16 12"><line x1="0" y1="6" x2="16" y2="6" style="stroke:var(--red)" stroke-width="2.6"/></svg>Gelişim yönü · Tip ' + sc.lines.growth + '</span><span><svg viewBox="0 0 16 12"><line x1="0" y1="6" x2="16" y2="6" style="stroke:var(--red)" stroke-width="2.6" stroke-dasharray="4 3"/></svg>Baskı yönü · Tip ' + sc.lines.stress + '</span></div></div>' +
+      '<div class="plate"><div>' + typeBars(sc) + '</div><div><h3 style="margin-top:0">Bu profil nasıl okunur</h3>' + reading + '</div></div>';
+
+    var motive = '<h2 id="r-motiv">Temel motivasyon</h2><div class="prose"><dl>' +
+      '<dt>Temel arzu</dt><dd>' + esc(T.desire) + '</dd><dt>Temel korku</dt><dd>' + esc(T.fear) + '</dd>' +
+      '<dt>Dikkat odağı</dt><dd>' + esc(T.focus) + '</dd><dt>Kaçındığı</dt><dd>' + esc(T.avoids) + '</dd></dl></div>' +
+      '<div class="grid2"><div><h2>Güçlü yanlar</h2><ul class="list r">' + T.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' +
+      '<div><h2>Kör noktalar</h2><ul class="list">' + T.blind.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div></div>';
+    var dyn = '<h2 id="r-yon">Baskı ve rahatlık yönleri</h2><div class="grid2"><div class="dir"><span class="bign">' + sc.lines.stress + '</span><div><h3 style="margin-top:4px">Baskı altında</h3><p>' + esc(T.stress) + '</p></div></div>' +
+      '<div class="dir"><span class="bign r">' + sc.lines.growth + '</span><div><h3 style="margin-top:4px">Rahatladığında</h3><p>' + esc(T.growth) + '</p></div></div></div>';
+    function lvIcon(f) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + hexPath(12, 12, 10.5) + '" fill="' + f + '" style="stroke:var(--ink)" stroke-width="1.5"/></svg>'; }
+    var lv = '<h2 id="r-duzey">Gelişim düzeyleri</h2><p class="muted">Aynı tip, iç dengesine göre çok farklı görünebilir. Envanter düzeyi ölçmez; bu açıklamalar kendi gözleminiz içindir.</p><div class="levels">' +
+      '<div><h3>' + lvIcon('var(--sheet)') + 'Dengeli</h3><p>' + esc(T.levels.saglikli) + '</p></div><div><h3>' + lvIcon('url(#p-dot)') + 'Ortalama</h3><p>' + esc(T.levels.ortalama) + '</p></div><div><h3>' + lvIcon('var(--ink)') + 'Zorlandığında</h3><p>' + esc(T.levels.zorlanan) + '</p></div></div>';
+
+    var instLabels = {}; INST.forEach(function (k) { instLabels[k] = { name: CT.instincts[k].name, tip: CT.instincts[k].text }; });
+    var nuance = '<div class="grid2" id="r-alt"><div><h2>Kanat ' + sc.wing.key + '</h2><h3>' + esc(wing.name) + '</h3><p>' + esc(wing.text) + '</p>' +
+      (sc.wing.balanced ? '<p class="muted">İki komşu tip neredeyse eşit; ' + t + 'w' + sc.wing.other + ' (' + esc(CT.wings[t + 'w' + sc.wing.other].name) + ') açıklaması da size uyabilir.</p>' : '') +
+      '<h2>Alt tip ' + sc.subtype.replace('-', ' ') + '</h2><h3>' + esc(sub.name) + '</h3><p>' + esc(sub.text) + '</p></div>' +
+      '<div><h2>Enerji yönü</h2>' + groupBars(sc.instinct, instLabels) + '<p style="margin-top:12px">Sıralama <b>' + sc.stack.join(' / ') + '</b>. ' + esc(CT.instincts[sc.stack[0]].text) + '</p><p class="muted">' + esc(CT.instincts[sc.stack[0]].work) + (sc.instinctGap < 6 ? ' İlk iki içgüdü birbirine yakın; alt tip yorumunu daha esnek okuyun.' : '') + '</p></div></div>';
+
+    function lab(group, isCenter) { var o = {}; Object.keys(group).forEach(function (k) { o[k] = { name: group[k].name.replace(' merkezi', ''), fill: isCenter ? tex(k) : null, tip: 'Tip ' + group[k].types.join(', ') + '<br>' + group[k].text }; }); return o; }
+    var groups = '<h2 id="r-merkez">Merkezler ve tepki stilleri</h2><div class="grid3">' +
+      '<div><h3>Merkezler</h3>' + groupBars(sc.centers, lab(CT.centers, true)) + '<p class="muted" style="font-size:14px;margin-top:10px">' + esc(CT.centers[c].text) + '</p></div>' +
+      '<div><h3>İhtiyacı karşılama</h3>' + groupBars(sc.hornevian, lab(CT.hornevian)) + '<p class="muted" style="font-size:14px;margin-top:10px">' + esc(CT.hornevian[maxKey(sc.hornevian)].text) + '</p></div>' +
+      '<div><h3>Sorun karşısında</h3>' + groupBars(sc.harmonic, lab(CT.harmonic)) + '<p class="muted" style="font-size:14px;margin-top:10px">' + esc(CT.harmonic[maxKey(sc.harmonic)].text) + '</p></div></div>';
+
+    var W = T.work;
+    var work = '<h2 id="r-is">İş yaşamında</h2><div class="prose"><dl>' +
+      '<dt>Ekibe katkısı</dt><dd>' + esc(W.contribution) + '</dd><dt>İdeal ortam</dt><dd>' + esc(W.environment) + '</dd>' +
+      '<dt>Liderlik tarzı</dt><dd>' + esc(W.leadership) + '</dd><dt>Onunla iletişim</dt><dd>' + esc(W.communicate) + '</dd>' +
+      '<dt>Geri bildirim</dt><dd>' + esc(W.feedback) + '</dd><dt>Çatışmada</dt><dd>' + esc(W.conflict) + '</dd></dl></div>' +
+      '<h2>Gelişim önerileri</h2><ul class="list r">' + T.develop.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+
+    var facetRows = sc.ranked.slice(0, 3).map(function (x, i) {
+      return '<tr><td>' + tag(x, i === 0) + ' ' + esc(tname(x)) + '</td>' + ['a', 'k', 'd', 'i'].map(function (f) { return '<td class="num">' + Math.round(sc.facets[x][f]) + '</td>'; }).join('') + '<td class="num"><b>' + Math.round(sc.likert[x]) + '</b></td><td class="num">' + (sc.fc[x] == null ? '-' : Math.round(sc.fc[x])) + '</td></tr>';
+    }).join('');
+    var facets = '<h2>İlk üç tipte alt boyutlar</h2><div class="tablewrap"><table><thead><tr><th>Tip</th><th class="num">Arzu</th><th class="num">Korku</th><th class="num">Dikkat</th><th class="num">İfade</th><th class="num">Motivasyon</th><th class="num">Zorunlu seçim</th></tr></thead><tbody>' + facetRows + '</tbody></table></div><p class="mono" style="margin-top:8px">0-100 · yalnız kişinin kendi tipleri arasında karşılaştırılır</p>';
+
+    var V = sc.validity;
+    var flags = V.flags.length ? V.flags.map(function (f) { return '<li class="' + (f.level === 2 ? 'b' : 'w') + '">' + icon('alert') + '<span>' + esc(f.text) + '</span></li>'; }).join('') : '<li class="g">' + icon('check') + '<span>Tutarlılık, dikkat, yanıt dağılımı ve süre kontrollerinde sorun görülmedi.</span></li>';
+    var valid = '<h2 id="r-gecer">Geçerlilik</h2><div class="grid2"><div>' + statusBadge(valKind(V.status), VAL_LABEL[V.status]) + '<ul class="flags">' + flags + '</ul></div><div class="readout">' +
+      '<div><span>Tutarlılık farkı</span><b>' + V.consistency.mean.toFixed(2) + '</b></div><div><span>Dikkat kontrolü</span><b>' + V.attention.passed + '/' + V.attention.total + '</b></div>' +
+      '<div><span>En uzun aynı yanıt dizisi</span><b>' + V.longestRun + '</b></div><div><span>Ortalama yanıt · yayılım</span><b>' + V.acquiescence.toFixed(2) + ' · ' + V.spread.toFixed(2) + '</b></div>' +
+      '<div><span>Madde başına süre</span><b>' + (V.secondsPerItem == null ? '-' : V.secondsPerItem + ' sn') + '</b></div><div><span>Yanıtlanan madde</span><b>' + V.answered + '/' + V.total + '</b></div></div></div>';
+
+    v.innerHTML = '<div class="report">' + spine + '<div class="rbody">' + head + facts + plate + motive + dyn + lv + nuance + groups + work + facets + valid +
+      '<p class="note">' + esc(CT.disclaimer) + ' Enneagram Profil, açık kaynak (kod MIT, içerik CC BY 4.0).</p></div></div>';
+    bindTips(v);
+    mount3d('fig-report', { mode: 'report', scores: sc.likert, primary: t, lines: sc.lines, names: NAMES, hubText: ['TİP', String(t)],
+      label: 'Enneagram çarkı: dokuz tipin motivasyon puanları, baskı ve gelişim yönleri',
+      value: function (x) { return Math.round(sc.likert[x]); },
+      tip: tip3d(function (x) { return '<b>Tip ' + x + ' · ' + esc(tname(x)) + '</b><br>Motivasyon ' + Math.round(sc.likert[x]) + (sc.fc[x] != null ? '<br>Zorunlu seçim ' + Math.round(sc.fc[x]) : '') + '<br>Sıra ' + (sc.ranked.indexOf(x) + 1); }), untip: hideTip },
+      figure({ scores: sc.likert, fc: sc.fc, primary: t, lines: sc.lines, label: 'Dokuz tipin motivasyon puanları' }));
+    $$('[data-go]', v).forEach(function (a) {
+      var go = function (e) { e.preventDefault(); var el = document.getElementById(a.getAttribute('data-go')); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); };
+      a.addEventListener('click', go); a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    });
+    $('#pr').addEventListener('click', function () { window.print(); });
+    $('#dl').addEventListener('click', function () { download('enneagram-' + slug(R.meta && R.meta.name) + '-' + (R.completedAt || '').slice(0, 10) + '.json', JSON.stringify(R, null, 1)); });
+    $('#openFile').addEventListener('change', openOne);
+  }
+  function maxKey(m) { return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; })[0]; }
+  function openOne(e) {
+    readFiles(e.target.files, function (recs, bad) {
+      if (!recs.length) { toast('Dosya okunamadı ya da geçerli bir sonuç dosyası değil.'); return; }
+      current = recs[0]; renderReport(); window.scrollTo(0, 0); toast('Rapor açıldı' + (bad ? ' (' + bad + ' kayıt atlandı)' : '') + '.');
+    });
+  }
+
+  /* ---------- ekip paneli ---------- */
+  var team = [];
+  var anon = false;
+  function renderTeam() {
+    var v = $('#v-ekip');
+    var drop = '<div class="drop no-print" id="drop"><div><b>Çalışanlardan gelen sonuç dosyalarını buraya sürükleyin</b><div class="mono">Dosyalar yalnız bu sekmede açılır · sayfa kapanınca liste silinir</div></div>' +
+      '<div class="row"><label class="btn primary">' + icon('up') + 'Dosya seç<input type="file" id="teamFiles" accept=".json,application/json" multiple hidden></label>' +
+      '<button class="btn" id="demo">Örnek ekiple dene</button>' + (team.length ? '<button class="btn danger" id="clear">' + icon('trash') + 'Temizle</button>' : '') + '</div></div>';
+    var head = '<div class="pagehead"><div><h1 class="wipe">Ekip <span class="red">paneli</span></h1><p class="lede" style="margin-top:14px">Ekibin motivasyon dağılımı, merkez dengesi ve birlikte çalışma notları.</p></div>' +
+      (team.length ? '<div class="toolbar no-print"><label class="check" style="align-items:center"><input type="checkbox" id="anon"' + (anon ? ' checked' : '') + '> Adları gizle</label><button class="btn" id="csv">' + icon('table') + 'Excel tablosu</button><button class="btn" id="pack">' + icon('down') + 'Toplu dosya</button></div>' : '') + '</div>';
+    var legal = '<p class="mono" style="margin-top:10px">Kurum adına kullanımda katılımcıları bilgilendirmek ve açık rızalarını almak kullanıcının sorumluluğundadır · işe alım ve elemede kullanılmaz</p>';
+    if (!team.length) {
+      v.innerHTML = head + '<div style="margin-top:26px">' + drop + '</div>' + legal +
+        '<div class="empty"><h2>Ekip paneli nasıl kullanılır</h2><ol class="steps"><li><b>Bağlantıyı paylaşın.</b> Her çalışan envanteri kendi telefonunda veya bilgisayarında tamamlar.</li><li><b>Dosyayı isteyin.</b> Çalışan rapor ekranındaki "Sonucu kaydet" düğmesiyle indirdiği dosyayı size e-postayla iletir.</li><li><b>Dosyaları buraya bırakın.</b> Yukarıdaki alana sürükleyin veya "Dosya seç" ile ekleyin; panel kendiliğinden oluşur.</li></ol><p>Önce görmek isterseniz "Örnek ekiple dene" düğmesi uydurma bir ekip yükler.</p></div>';
+      wireTeam(v); return;
+    }
+    var scored = team.map(function (r) { return { r: r, s: E.score(r) }; });
+    var counts = {}, cc = { beden: 0, kalp: 0, zihin: 0 }, ic = { KK: 0, SO: 0, BB: 0 }, conf = { net: 0, orta: 0, belirsiz: 0 }, susp = 0;
+    scored.forEach(function (x) {
+      counts[x.s.primary] = (counts[x.s.primary] || 0) + 1; cc[cOf(x.s.primary)]++; ic[x.s.stack[0]]++; conf[x.s.confidence]++;
+      if (x.s.validity.status === 'supheli') susp++;
+    });
+    var n = scored.length;
+    var kpis = '<div class="kpis"><div><b>' + n + '</b><span class="mono">Katılımcı</span></div><div><b>' + Object.keys(counts).length + '<span class="muted" style="font-size:.5em">/9</span></b><span class="mono">Temsil edilen tip</span></div>' +
+      '<div><b>' + conf.net + '</b><span class="mono">Net profil</span></div><div><b class="' + (susp ? 'r' : '') + '">' + susp + '</b><span class="mono">Geçerliliği şüpheli</span></div></div>';
+    var cLab = {}; Object.keys(CT.centers).forEach(function (k) { cLab[k] = { name: CT.centers[k].short, fill: tex(k), tip: 'Tip ' + CT.centers[k].types.join(', ') }; });
+    var cPct = {}; Object.keys(cc).forEach(function (k) { cPct[k] = cc[k] / n * 100; });
+    var iLab = {}; INST.forEach(function (k) { iLab[k] = { name: CT.instincts[k].name }; });
+    var iPct = {}; INST.forEach(function (k) { iPct[k] = ic[k] / n * 100; });
+    var charts = '<h2 style="margin-top:0">Tip dağılımı</h2><div class="stagewrap" style="margin-top:0">' + stage('fig-team', 'team') + '<div class="legend wheel-legend"><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--ink)"/></svg>Dolu dilim = o tipteki kişi sayısı (en kalabalığa göre)</span><span><svg viewBox="0 0 16 12"><rect y="2" width="16" height="8" style="fill:var(--red)"/></svg>Kırmızı = en kalabalık tip</span></div></div>' +
+      '<div class="grid3"><div><h2>Merkez dengesi</h2>' + groupBars(cPct, cLab) + '</div><div><h2>Baskın içgüdü</h2>' + groupBars(iPct, iLab) + '</div><div><h2>Ekip için notlar</h2><ul class="insights">' + insights(scored, cc, ic, conf, n).map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></div>';
+    var rows = scored.map(function (x, i) {
+      var code = 'K-' + pad(i + 1), nm = anon ? code : esc(x.r.meta.name || code);
+      return '<tr><td>' + nm + (x.r.synthetic ? ' <span class="mono">sentetik</span>' : '') + '</td><td>' + esc(anon ? '' : x.r.meta.dept) + '</td>' +
+        '<td>' + tag(x.s.primary) + ' ' + esc(tname(x.s.primary)) + '</td><td>' + x.s.wing.key + '</td><td>' + x.s.subtype.replace('-', ' ') + '</td><td>' + x.s.tritype.join('·') + '</td>' +
+        '<td>' + stCell(confKind(x.s.confidence), CT.confidence[x.s.confidence].name) + '</td><td>' + stCell(valKind(x.s.validity.status), VAL_LABEL[x.s.validity.status]) + '</td>' +
+        '<td class="no-print"><button class="btn quiet" data-open="' + i + '" style="padding:4px 6px">Rapor' + icon('right') + '</button></td></tr>';
+    }).join('');
+    var table = '<h2>Katılımcılar</h2><div class="tablewrap"><table><thead><tr><th>Katılımcı</th><th>Birim</th><th>Ana tip</th><th>Kanat</th><th>Alt tip</th><th>Tritype</th><th>Güven</th><th>Geçerlilik</th><th class="no-print"></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    v.innerHTML = head + kpis + '<div class="no-print">' + drop + '</div>' + legal + '<div style="height:20px"></div>' + charts + table;
+    bindTips(v); wireTeam(v);
+    mount3d('fig-team', { mode: 'team', dots: counts, names: NAMES, hubText: ['EKİP', String(n)], label: 'Enneagram çarkı: ekipte tiplerin dağılımı',
+      value: function (x) { return counts[x] || 0; },
+      tip: tip3d(function (x) { return '<b>Tip ' + x + ' · ' + esc(tname(x)) + '</b><br>' + (counts[x] || 0) + ' kişi'; }), untip: hideTip },
+      figure({ dots: counts, label: 'Ekipte tiplerin dağılımı' }));
+    $$('[data-open]', v).forEach(function (b) { b.addEventListener('click', function () { current = team[Number(b.getAttribute('data-open'))]; location.hash = '#/rapor'; }); });
+    $('#anon').addEventListener('change', function (e) { anon = e.target.checked; renderTeam(); });
+    $('#csv').addEventListener('click', function () { download('ekip-enneagram.csv', '﻿' + toCSV(scored), 'text/csv;charset=utf-8'); });
+    $('#pack').addEventListener('click', function () { download('ekip-enneagram.json', JSON.stringify({ format: FORMAT + '-paket', records: team }, null, 1)); });
+  }
+  function insights(scored, cc, ic, conf, n) {
+    var out = [], pc = function (x) { return Math.round(x / n * 100); };
+    var names = { beden: 'Beden', kalp: 'Kalp', zihin: 'Zihin' };
+    Object.keys(cc).forEach(function (k) {
+      if (pc(cc[k]) >= 50) out.push('<b>' + names[k] + ' merkezi baskın (%' + pc(cc[k]) + ').</b> ' + {
+        beden: 'Ekip hızlı karar verir ve sınırlarını korur; ilişki ve ayrıntılı analiz adımlarını bilinçli olarak gündeme alın.',
+        kalp: 'Ekip ilişki ve imaja duyarlıdır; kararları veriye ve açık sorumluluklara bağlamak dengeler.',
+        zihin: 'Ekip analiz ve öngörüde güçlüdür; kararları zamanında kapatmak ve uygulamaya geçmek için net son tarih koyun.' }[k]);
+      if (n >= 6 && cc[k] / n <= 0.15) out.push('<b>' + names[k] + ' merkezi az temsil ediliyor (%' + pc(cc[k]) + ').</b> ' + {
+        beden: 'Zor kararları sahiplenme ve sınır koyma rolünü kimin üstleneceğini açıkça belirleyin.',
+        kalp: 'Paydaş ilişkileri, takdir ve ekip morali kolayca gözden kaçabilir; bunu düzenli bir gündem maddesi yapın.',
+        zihin: 'Risk analizi ve planlama adımları atlanabilir; önemli işlerde "ne ters gidebilir" oturumu ekleyin.' }[k]);
+    });
+    var hv = { iddiali: 0, uyumlu: 0, cekilen: 0 };
+    scored.forEach(function (x) { Object.keys(CT.hornevian).forEach(function (k) { if (CT.hornevian[k].types.indexOf(x.s.primary) >= 0) hv[k]++; }); });
+    if (pc(hv.iddiali) >= 50) out.push('<b>Talep eden stil yaygın.</b> Hız yüksek, ancak toplantılarda söz dağılımı bozulabilir; sessiz üyelerin görüşünü sırayla alın.');
+    if (pc(hv.cekilen) >= 50) out.push('<b>Geri çekilen stil yaygın.</b> Düşünme alanı değerlidir; kararların ertelenmemesi için yazılı karar kaydı ve sorumlu atayın.');
+    if (pc(hv.uyumlu) >= 50) out.push('<b>Görev bilen stil yaygın.</b> Süreç ve bağlılık güçlü; mevcut kuralları sorgulayan yenilik oturumlarına alan açın.');
+    if (pc(ic.SO) >= 50) out.push('<b>Sosyal içgüdü baskın.</b> Rol, itibar ve kurum içi görünürlük önemlidir; değişiklikleri ekibe nasıl yansıyacağıyla birlikte anlatın.');
+    if (pc(ic.KK) >= 50) out.push('<b>Kendini koruma içgüdüsü baskın.</b> Kaynak, iş yükü ve takvim gerçekçiliği motivasyonu doğrudan etkiler.');
+    if (pc(ic.BB) >= 50) out.push('<b>Birebir içgüdü baskın.</b> Enerji yoğun ve kişiseldir; bire bir görüşmeler toplu duyurulardan daha etkili olur.');
+    if (conf.belirsiz) out.push('<b>' + conf.belirsiz + ' katılımcının profili belirsiz.</b> Bu kişilerle aday tiplerin açıklamalarını birlikte okuyacağınız kısa bir doğrulama görüşmesi önerilir.');
+    if (out.length < 2) out.push('Ekip merkezler ve stiller açısından dengeli dağılıyor. Farklı bakışların görünür olması için kararlarda her merkezden bir görüş alın.');
+    return out;
+  }
+  function toCSV(scored) {
+    var head = ['katilimci', 'birim', 'tarih', 'ana_tip', 'kanat', 'alt_tip', 'tritype', 'guven', 'gecerlilik'].concat(TYPES.map(function (t) { return 'tip' + t; }), INST.map(function (k) { return k.toLowerCase(); }));
+    var lines = [head.join(';')];
+    scored.forEach(function (x, i) {
+      var nm = anon ? 'K-' + pad(i + 1) : (x.r.meta.name || '');
+      var cells = [nm, anon ? '' : x.r.meta.dept, (x.r.completedAt || '').slice(0, 10), x.s.primary, x.s.wing.key, x.s.subtype, x.s.tritype.join('-'), x.s.confidence, x.s.validity.status]
+        .concat(TYPES.map(function (t) { return String(x.s.likert[t]).replace('.', ','); }), INST.map(function (k) { return String(x.s.instinct[k]).replace('.', ','); }));
+      lines.push(cells.map(function (c) { c = String(c == null ? '' : c); if (/^[=+\-@\t\r]/.test(c)) c = "'" + c; return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'));
+    });
+    return lines.join('\r\n');
+  }
+  function wireTeam(v) {
+    var addRecs = function (recs, bad) {
+      var known = {}; team.forEach(function (r) { known[r.id] = 1; });
+      var added = recs.filter(function (r) { if (known[r.id]) return false; known[r.id] = 1; return true; });
+      team = team.concat(added); renderTeam();
+      toast(added.length + ' kayıt eklendi' + (bad ? ', ' + bad + ' dosya okunamadı' : '') + '.');
+    };
+    $('#teamFiles', v).addEventListener('change', function (e) { readFiles(e.target.files, addRecs); });
+    var d = $('#drop', v);
+    ['dragenter', 'dragover'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.preventDefault(); d.classList.remove('over'); }); });
+    d.addEventListener('drop', function (e) { readFiles(e.dataTransfer.files, addRecs); });
+    $('#demo', v).addEventListener('click', function () { team = team.concat(demoTeam(24)); renderTeam(); toast('24 kişilik sentetik ekip yüklendi. Gerçek veri değildir.'); });
+    var c = $('#clear', v); if (c) c.addEventListener('click', function () { team = []; renderTeam(); });
+  }
+  function demoTeam(n) {
+    var depts = ['Satış', 'Finans', 'Ar-Ge', 'Operasyon'], base = Date.now() % 100000, out = [];
+    for (var i = 0; i < n; i++) {
+      var s = E.synth({ seed: base + i * 977, noise: 0.9 + (i % 5) * 0.15, careless: i === 7 });
+      out.push({ format: FORMAT, version: IT.version, id: 'demo-' + base + '-' + i, synthetic: true, meta: { name: 'Örnek ' + pad(i + 1), dept: depts[i % 4] },
+        completedAt: new Date().toISOString(), durationMs: s.durationMs, order: [], answers: s.answers });
+    }
+    return out;
+  }
+
+  /* ---------- psikometri ---------- */
+  function renderPsy() {
+    var v = $('#v-psikometri');
+    var pool = team.slice(), last = store.get(K_LAST);
+    if (last && !pool.some(function (r) { return r.id === last.id; })) pool.push(last);
+    var head = '<div class="pagehead"><div><h1 class="wipe">Psiko<span class="red">metri</span></h1><p class="lede" style="margin-top:14px">Ekip panelindeki kayıtlar ve bu cihazdaki son sonuç üzerinden madde ve ölçek kalitesi. Türkiye norm çalışması için hangi maddelerin iyileştirilmesi gerektiğini gösterir.</p></div></div>';
+    if (pool.length < 3) {
+      v.innerHTML = head + '<div class="empty"><h2>En az 3 kayıt gerekli</h2><p>Ekip panelinden sonuç dosyalarını yükleyin. Güvenilir yorum için en az 100, norm çalışması için 300 ve üzeri katılımcı önerilir. Denemek için ekip panelindeki "Örnek ekiple dene" düğmesini kullanabilirsiniz.</p><a class="btn primary" href="#/ekip">Ekip paneline git' + icon('right') + '</a></div>';
+      return;
+    }
+    var P = E.psychometrics(pool), syn = pool.filter(function (r) { return r.synthetic; }).length;
+    var warn = '<div class="row" style="margin-top:22px">' + (P.n < 100 ? statusBadge('warn', 'Örneklem küçük · N ' + P.n) : statusBadge('good', 'N ' + P.n)) + (syn ? statusBadge('warn', syn + ' sentetik kayıt') : '') + '</div>' +
+      (P.n < 100 ? '<p class="muted" style="margin-top:10px">Bu büyüklükte alfa ve korelasyonlar kararsızdır; eğilim olarak okuyun.' + (syn ? ' Sentetik kayıtlar gerçek madde kalitesini göstermez.' : '') + '</p>' : '');
+    function aCell(a) { if (a == null) return '<td class="num">-</td><td></td>'; var k = a >= 0.7 ? 'good' : a >= 0.6 ? 'warn' : 'bad'; return '<td class="num"><b class="d" style="font-size:1.4rem">' + a.toFixed(2) + '</b></td><td>' + stCell(k, a >= 0.7 ? 'Yeterli' : a >= 0.6 ? 'Sınırda' : 'Zayıf') + '</td>'; }
+    var weak = function (st) { return st.items.filter(function (i) { return i.rit < 0.3; }).length; };
+    var rows = TYPES.map(function (t) { var st = P.types[t]; return '<tr><td>' + tag(t) + ' ' + esc(tname(t)) + '</td><td class="num">' + st.n + '</td>' + aCell(st.alpha) + '<td class="num">' + weak(st) + ' / 12</td></tr>'; }).join('') +
+      INST.map(function (k) { var st = P.instincts[k]; return '<tr><td><span class="tag">' + esc(CT.instincts[k].name) + '</span> <span class="mono">içgüdü</span></td><td class="num">' + st.n + '</td>' + aCell(st.alpha) + '<td class="num">' + weak(st) + ' / 9</td></tr>'; }).join('');
+    var table = '<h2>Ölçek güvenirliği</h2><div class="tablewrap"><table><thead><tr><th>Ölçek</th><th class="num">N</th><th class="num">Cronbach alfa</th><th>Durum</th><th class="num">Zayıf madde (r &lt; .30)</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="mono" style="margin-top:8px">Ölçüt: alfa ≥ .70 yeterli · .60-.70 sınırda · r &lt; .30 revizyon adayı</p>';
+    var heat = '<h2>Ölçekler arası korelasyon</h2>' + heatmap(P.intercorr) + '<p class="muted" style="font-size:14px">Komşu ve hatla bağlı tipler arasında orta düzey ilişki beklenebilir; .60 üzeri ilişki maddelerin ayrışmadığına işaret eder.</p>';
+    var details = '<h2>Madde analizi</h2>' + TYPES.map(function (t) { return itemTable('Tip ' + t + ' · ' + tname(t), P.types[t]); }).join('') + INST.map(function (k) { return itemTable(CT.instincts[k].name + ' içgüdüsü', P.instincts[k]); }).join('');
+    v.innerHTML = head + warn + table + '<div class="grid2"><div>' + heat + '</div><div>' + details + '</div></div>';
+    bindTips(v);
+  }
+  function itemTable(title, st) {
+    var rows = st.items.map(function (i) {
+      var k = i.rit >= 0.3 ? 'good' : i.rit >= 0.2 ? 'warn' : 'bad';
+      return '<tr><td><span class="mono">' + i.id + (i.rev ? ' · ters' : '') + '</span><br>' + esc(i.text) + '</td><td class="num">' + i.mean.toFixed(2) + '</td><td class="num">' + i.sd.toFixed(2) + '</td><td class="num">' + stCell(k, i.rit.toFixed(2)) + '</td><td class="num">' + (i.alphaIfDeleted == null ? '-' : i.alphaIfDeleted.toFixed(2)) + '</td></tr>';
+    }).join('');
+    return '<details style="border-bottom:1px solid var(--hair);padding:12px 0"><summary style="cursor:pointer" class="d" >' + esc(up(title)) + ' <span class="mono">alfa ' + (st.alpha == null ? '-' : st.alpha.toFixed(2)) + '</span></summary><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Madde</th><th class="num">Ort.</th><th class="num">SS</th><th class="num">r</th><th class="num">Çıkarılırsa alfa</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+  }
+  function heatmap(M) {
+    if (!M) return '';
+    var cs = 40, off = 30, W = off + cs * 9 + 4, out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + (W + 40) + '" role="img" aria-label="Ölçekler arası korelasyon matrisi">';
+    TYPES.forEach(function (a, i) {
+      out += '<text x="' + (off + i * cs + cs / 2) + '" y="22" text-anchor="middle" class="dtxt" style="font-size:16px">' + a + '</text>';
+      out += '<text x="' + (off - 10) + '" y="' + (off + i * cs + cs / 2 + 6) + '" text-anchor="end" class="dtxt" style="font-size:16px">' + a + '</text>';
+      TYPES.forEach(function (b, j) {
+        var r = M[i][j], x = off + j * cs, y = off + i * cs;
+        var col = isNaN(r) ? 'var(--fog)' : r >= 0 ? 'color-mix(in oklab, var(--red) ' + Math.round(Math.min(1, r) * 100) + '%, var(--sheet))' : 'color-mix(in oklab, var(--ink) ' + Math.round(Math.min(1, -r) * 100) + '%, var(--sheet))';
+        out += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (cs - 2) + '" height="' + (cs - 2) + '" fill="' + (i === j ? 'url(#p-dot)' : col) + '" data-tip="' + esc('Tip ' + a + ' · Tip ' + b + '<br>r = ' + (isNaN(r) ? '-' : r.toFixed(2))) + '"/>';
+      });
+    });
+    var ly = off + cs * 9 + 22;
+    out += '<text x="' + off + '" y="' + ly + '" class="mtxt">-1</text><rect x="' + (off + 22) + '" y="' + (ly - 10) + '" width="44" height="12" style="fill:var(--ink)"/><rect x="' + (off + 68) + '" y="' + (ly - 10) + '" width="44" height="12" style="fill:var(--sheet);stroke:var(--fog)"/><rect x="' + (off + 114) + '" y="' + (ly - 10) + '" width="44" height="12" style="fill:var(--red)"/><text x="' + (off + 166) + '" y="' + ly + '" class="mtxt">+1</text>';
+    return out + '</svg>';
+  }
+
+  /* ---------- yöntem ---------- */
+  function renderAbout() {
+    var p = E.params;
+    $('#v-hakkinda').innerHTML = '<div class="about"><h1 class="wipe">Yön<span class="red">tem</span></h1>' +
+      '<h2>Kullanım ilkeleri</h2><ul class="list r"><li>Sonuç bir öz-değerlendirmedir; tanı değildir.</li><li>İşe alım, terfi veya eleme kararında tek başına kullanılmamalıdır.</li><li>Kurum içinde uygulanacaksa katılımcılar önceden bilgilendirilmeli ve açık rızaları alınmalıdır.</li><li>Profil, kişinin kendi değerlendirmesi ve bir görüşmeyle birlikte okunmalıdır.</li></ul>' +
+      '<h2>Envanterin yapısı</h2><p>Envanter dört bölümden oluşur. <b>Motivasyon</b> bölümünde her tip için 12 ifade bulunur: temel arzu, temel korku, dikkat odağı ve davranışsal ifade boyutlarında üçer madde; her tipte iki madde ters kodludur. <b>İkili seçimler</b> bölümünde dokuz tipin olası 36 eşleşmesinin her biri bir kez, sosyal açıdan benzer çekicilikte iki ifadeyle karşılaştırılır. <b>Enerji yönü</b> bölümü kendini koruma, sosyal ve birebir içgüdülerini dokuzar maddeyle ölçer. Ek olarak altı tutarlılık ve iki dikkat maddesi vardır. Maddeler her katılımcı için farklı sırada sunulur.</p>' +
+      '<h2>Puanlama</h2><div class="formula">motivasyon(t) = (ortalama(madde, ters kodlu düzeltilmiş) - 1) / 4 x 100<br>zorunlu_secim(t) = puan(t) / 16 x 100<br>bilesik(t) = ' + p.W_LIKERT + ' x z(motivasyon) + ' + p.W_FC + ' x z(zorunlu_secim)   (z: kişi içi standart puan)<br>ana tip = en yüksek bileşik puan · güven: fark ≥ ' + p.GAP_NET + ' net, ≥ ' + p.GAP_ORTA + ' orta, altı belirsiz<br>kanat = komşu iki tipten yüksek olan (fark &lt; ' + p.WING_BAL + ' ise dengeli)</div>' +
+      '<p style="margin-top:14px">Geçerlilik kontrolleri: tutarlılık çiftleri arasındaki fark, dikkat maddeleri, art arda aynı yanıt dizisi, genel onaylama eğilimi, yanıt yayılımı ve madde başına süre. Bir uyarı güven düzeyini bir basamak düşürür; ciddi bir sorun profili belirsiz olarak işaretler.</p>' +
+      '<h2>Sınırlar</h2><p>Enneagram üzerine yapılan araştırmalar güvenirlik ve geçerlilik konusunda karışık sonuçlar vermektedir; kanat ve hat kavramlarının bilimsel desteği sınırlıdır. Bu envanterin henüz Türkiye norm örneklemi yoktur, sonuçlar kişi içi (ipsatif) bir profildir. Puanlama motoru sentetik yanıtlayıcılarla test edilmiştir; bu test motorun doğru çalıştığını gösterir, ölçeğin gerçek kişilerdeki geçerliliğini göstermez.</p>' +
+      '<h2>Gizlilik</h2><p>Uygulama hiçbir sunucuya bağlanmaz; analitik, çerez, dış yazı tipi veya üçüncü taraf kod içermez. Yanıtlar yalnız bu tarayıcının yerel depolamasında tutulur ve aşağıdan silinebilir. Sonuç dosyasını kiminle paylaşacağınıza siz karar verirsiniz. Ekip panelindeki kayıtlar yalnız açık sekmenin belleğinde durur. Sayfa GitHub Pages üzerinden sunulur; bu hizmet, her web sitesinde olduğu gibi, sayfayı açan cihazın IP adresi gibi standart sunucu kayıtlarını kendi tarafında tutabilir. Uygulamayı geliştiren kişi bu kayıtlara erişmez; yanıtlarınız bu kayıtlara hiç girmez.</p>' +
+      '<div class="row"><button class="btn danger" id="wipe">' + icon('trash') + 'Bu cihazdaki tüm verilerimi sil</button></div>' +
+      '<h2>Lisans</h2><p>Kaynak kod MIT, maddeler ve yorum metinleri Creative Commons Atıf 4.0 (CC BY 4.0) lisansı ile paylaşılır. Tüm maddeler ve metinler bu proje için özgün olarak yazılmıştır; ticari envanterlerin (RHETI, iEQ9, KEPTI, WEPSS) maddeleri kullanılmamıştır.</p>' +
+      '<h2>Kaynaklar</h2><ul class="list" style="font-size:14px"><li>Hook, J. N., Hall, T. W., Davis, D. E., Van Tongeren, D. R., &amp; Conner, M. (2021). The Enneagram: A systematic review of the literature and directions for future research. Journal of Clinical Psychology, 77(4), 865-883.</li><li>ISO 10667-1/-2: İş ve kurum ortamında kişilerin değerlendirilmesi hizmetleri.</li><li>International Test Commission. Guidelines on Test Use.</li></ul>' +
+      '<h2>Kaynak kodu</h2><p class="muted" style="font-size:14px">Meraklısı için: <a href="https://github.com/onurguntepe/enneagram" rel="noopener noreferrer" target="_blank">github.com/onurguntepe/enneagram</a></p></div>';
+    $('#wipe').addEventListener('click', function () {
+      if (!confirm('Bu cihazdaki yarım kalan envanter ve son rapor silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) return;
+      store.del(K_SESSION); store.del(K_LAST); S = null; current = null; team = []; toast('Bu cihazdaki tüm veriler silindi.');
+    });
+  }
+
+  /* ---------- tema ---------- */
+  function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+  function initTheme() {
+    applyTheme(store.get(K_THEME));
+    $('#themeBtn').addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var nx = cur === 'dark' ? 'light' : 'dark'; applyTheme(nx); store.set(K_THEME, nx); if (fig3ds.length) route();
+    });
+  }
+
+  tipEl = $('#tip');
+  initTheme();
+  window.addEventListener('hashchange', route);
+  route();
+})();
+
+</script>
+</body>
+</html>
